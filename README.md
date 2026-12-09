@@ -22,6 +22,14 @@
   <a href="https://scorecard.dev/viewer/?uri=github.com/victorlunam/kuukura"><img src="https://api.scorecard.dev/projects/github.com/victorlunam/kuukura/badge" alt="OpenSSF Scorecard"></a>
 </p>
 
+<!-- LAUNCH_VIDEO_URL: replace the placeholder below with the GitHub user-attachments URL of the 60 s video. After that,
+     put that same URL alone on its own line to get GitHub's inline player, and delete this poster link. -->
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/LAUNCH_VIDEO_ID">
+    <img src="docs/launch-video-poster.jpg" alt="Watch the 60 second kuukura video: a laptop on a desk at night, caption “Meet kuukura.”" width="720">
+  </a>
+</p>
+
 ```console
 $ ku profile add work --url https://vault.example.com
 $ ku login                                  # Google, then your passkey or authenticator app

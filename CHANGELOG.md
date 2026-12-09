@@ -6,6 +6,10 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- The README and the website show a poster for the 60 second launch video (the website section appears once the video URL is set).
+
 ## [2026.10.16] - 2026-10-28
 
 ### Changed
