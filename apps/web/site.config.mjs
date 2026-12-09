@@ -4,6 +4,12 @@
 /** The public address of the site. Override with SITE_URL at build time (for example a custom domain). */
 export const SITE = process.env.SITE_URL || 'https://kuukura-main-landing.neodev-f72.workers.dev';
 
+/**
+ * Where the 60 s launch video is hosted. Empty hides the landing section. Set it to the
+ * GitHub user-attachments URL once the video is uploaded, or override it at build time with LAUNCH_VIDEO_URL.
+ */
+export const LAUNCH_VIDEO_URL = process.env.LAUNCH_VIDEO_URL || '';
+
 export const REPO_URL = 'https://github.com/victorlunam/kuukura';
 
 /**

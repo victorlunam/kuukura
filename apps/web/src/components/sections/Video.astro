@@ -1,0 +1,71 @@
+---
+// The 60 s launch video: a poster that links to the hosted video. The page's Content-Security-Policy is
+// `default-src 'self'` (public/_headers), so the video itself is not embedded: the poster is a plain link and no
+// CSP change is needed. Renders nothing until LAUNCH_VIDEO_URL is set (site.config.mjs).
+import { Picture } from 'astro:assets';
+import Section from '../ui/Section.astro';
+import Heading from '../ui/Heading.astro';
+import poster from '../../../../../docs/launch-video-poster.jpg';
+import { LAUNCH_VIDEO_URL } from '../../../site.config.mjs';
+---
+
+{
+  LAUNCH_VIDEO_URL && (
+    <Section class="video" aria-labelledby="video-title">
+      <Heading id="video-title" eyebrow="60 seconds" align="center">Meet kuukura.</Heading>
+      <a class="poster" href={LAUNCH_VIDEO_URL} rel="noopener" aria-label="Watch the 60 second kuukura video">
+        <Picture
+          src={poster}
+          formats={['avif', 'webp']}
+          widths={[640, 1280]}
+          sizes="(min-width: 960px) 720px, 92vw"
+          alt="A laptop on a desk at night with the kuukura mark on its screen. Caption: Meet kuukura."
+          loading="lazy"
+        />
+        <span class="play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg>
+        </span>
+      </a>
+      <p class="k-fine">Captions are burned in. Opens on GitHub.</p>
+    </Section>
+  )
+}
+
+<style>
+  .video {
+    text-align: center;
+  }
+  .poster {
+    position: relative;
+    display: block;
+    width: min(100%, 45rem);
+    margin: 0 auto var(--k-space-4);
+    border: 1px solid var(--k-line);
+    border-radius: var(--k-radius-lg);
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+  .poster :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    transform: translate(-50%, -50%);
+    border-radius: var(--k-radius-pill);
+    color: var(--k-fg);
+    background: rgba(5, 14, 17, 0.72);
+    border: 1px solid var(--k-line-3);
+    transition: transform 0.2s ease;
+  }
+  .poster:hover .play,
+  .poster:focus-visible .play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+</style>
