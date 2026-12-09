@@ -6,6 +6,10 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ## [Unreleased]
 
+### Security
+
+- `github.com/labstack/echo/v4` v4.16.6 (GO-2026-6872 and GO-2026-6875). Also `github.com/aws/aws-sdk-go-v2` v1.47.4, `github.com/aws/aws-sdk-go-v2/config` v1.33.10, `github.com/aws/aws-sdk-go-v2/service/kms` v1.61.6, and `modernc.org/sqlite` v1.61.0.
+
 ## [2026.10.16] - 2026-10-28
 
 ### Changed
