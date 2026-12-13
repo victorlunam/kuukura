@@ -93,7 +93,8 @@ The session token (valid 8 hours, 1 hour idle) is stored in this order:
    this. The file is not encrypted: anyone who can run programs as you can read it. It is bounded by the short session
    life, and `ku workspace disable <person>` ends a session on the server at once. `ku` refuses a session file that
    other users can read.
-3. **CI**: set `KU_URL` and `KU_TOKEN` (a machine token); nothing is stored.
+3. **CI**: set `KU_URL` and `KU_TOKEN` (a machine token); nothing is stored. `ku run` does not pass `KU_URL` and
+   `KU_TOKEN` on to the command it starts (see [Coding agents](agents.md#what-ku-run-passes-to-the-command)).
 
 The token is never in `config.toml`, and never in both the keychain and a file. `ku profile remove <name>` deletes it
 from wherever it is.

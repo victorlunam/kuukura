@@ -6,6 +6,25 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ## [Unreleased]
 
+### Added
+
+- `ku workspace invite <name> --machine` takes `--read-only` (a key with the read scope only, 8 hours unless
+  `--ttl` is given) and `--ttl <1h-90d>` (`8h`, `36h`, `30d`). The default key is unchanged: read and write, 90 days.
+  The API's machine invite accepts `read_only` and `ttl`, and the key's audit entry records its scopes and lifetime.
+- `ku run --keep-env <NAME>` passes one removed variable (see below) on to the command.
+
+### Changed
+
+- **Breaking for nested `ku`:** `ku run` no longer passes the inherited `KU_TOKEN` and `KU_URL`, nor the loader and
+  interpreter hook variables it already refuses as secret names (`LD_PRELOAD`, `NODE_OPTIONS`, `PYTHONPATH`,
+  `JAVA_TOOL_OPTIONS`, any `DYLD_*`, and the rest of that list), to the command it starts. `PATH` and the other
+  variables stay, and the selected secrets are added as before. A command that calls `ku` itself needs
+  `--keep-env KU_TOKEN` (one name per run). `KU_PROFILE` is not removed and removing it would not be a boundary.
+- The agent guide, the skill and the threat model now say plainly that an agent can print every value it is
+  given, that isolation (another OS user, or a container without your home, keyring or Docker socket) is for you to
+  set up, that a machine cannot receive a `requires_authorize` secret, that a machine reads only what its owner can
+  read, and when a machine key suits an agent better than a person's session.
+
 ## [2026.10.16] - 2026-10-28
 
 ### Changed

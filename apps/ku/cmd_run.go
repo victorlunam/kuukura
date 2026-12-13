@@ -7,6 +7,7 @@ import (
 	"os/exec"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"syscall"
@@ -24,17 +25,21 @@ func (a *app) cmdRun(args []string) int {
 			break
 		}
 	}
-	const runUsage = "ku run [name] [tags] [--profile <name>] -- <command>"
+	const runUsage = "ku run [name] [tags] [--profile <name>] [--keep-env <NAME>] -- <command>"
 	if len(command) == 0 {
 		return a.usageFail(runUsage)
 	}
-	p, ok := a.parse(runUsage, before, []string{"profile"})
+	p, ok := a.parse(runUsage, before, []string{"profile", "keep-env"})
 	if !ok {
 		return cli.ExitUsage
 	}
 	name, tags, err := selectorFrom(p.pos)
 	if err != nil {
 		return a.argFail("%v", err)
+	}
+	keep := p.flags["keep-env"]
+	if p.has("keep-env") && !isStrippedVar(keep, runtime.GOOS) {
+		return a.argFail("--keep-env takes the name of an environment variable that ku run removes: KU_TOKEN, KU_URL or a loader or interpreter hook such as NODE_OPTIONS")
 	}
 	c, pr, err := a.withProfile(p.flags["profile"], true)
 	if err != nil {
@@ -68,7 +73,7 @@ func (a *app) cmdRun(args []string) int {
 			return a.fail("%s would change how the command loads code, so it is not injected and nothing was run. Rename that secret.", s.Name)
 		}
 	}
-	env := os.Environ()
+	env := childEnv(os.Environ(), keep, runtime.GOOS)
 	var tmp string
 	defer func() {
 		if tmp != "" {
@@ -109,6 +114,46 @@ var hookVars = []string{
 
 func isHookVar(name string) bool {
 	return slices.Contains(hookVars, name) || strings.HasPrefix(name, "DYLD_")
+}
+
+// ku's own connection settings, and the hook variables above, are not passed on to the command by default: the
+// command may be an agent's or run code the user did not write, and it would otherwise inherit the identity of ku
+// (KU_TOKEN, KU_URL) or a way to load code. PATH stays (it is in hookVars only so that a secret cannot be named PATH).
+// KU_PROFILE is not removed and removing it would not be a control: a command that runs as the same OS user can
+// pass --profile or read the config and session store itself. Isolation needs another OS user or a container.
+func isStrippedVar(name, goos string) bool {
+	if goos == "windows" {
+		name = strings.ToUpper(name)
+	}
+	switch {
+	case name == "PATH":
+		return false
+	case name == "KU_TOKEN" || name == "KU_URL":
+		return true
+	}
+	return isHookVar(name)
+}
+
+// childEnv is the inherited environment without the stripped names, except keep: one name the user chose to
+// pass on (`--keep-env`). Only inherited entries are filtered; the selected secrets are appended by the caller.
+func childEnv(environ []string, keep, goos string) []string {
+	out := make([]string, 0, len(environ))
+	for _, e := range environ {
+		name, _, _ := strings.Cut(e, "=")
+		if isStrippedVar(name, goos) && !(keep != "" && sameEnvName(name, keep, goos)) {
+			continue
+		}
+		out = append(out, e)
+	}
+	return out
+}
+
+// sameEnvName compares variable names: case-insensitively on Windows, exactly elsewhere.
+func sameEnvName(a, b, goos string) bool {
+	if goos == "windows" {
+		return strings.EqualFold(a, b)
+	}
+	return a == b
 }
 
 func (a *app) exec(command, env []string) int {

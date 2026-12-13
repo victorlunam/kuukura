@@ -52,7 +52,7 @@ func TestHostPrincipal(t *testing.T) {
 			t.Fatalf("the host principal is hidden: %v %v", people, err)
 		}
 		admin := e.person("admin", "active")
-		if _, err := e.svc.InviteMachine(ctx, admin, HostName); code(err) != access.CodeInvalid {
+		if _, err := e.svc.InviteMachine(ctx, admin, HostName, MachineOptions{}); code(err) != access.CodeInvalid {
 			t.Fatalf("the name is reserved: %v", err)
 		}
 		if err := e.svc.DisableByHost(ctx, HostName); code(err) != access.CodeNotFound {

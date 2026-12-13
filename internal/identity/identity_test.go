@@ -216,7 +216,7 @@ func TestMachineInvite(t *testing.T) {
 		ctx := t.Context()
 		e := setup(t, p)
 		admin := e.person("admin", "active")
-		inv, err := e.svc.InviteMachine(ctx, admin, "ci-deploy")
+		inv, err := e.svc.InviteMachine(ctx, admin, "ci-deploy", MachineOptions{})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -224,11 +224,72 @@ func TestMachineInvite(t *testing.T) {
 		if err != nil || !info.Machine || info.Role != "" || info.Kind != auth.KindMachineKey {
 			t.Fatalf("%+v %v", info, err)
 		}
-		if _, err := e.svc.InviteMachine(ctx, admin, "Bad Name"); code(err) != access.CodeInvalid {
+		if _, err := e.svc.InviteMachine(ctx, admin, "Bad Name", MachineOptions{}); code(err) != access.CodeInvalid {
 			t.Fatal("machine name validation")
 		}
 		if err := e.svc.SetRole(ctx, admin, "ci-deploy", "admin"); code(err) != access.CodeInvalid {
 			t.Fatalf("machines are never admin: %v", err)
 		}
 	})
+}
+
+func TestMachineInviteOptions(t *testing.T) {
+	storagetest.Each(t, func(t *testing.T, kind string, p storage.Provider) {
+		ctx := t.Context()
+		e := setup(t, p)
+		admin := e.person("admin", "active")
+		near := func(got time.Time, want time.Duration) bool {
+			d := time.Until(got) - want
+			return d > -time.Minute && d < time.Minute
+		}
+		// the default key is unchanged: read and write, 90 days
+		inv, err := e.svc.InviteMachine(ctx, admin, "ci-default", MachineOptions{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		info, err := e.tokens.Validate(ctx, inv.Token)
+		if err != nil || !info.HasScope(auth.ScopeRead) || !info.HasScope(auth.ScopeWrite) || len(info.Scopes) != 2 || !near(inv.ExpiresAt, 90*24*time.Hour) {
+			t.Fatalf("default key: %+v %v %v", info, err, inv.ExpiresAt)
+		}
+		// read-only: the read scope alone, 8 hours unless a ttl is given
+		inv, err = e.svc.InviteMachine(ctx, admin, "agent-ro", MachineOptions{ReadOnly: true})
+		if err != nil {
+			t.Fatal(err)
+		}
+		info, err = e.tokens.Validate(ctx, inv.Token)
+		if err != nil || !info.Machine || len(info.Scopes) != 1 || !info.HasScope(auth.ScopeRead) || !near(inv.ExpiresAt, 8*time.Hour) {
+			t.Fatalf("read-only key: %+v %v %v", info, err, inv.ExpiresAt)
+		}
+		// a ttl alone keeps read and write
+		inv, err = e.svc.InviteMachine(ctx, admin, "ci-short", MachineOptions{TTL: 2 * time.Hour})
+		if err != nil {
+			t.Fatal(err)
+		}
+		info, _ = e.tokens.Validate(ctx, inv.Token)
+		if !info.HasScope(auth.ScopeWrite) || !near(inv.ExpiresAt, 2*time.Hour) {
+			t.Fatalf("ttl only: %+v %v", info, inv.ExpiresAt)
+		}
+		// the bounds are 1 h to 90 d, and nothing is created when they are broken
+		for _, d := range []time.Duration{time.Minute, 91 * 24 * time.Hour, -time.Hour} {
+			if _, err := e.svc.InviteMachine(ctx, admin, "ci-bad", MachineOptions{TTL: d}); code(err) != access.CodeInvalid {
+				t.Fatalf("ttl %v must be refused: %v", d, err)
+			}
+		}
+		if e.count(`SELECT COUNT(*) FROM principals WHERE name = 'ci-bad'`) != 0 {
+			t.Fatal("a refused invite must not create the machine")
+		}
+	})
+}
+
+func TestParseMachineTTL(t *testing.T) {
+	for in, want := range map[string]time.Duration{"1h": time.Hour, "8h": 8 * time.Hour, "36h": 36 * time.Hour, "30d": 30 * 24 * time.Hour, "90d": 90 * 24 * time.Hour, "2160h": 90 * 24 * time.Hour} {
+		if got, err := ParseMachineTTL(in); err != nil || got != want {
+			t.Errorf("%q: %v %v", in, got, err)
+		}
+	}
+	for _, in := range []string{"", "0", "59m", "91d", "0d", "-1d", "1.5d", "abc", "2161h", "8"} {
+		if _, err := ParseMachineTTL(in); code(err) != access.CodeInvalid {
+			t.Errorf("%q must be invalid: %v", in, err)
+		}
+	}
 }
