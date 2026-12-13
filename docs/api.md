@@ -181,7 +181,11 @@ Being admin does not grant secret access.
   the final page as `ku profile add <that name> --url ...`. Without it (an invite from `ku-server user invite`) the page
   shows a literal `<alias>`, which fails in a shell if pasted unchanged.)
   (24 h, single use, bound to the email); `{ "name": "ci-deploy", "machine": true }` -> 201
-  `{ "token": "ku_...", "expires_at": "..." }` (shown once; ~90 days).
+  `{ "token": "ku_...", "expires_at": "..." }` (shown once; read and write scope, 90 days). A machine invite also takes
+  `"read_only": true` (the key gets the read scope only, so every write route answers 401; the lifetime defaults to 8 h)
+  and `"ttl"` (`"8h"`, `"36h"`, `"30d"`: 1 h to 90 d, on its own or with `read_only`); anything outside that range is
+  400 `invalid-request`, and so are `read_only` or `ttl` on a person's invite. Nothing about the choice is stored
+  beyond the token's own scopes and expiry; the audit entry `token_create` records `scopes` and `ttl`.
 - `PATCH /workspace/groups/{g}` `{ "add": ["dev@example.com"], "remove": [] }` -> 204 (creates the group on first use).
 - `POST /workspace/grants` `{ "subject": "dev@example.com" | "group-name", "permission": "read" | "write", "tags": ["app:shop"] }` -> 201.
   A grant covers secrets whose tags contain all grant tags. `write` implies `read`. A machine can do only what

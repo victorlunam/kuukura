@@ -9,7 +9,7 @@ Secret values; the master key (KEK); session and machine tokens; passkeys/TOTP s
 ## Actors
 
 Members (read/write only what grants allow), admins (manage people, groups, grants; **no** secret access by role), machines (CI),
-coding agents (run under a person's session), an outside attacker, a stolen laptop, a leaked CI token, a leaving employee.
+coding agents (a command started by `ku run`, which can use whatever its OS user can reach: a person's session, or a machine key if it is given one), an outside attacker, a stolen laptop, a leaked CI token, a leaving employee.
 
 ## Trust boundaries
 
@@ -25,9 +25,9 @@ CLI <-> reverse proxy (TLS) <-> server <-> database. Google (login only). Browse
 | 4 | Stolen laptop with a live session | Reveal, `--out`, `--authorize off` and `requires_authorize` need a confirmation with the account's passkey (user verification) or authenticator app | `ku run` of plain secrets needs no confirmation |
 | 5 | Phishing of login | Passkeys (origin-bound); Google login; invite-only | TOTP/recovery codes are phishable |
 | 6 | Account takeover via Google account | A passkey or authenticator app is required on every login | Compromised Google account + passkey or authenticator app |
-| 7 | Leaked CI machine token | Scoped by grants, never reveal, never admin, never exceeds its owner; ~90 d; revoke by disabling the machine (`ku workspace disable <name>`) | Token works until revoked/expired |
+| 7 | Leaked CI machine token | Scoped by grants, never reveal, never admin, never exceeds its owner; ~90 d by default, or `--read-only` (read scope, 8 h) and `--ttl` (1 h to 90 d) chosen at invite time; revoke by disabling the machine (`ku workspace disable <name>`) | Token works until revoked/expired |
 | 8 | Malicious or leaving member | Offboarding drill: disable, rotate what they could read | Anything they already saw |
-| 9 | Coding agent leaks values | `SKILL.md`; low-value dev secrets; `requires_authorize`; rotate on leak | Accepted: an agent can print what `ku run` injects ([agents.md](agents.md)) |
+| 9 | Coding agent leaks values | `SKILL.md`; low-value dev secrets; `requires_authorize` (a machine can never receive such a secret); a machine key with `--read-only` and a short `--ttl`; `ku run` drops `KU_TOKEN`, `KU_URL` and loader/interpreter hook variables from the command's environment; rotate on leak | Accepted: an agent can print every value it is given. Isolation (another OS user, or a container without the person's home, keyring or Docker socket) is a precondition you set up, not something kuukura enforces: an agent that shares your OS user can use your session store and `--profile` ([agents.md](agents.md)) |
 | 10 | Audit tampering | Insert-only (grants/triggers; on Postgres the server refuses a role that owns the tables or can become their owner), hash chain, `ku-server audit verify` (prints rows and head hash); denials audited; every host action (`ku-server user ...`, `key rotate`, `key show`, key generation) is recorded under the reserved `ku-server` principal | A DB owner can rewrite the whole chain or cut off its newest rows; the server does not verify by itself, so verification must be run on a schedule and its head stored elsewhere |
 | 11 | Brute force / abuse | Rate limits per IP/token/principal; generic auth errors | No per-account lockout (see ASVS open items) |
 | 12 | Misconfigured proxy (plain HTTP, spoofed forwarding) | Server rejects non-HTTPS; trusts forwarded headers only from private ranges | Wrong network layout weakens IP-based limits |

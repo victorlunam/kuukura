@@ -6,7 +6,9 @@ import (
 
 	"github.com/labstack/echo/v4"
 
+	"github.com/victorlunam/kuukura/internal/access"
 	"github.com/victorlunam/kuukura/internal/auth"
+	"github.com/victorlunam/kuukura/internal/identity"
 )
 
 type inviteReq struct {
@@ -14,6 +16,9 @@ type inviteReq struct {
 	Name    string `json:"name"`
 	Machine bool   `json:"machine"`
 	Profile string `json:"profile"` // the inviter's CLI profile name: a display-only suggestion for the invitee
+	// Machine keys only: a read-only key and/or a lifetime such as "8h" or "30d" (see identity.ParseMachineTTL).
+	ReadOnly bool   `json:"read_only"`
+	TTL      string `json:"ttl"`
 }
 
 // invite creates a person invite (link, 24 h) or a machine identity (key shown once).
@@ -23,8 +28,19 @@ func (s *Server) invite(c echo.Context) error {
 		return err
 	}
 	ctx, a := c.Request().Context(), actor(c)
+	if !r.Machine && (r.ReadOnly || r.TTL != "") {
+		return access.Fail(access.CodeInvalid, "read_only and ttl apply only to machine invites")
+	}
 	if r.Machine {
-		inv, err := s.Identity.InviteMachine(ctx, a, r.Name)
+		opts := identity.MachineOptions{ReadOnly: r.ReadOnly}
+		if r.TTL != "" {
+			ttl, err := identity.ParseMachineTTL(r.TTL)
+			if err != nil {
+				return err
+			}
+			opts.TTL = ttl
+		}
+		inv, err := s.Identity.InviteMachine(ctx, a, r.Name, opts)
 		if err != nil {
 			return err
 		}
