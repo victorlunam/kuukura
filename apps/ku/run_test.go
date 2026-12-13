@@ -339,7 +339,7 @@ func TestChildEnv(t *testing.T) {
 		{"linux", []string{"NODE_OPTIONS"}, []string{"PATH=/bin", "Path=/win", "ku_token=b", "NODE_OPTIONS=d", "node_options=e", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
 		// Windows names are case-insensitive: every spelling goes, and Path stays like PATH
 		{"windows", nil, []string{"PATH=/bin", "Path=/win", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
-		{"linux", []string{"KU_TOKEN", "KU_URL", "LD_PRELOAD"}, []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_URL=c", "LD_PRELOAD=f", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
+		{"linux", []string{"KU_TOKEN", "KU_URL", "LD_PRELOAD"}, []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_URL=c", "node_options=e", "LD_PRELOAD=f", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
 		{"windows", []string{"ku_token"}, []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
 	}
 	for _, c := range cases {
