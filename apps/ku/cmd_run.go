@@ -25,7 +25,7 @@ func (a *app) cmdRun(args []string) int {
 			break
 		}
 	}
-	const runUsage = "ku run [name] [tags] [--profile <name>] [--keep-env <NAME>] -- <command>"
+	const runUsage = "ku run [name] [tags] [--profile <name>] [--keep-env <NAME[,NAME]>] -- <command>"
 	if len(command) == 0 {
 		return a.usageFail(runUsage)
 	}
@@ -37,9 +37,9 @@ func (a *app) cmdRun(args []string) int {
 	if err != nil {
 		return a.argFail("%v", err)
 	}
-	keep := p.flags["keep-env"]
-	if p.has("keep-env") && !isStrippedVar(keep, runtime.GOOS) {
-		return a.argFail("--keep-env takes the name of an environment variable that ku run removes: KU_TOKEN, KU_URL or a loader or interpreter hook such as NODE_OPTIONS")
+	keep, ok := keepNames(p.all["keep-env"], runtime.GOOS)
+	if p.has("keep-env") && !ok {
+		return a.argFail("--keep-env takes names of environment variables that ku run removes, comma-separated or repeated: KU_TOKEN, KU_URL or a loader or interpreter hook such as NODE_OPTIONS")
 	}
 	c, pr, err := a.withProfile(p.flags["profile"], true)
 	if err != nil {
@@ -69,6 +69,9 @@ func (a *app) cmdRun(args []string) int {
 	}
 
 	for _, s := range res.Secrets {
+		if isConnectionVar(s.Name, runtime.GOOS) {
+			return a.fail("%s would replace the connection ku run keeps out of the command, so it is not injected and nothing was run. Rename that secret.", s.Name)
+		}
 		if isHookVar(s.Name) {
 			return a.fail("%s would change how the command loads code, so it is not injected and nothing was run. Rename that secret.", s.Name)
 		}
@@ -125,22 +128,46 @@ func isStrippedVar(name, goos string) bool {
 	if goos == "windows" {
 		name = strings.ToUpper(name)
 	}
-	switch {
-	case name == "PATH":
+	if name == "PATH" {
 		return false
-	case name == "KU_TOKEN" || name == "KU_URL":
-		return true
 	}
-	return isHookVar(name)
+	return isConnectionVar(name, goos) || isHookVar(name)
 }
 
-// childEnv is the inherited environment without the stripped names, except keep: one name the user chose to
+// isConnectionVar names ku's own connection settings. A selected secret may not carry one of them either: next to
+// --keep-env KU_TOKEN, a planted KU_URL secret would send the machine token to a server of someone else's choosing.
+func isConnectionVar(name, goos string) bool {
+	if goos == "windows" {
+		name = strings.ToUpper(name)
+	}
+	return name == "KU_TOKEN" || name == "KU_URL"
+}
+
+// keepNames reads the values of every --keep-env: each is a comma-separated list. Empty items are skipped, and
+// every name must be one that ku run strips. It reports false when there is none or one is not.
+func keepNames(values []string, goos string) ([]string, bool) {
+	var names []string
+	for _, v := range values {
+		for _, n := range strings.Split(v, ",") {
+			if n = strings.TrimSpace(n); n == "" {
+				continue
+			}
+			if !isStrippedVar(n, goos) {
+				return nil, false
+			}
+			names = append(names, n)
+		}
+	}
+	return names, len(names) > 0
+}
+
+// childEnv is the inherited environment without the stripped names, except the keep names the user chose to
 // pass on (`--keep-env`). Only inherited entries are filtered; the selected secrets are appended by the caller.
-func childEnv(environ []string, keep, goos string) []string {
+func childEnv(environ, keep []string, goos string) []string {
 	out := make([]string, 0, len(environ))
 	for _, e := range environ {
 		name, _, _ := strings.Cut(e, "=")
-		if isStrippedVar(name, goos) && !(keep != "" && sameEnvName(name, keep, goos)) {
+		if isStrippedVar(name, goos) && !slices.ContainsFunc(keep, func(k string) bool { return sameEnvName(name, k, goos) }) {
 			continue
 		}
 		out = append(out, e)

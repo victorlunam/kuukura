@@ -11,7 +11,7 @@ A release is a tag: its section is copied into the GitHub release notes.
 - `ku workspace invite <name> --machine` takes `--read-only` (a key with the read scope only, 8 hours unless
   `--ttl` is given) and `--ttl <1h-90d>` (`8h`, `36h`, `30d`). The default key is unchanged: read and write, 90 days.
   The API's machine invite accepts `read_only` and `ttl`, and the key's audit entry records its scopes and lifetime.
-- `ku run --keep-env <NAME>` passes one removed variable (see below) on to the command.
+- `ku run --keep-env <NAME>[,<NAME>]` passes removed variables (see below) on to the command; the flag may be repeated.
 
 ### Changed
 
@@ -19,7 +19,11 @@ A release is a tag: its section is copied into the GitHub release notes.
   interpreter hook variables it already refuses as secret names (`LD_PRELOAD`, `NODE_OPTIONS`, `PYTHONPATH`,
   `JAVA_TOOL_OPTIONS`, any `DYLD_*`, and the rest of that list), to the command it starts. `PATH` and the other
   variables stay, and the selected secrets are added as before. A command that calls `ku` itself needs
-  `--keep-env KU_TOKEN` (one name per run). `KU_PROFILE` is not removed and removing it would not be a boundary.
+  `--keep-env KU_TOKEN,KU_URL` (`KU_TOKEN` is read only together with `KU_URL`). CI or scripts that relied on an
+  inherited `NODE_OPTIONS`, `PYTHONPATH` or another listed hook variable reaching the command must pass it with
+  `--keep-env <NAME>`. `KU_PROFILE` is not removed and removing it would not be a boundary.
+- `ku run` now refuses a selected secret named `KU_TOKEN` or `KU_URL` (before anything runs), as it already does for
+  hook variable names.
 - The agent guide, the skill and the threat model now say plainly that an agent can print every value it is
   given, that isolation (another OS user, or a container without your home, keyring or Docker socket) is for you to
   set up, that a machine cannot receive a `requires_authorize` secret, that a machine reads only what its owner can

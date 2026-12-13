@@ -129,16 +129,22 @@ ku workspace grant agent-dev read app:shop env:dev
 
 `PATH` and everything else stay (names match case-insensitively on Windows). Only inherited variables are filtered:
 the secrets you selected are added afterwards as before. `KU_PROFILE` is not removed (see "Isolation is your job").
-A secret that is itself named `KU_TOKEN` or `KU_URL` is still injected; avoid those names. A secret named like a hook
-variable, or `PATH`, is still refused.
+A selected secret named `KU_TOKEN` or `KU_URL` is refused, like one named like a hook variable or `PATH`: the run
+fails before anything starts and names the secret. (Otherwise a planted `KU_URL` secret next to
+`--keep-env KU_TOKEN` would send the inherited token to a server of someone else's choosing.)
 
 **Breaking change for nested `ku`:** a command that itself calls `ku` with `KU_URL` and `KU_TOKEN` in the environment
-no longer finds them. Pass one name back with `--keep-env`:
+no longer finds them. A nested `ku` needs both, since `KU_TOKEN` is read only together with `KU_URL`. Pass names back
+with `--keep-env`:
 
 ```sh
-ku run app:shop env:dev --keep-env KU_TOKEN -- ./script-that-calls-ku.sh
+ku run app:shop env:dev --keep-env KU_TOKEN,KU_URL -- ./script-that-calls-ku.sh
 ku run app:shop env:dev --keep-env NODE_OPTIONS -- node build.js
 ```
 
-`--keep-env` takes exactly one name, and only one of the names removed above; anything else is a usage error and
-nothing runs. To restore two names, wrap the command or set them inside it.
+`--keep-env` takes a comma-separated list, and may be repeated (`--keep-env KU_TOKEN --keep-env KU_URL`). Empty items
+are ignored. Every name must be one of the names removed above; anything else, even inside a list, is a usage error
+and nothing runs. Keep only what the command needs: each kept name is passed to everything the command starts.
+
+CI or scripts that relied on an inherited `NODE_OPTIONS`, `PYTHONPATH` or another hook variable reaching the command
+must now pass it with `--keep-env <NAME>`.

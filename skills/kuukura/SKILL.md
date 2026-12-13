@@ -12,7 +12,7 @@ a child process can read and print every value it is given. Use only narrow, low
 Isolation (another OS user, or a container without the person's home folder, keyring or Docker socket) is the
 user's to set up; kuukura does not enforce it. A machine key never receives a secret marked as needing confirmation.
 `ku run` does not pass `KU_TOKEN`, `KU_URL` or loader/interpreter hook variables on to the command; do not work
-around that with `--keep-env` unless the user asked for it.
+around that with `--keep-env` (a nested `ku` needs `--keep-env KU_TOKEN,KU_URL`) unless the user asked for it.
 
 ## Safe workflow
 

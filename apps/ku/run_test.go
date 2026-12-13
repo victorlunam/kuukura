@@ -253,7 +253,7 @@ func TestRunRefusesLoaderAndInterpreterHooks(t *testing.T) {
 }
 
 // The command does not inherit ku's own connection settings or the variables that make a program load code; it keeps
-// PATH and everything else, and still gets the selected secrets. --keep-env restores exactly one stripped name.
+// PATH and everything else, and still gets the selected secrets. --keep-env restores the stripped names it lists, and no others.
 func TestRunChildEnvironment(t *testing.T) {
 	storagetest.Each(t, func(t *testing.T, kind string, p storage.Provider) {
 		w, _ := userWorld(t, p)
@@ -282,10 +282,22 @@ func TestRunChildEnvironment(t *testing.T) {
 		if !strings.HasPrefix(r.out, "token=[ku_fake_inherited_token] url=[] node=[] ") {
 			t.Fatalf("--keep-env KU_TOKEN: %q", r.out)
 		}
+		// the pair for a nested ku, as a comma list, as a repeated flag, and mixed (spaces and empty items are ignored)
+		pair := "token=[ku_fake_inherited_token] url=[https://inherited.example.test] node=[] dyld=[] profile=[fake-profile] keep=[kept] path=[set] key=[fake-api-value]\n"
+		for _, flags := range [][]string{
+			{"--keep-env", "KU_TOKEN,KU_URL"},
+			{"--keep-env", "KU_TOKEN", "--keep-env", "KU_URL"},
+			{"--keep-env=KU_TOKEN", "--keep-env", " KU_URL ,,"},
+		} {
+			args := append(append([]string{"run", "app:shop", "env:dev"}, flags...), "--", "sh", "-c", script)
+			if r = mustOK(t, w.ku("", false, nil, args...)); r.out != pair {
+				t.Fatalf("%v:\n%q\nwant %q", flags, r.out, pair)
+			}
+		}
 
 		// a name ku run does not strip is a usage error, and nothing runs
 		marker := filepath.Join(t.TempDir(), "ran")
-		for _, name := range []string{"PATH", "KEEP_ME", "HOME"} {
+		for _, name := range []string{"PATH", "KEEP_ME", "HOME", "KU_TOKEN,HOME", "NODE_OPTIONS,KEEP_ME", ",", ""} {
 			r = w.ku("", false, nil, "run", "app:shop", "env:dev", "--keep-env", name, "--", "touch", marker)
 			if r.code != 2 || fileExists(marker) {
 				t.Fatalf("--keep-env %s: %d %q", name, r.code, r.errOut)
@@ -294,18 +306,41 @@ func TestRunChildEnvironment(t *testing.T) {
 	})
 }
 
+// A selected secret named like ku's own connection settings is refused before anything runs: with --keep-env
+// KU_TOKEN it would send the inherited token to a server the secret's writer chose.
+func TestRunRefusesConnectionSecretNames(t *testing.T) {
+	storagetest.Each(t, func(t *testing.T, kind string, p storage.Provider) {
+		w, _ := userWorld(t, p)
+		marker := filepath.Join(t.TempDir(), "ran")
+		for _, name := range []string{"KU_TOKEN", "KU_URL"} {
+			mustOK(t, w.ku("https://planted.example.test\n", false, nil, "secret", "set", name, "app:shop", "env:dev", "--yes"))
+			for _, extra := range [][]string{nil, {"--keep-env", "KU_TOKEN"}} {
+				args := append(append([]string{"run", "app:shop", "env:dev"}, extra...), "--", "touch", marker)
+				r := w.ku("", false, nil, args...)
+				if r.code != 1 || !strings.Contains(r.errOut, name+" would replace the connection") || fileExists(marker) {
+					t.Fatalf("%s %v: %d %q", name, extra, r.code, r.errOut)
+				}
+				noValue(t, r, "planted.example.test")
+			}
+			mustOK(t, w.ku("", false, nil, "secret", "archive", name))
+		}
+	})
+}
+
 func TestChildEnv(t *testing.T) {
 	environ := []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_URL=c", "NODE_OPTIONS=d", "node_options=e",
 		"LD_PRELOAD=f", "DYLD_INSERT_LIBRARIES=g", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}
 	cases := []struct {
-		goos, keep string
-		want       []string
+		goos string
+		keep []string
+		want []string
 	}{
-		{"linux", "", []string{"PATH=/bin", "Path=/win", "ku_token=b", "node_options=e", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
-		{"linux", "NODE_OPTIONS", []string{"PATH=/bin", "Path=/win", "ku_token=b", "NODE_OPTIONS=d", "node_options=e", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
+		{"linux", nil, []string{"PATH=/bin", "Path=/win", "ku_token=b", "node_options=e", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
+		{"linux", []string{"NODE_OPTIONS"}, []string{"PATH=/bin", "Path=/win", "ku_token=b", "NODE_OPTIONS=d", "node_options=e", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
 		// Windows names are case-insensitive: every spelling goes, and Path stays like PATH
-		{"windows", "", []string{"PATH=/bin", "Path=/win", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
-		{"windows", "ku_token", []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
+		{"windows", nil, []string{"PATH=/bin", "Path=/win", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
+		{"linux", []string{"KU_TOKEN", "KU_URL", "LD_PRELOAD"}, []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_URL=c", "LD_PRELOAD=f", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
+		{"windows", []string{"ku_token"}, []string{"PATH=/bin", "Path=/win", "KU_TOKEN=a", "ku_token=b", "KU_PROFILE=h", "HOME=/h", "=C:=C:\\", "NOEQUALS"}},
 	}
 	for _, c := range cases {
 		if got := childEnv(environ, c.keep, c.goos); !slices.Equal(got, c.want) {
