@@ -107,7 +107,7 @@ func TestWorkspaceInviteMachineOptions(t *testing.T) {
 		// a bad ttl is refused by the server with a clear message
 		for _, ttl := range []string{"10m", "91d", "soon"} {
 			r := w.ku("", false, nil, "workspace", "invite", "bad-ttl", "--machine", "--ttl", ttl)
-			if r.code != 1 || !strings.Contains(r.errOut, "ttl must be a duration between 1h and 90d") || r.out != "" {
+			if r.code != 1 || !strings.Contains(r.errOut, "Ttl must be a duration between 1h and 90d") || r.out != "" {
 				t.Errorf("ttl %s: %d %q %q", ttl, r.code, r.out, r.errOut)
 			}
 		}
