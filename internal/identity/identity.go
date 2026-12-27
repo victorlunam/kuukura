@@ -6,6 +6,7 @@ import (
 	"database/sql"
 	"errors"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -61,10 +62,51 @@ func (s *Service) InviteHuman(ctx context.Context, a access.Actor, email string)
 	return inv, err
 }
 
+// Bounds of a machine key's lifetime when the admin chooses one, and the default of a read-only key.
+const (
+	MinMachineTTL      = time.Hour
+	MaxMachineTTL      = auth.MachineKeyTTL
+	ReadOnlyMachineTTL = 8 * time.Hour
+)
+
+// MachineOptions narrows the key of a new machine. The zero value is the default key: read and write, 90 days.
+// Nothing here is stored beyond the token itself: authorization keeps reading the token's scopes.
+type MachineOptions struct {
+	ReadOnly bool          // issue the read scope only
+	TTL      time.Duration // key lifetime; zero means the default (8 h read-only, otherwise 90 days)
+}
+
+// ParseMachineTTL reads a lifetime such as "8h", "36h" or "30d" (Go durations plus a whole number of days).
+func ParseMachineTTL(s string) (time.Duration, error) {
+	bad := access.Fail(access.CodeInvalid, "ttl must be a duration between 1h and 90d, such as 8h or 30d")
+	if days, ok := strings.CutSuffix(s, "d"); ok {
+		n, err := strconv.Atoi(days)
+		if err != nil || n < 1 || n > 90 {
+			return 0, bad
+		}
+		return time.Duration(n) * 24 * time.Hour, nil
+	}
+	d, err := time.ParseDuration(s)
+	if err != nil || d < MinMachineTTL || d > MaxMachineTTL {
+		return 0, bad
+	}
+	return d, nil
+}
+
 // InviteMachine creates a machine identity owned by the admin and returns its key once.
-func (s *Service) InviteMachine(ctx context.Context, a access.Actor, name string) (Invite, error) {
+func (s *Service) InviteMachine(ctx context.Context, a access.Actor, name string, o MachineOptions) (Invite, error) {
 	if !machineRE.MatchString(name) || name == HostName {
 		return Invite{}, access.Fail(access.CodeInvalid, "machine names use a-z, 0-9, dot, dash, underscore ("+HostName+" is reserved)")
+	}
+	scopes, ttl := []string{auth.ScopeRead, auth.ScopeWrite}, auth.MachineKeyTTL
+	if o.ReadOnly {
+		scopes, ttl = []string{auth.ScopeRead}, ReadOnlyMachineTTL
+	}
+	if o.TTL != 0 {
+		if o.TTL < MinMachineTTL || o.TTL > MaxMachineTTL {
+			return Invite{}, access.Fail(access.CodeInvalid, "ttl must be a duration between 1h and 90d, such as 8h or 30d")
+		}
+		ttl = o.TTL
 	}
 	var inv Invite
 	err := access.AdminTx(ctx, s.p, s.log, a, "invite", func(tx *sql.Tx) error {
@@ -75,7 +117,7 @@ func (s *Service) InviteMachine(ctx context.Context, a access.Actor, name string
 		if _, err := tx.ExecContext(ctx, s.p.Rebind(`INSERT INTO principals (id, kind, name, owner_id, status) VALUES (?, 'machine', ?, ?, 'active')`), id, name, a.ID); err != nil {
 			return err
 		}
-		iss, err := s.tokens.Issue(ctx, tx, id, auth.KindMachineKey, []string{auth.ScopeRead, auth.ScopeWrite}, auth.MachineKeyTTL)
+		iss, err := s.tokens.Issue(ctx, tx, id, auth.KindMachineKey, scopes, ttl)
 		if err != nil {
 			return err
 		}
@@ -85,7 +127,7 @@ func (s *Service) InviteMachine(ctx context.Context, a access.Actor, name string
 			return err
 		}
 		return s.log.Append(ctx, tx, audit.Entry{Principal: a.ID, Action: "token_create", IP: a.IP, TargetType: "token", TargetID: &iss.ID,
-			Metadata: map[string]any{"kind": "machine_key"}})
+			Metadata: map[string]any{"kind": "machine_key", "scopes": scopes, "ttl": ttl.String()}})
 	})
 	return inv, err
 }

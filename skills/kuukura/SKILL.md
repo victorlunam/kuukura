@@ -1,6 +1,6 @@
 ---
 name: kuukura
-description: Use the ku CLI to discover secrets by name and run commands with credentials from a Kuukura vault without exposing values. Use when a task needs API keys, tokens, certificates, environment variables, or troubleshooting ku run selectors and access errors. Not for administering the vault or retrieving plaintext secrets.
+description: Use the ku CLI to discover secrets by name and run commands with credentials from a Kuukura vault, without printing or retrieving the values. Use when a task needs API keys, tokens, certificates, environment variables, or troubleshooting ku run selectors and access errors. Not for administering the vault or retrieving plaintext secrets.
 license: MIT
 compatibility: Requires the ku CLI, network access to a Kuukura server, and a user-configured profile and session.
 ---
@@ -8,7 +8,11 @@ compatibility: Requires the ku CLI, network access to a Kuukura server, and a us
 # Kuukura secrets
 
 Run programs with secrets; do not retrieve their values. This skill is guidance, not a security boundary:
-a child process can read or leak injected credentials. Use only narrow, low-value development credentials.
+a child process can read and print every value it is given. Use only narrow, low-value development credentials.
+Isolation (another OS user, or a container without the person's home folder, keyring or Docker socket) is the
+user's to set up; kuukura does not enforce it. A machine key never receives a secret marked as needing confirmation.
+`ku run` does not pass `KU_TOKEN`, `KU_URL` or loader/interpreter hook variables on to the command; do not work
+around that with `--keep-env` (a nested `ku` needs `--keep-env KU_TOKEN,KU_URL`) unless the user asked for it.
 
 ## Safe workflow
 

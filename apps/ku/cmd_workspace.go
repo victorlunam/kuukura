@@ -10,7 +10,7 @@ import (
 
 // workspaceUsage is the usage line of each `ku workspace` verb.
 var workspaceUsage = map[string]string{
-	"invite":  "ku workspace invite <email> | <name> --machine",
+	"invite":  "ku workspace invite <email> | <name> --machine [--read-only] [--ttl <1h-90d>]",
 	"group":   "ku workspace group <group> +<identity> -<identity>",
 	"grant":   "ku workspace grant <identity|group> <read|write> <tags>",
 	"ungrant": "ku workspace ungrant <identity|group> <tags>",
@@ -43,12 +43,13 @@ func (a *app) cmdWorkspace(args []string) int {
 	if !known {
 		return a.usageFail(workspaceVerbs)
 	}
-	p, ok := a.parse(line, args[1:], []string{"profile"}, "machine")
+	p, ok := a.parse(line, args[1:], []string{"profile", "ttl"}, "machine", "read-only")
 	if !ok {
 		return cli.ExitUsage
 	}
 	pos := p.pos
-	if p.has("machine") && sub != "invite" || !workspaceArity(sub, len(pos)) {
+	// --read-only and --ttl shape a machine key, so they need --machine (which itself belongs to invite only)
+	if (p.has("machine") && sub != "invite") || ((p.has("read-only") || p.has("ttl")) && !p.has("machine")) || !workspaceArity(sub, len(pos)) {
 		return a.usageFail(line)
 	}
 	if sub == "audit" {
@@ -67,7 +68,14 @@ func (a *app) cmdWorkspace(args []string) int {
 			var r struct {
 				Token string `json:"token"`
 			}
-			if err := c.call("POST", "/workspace/invites", map[string]any{"name": pos[0], "machine": true}, &r); err != nil {
+			body := map[string]any{"name": pos[0], "machine": true}
+			if p.has("read-only") {
+				body["read_only"] = true
+			}
+			if p.has("ttl") {
+				body["ttl"] = p.flags["ttl"]
+			}
+			if err := c.call("POST", "/workspace/invites", body, &r); err != nil {
 				return report(err)
 			}
 			a.say("✓ Created %s. This token is shown once. Store it in CI as KU_TOKEN:", pos[0])

@@ -276,7 +276,10 @@ cannot be reached the link is kept and the command exits 1. Machines (`KU_TOKEN`
 
 CI: create a machine token with `ku workspace invite ci-deploy --machine` (shown once), grant it `read` on the tags it
 needs, and store it as `KU_TOKEN` next to `KU_URL`. A machine can do only what both its own grants and its owner's
-grants allow, and can never reveal a value.
+grants allow (it reads only what the admin who invited it can read), and can never reveal a value or receive a
+`requires_authorize` secret. The key is read and write for 90 days by default. For a job that only reads, add
+`--read-only` (read scope only, 8 hours unless `--ttl` says otherwise) and, for any key, `--ttl 1h` to `--ttl 90d`
+(`36h`, `30d`).
 
 Confirmations (reveal, `--out`, `--authorize off`, secrets marked `requires_authorize`) open a browser page on your
 instance and use what your account has: your passkey (with user verification) or a code from your authenticator app.
