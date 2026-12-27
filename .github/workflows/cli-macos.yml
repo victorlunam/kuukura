@@ -1,0 +1,30 @@
+name: cli-macos
+on:
+  push:
+    branches: [main]
+    paths: ['apps/ku/**', 'go.mod', 'go.sum', '.github/workflows/cli-macos.yml']
+  pull_request:
+    paths: ['apps/ku/**', 'go.mod', 'go.sum', '.github/workflows/cli-macos.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cli-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cli-macos:
+    runs-on: macos-latest
+    env:
+      VAULT_STORAGE: sqlite
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: "1.26"
+          check-latest: true
+      - run: go build ./apps/ku
+      - run: go vet ./apps/ku
+      - run: go test -count=1 ./apps/ku
