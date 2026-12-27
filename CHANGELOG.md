@@ -6,6 +6,11 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ## [Unreleased]
 
+### Security
+
+- `github.com/labstack/echo/v4` v4.16.6 (GO-2026-6872 and GO-2026-6875). Also `github.com/aws/aws-sdk-go-v2` v1.47.4, `github.com/aws/aws-sdk-go-v2/config` v1.33.10, `github.com/aws/aws-sdk-go-v2/service/kms` v1.61.6, and `modernc.org/sqlite` v1.61.0.
+- `golang.org/x/net` v0.65.0 (GO-2026-7052) and `github.com/go-jose/go-jose/v4` v4.1.9 (GO-2026-6813, GO-2026-6812, and GO-2026-6810). Also `golang.org/x/crypto` v0.61.0, `golang.org/x/term` v0.49.0, `golang.org/x/sync` v0.25.0, `golang.org/x/sys` v0.51.0, and `golang.org/x/text` v0.45.0.
+
 ## [2026.10.16] - 2026-10-28
 
 ### Changed
