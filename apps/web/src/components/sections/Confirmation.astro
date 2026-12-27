@@ -13,7 +13,7 @@ import done from '~/assets/screens/done-dark.webp';
 const checks = [
   { icon: 'fingerprint', html: '<b>Passkeys with user verification,</b> or an authenticator app.' },
   { icon: 'check', html: '<b>Single use and 60 seconds,</b> bound to you, the action and the secrets.' },
-  { icon: 'machine', html: '<b>Machines never confirm.</b> A CI token can never reveal a value, and an agent cannot give your passkey.' },
+  { icon: 'machine', html: '<b>Machines never confirm.</b> A machine token (CI) can never reveal a value, and an agent cannot give your passkey.' },
   { icon: 'key', html: '<b>Mark a secret <code>requires_authorize</code></b> and even <code>ku run</code> asks first.' },
 ] as const;
 const flow = [

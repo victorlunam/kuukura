@@ -19,7 +19,7 @@ import doneLight from '~/assets/screens/done-light.webp';
 
 kuukura is a self-hosted secrets vault for small teams. You run one small server with one database; your team uses
 the `ku` CLI to save secrets and to run programs with them. Values are decrypted only on your server, every
-decision is written to a tamper-evident audit log, and revealing a value needs the person's own passkey or
+decision is written to a hash-chained audit log, and revealing a value needs the person's own passkey or
 authenticator app.
 
 **Start here.** New: [try it locally](/docs/local-testing/). Operator: [deploy it for your team](/docs/deploy/).
@@ -46,7 +46,7 @@ Developer: [the command reference](/docs/cli/).
   ten recovery codes. **Machines** (CI) use a token limited by their own grants and their owner's, and can never
   reveal a value.
 - **`ku run -- <command>`** starts a program with the secrets it is allowed to read in its environment (file secrets
-  arrive as a temporary path). It is how people, CI and coding agents use secrets without seeing them.
+  arrive as a temporary path). It is how people, CI and coding agents run commands with secrets under their grants. An agent can still print what `ku run` injects, so give agents dev secrets only.
 - **Confirmations.** Revealing a value, saving it to a file, turning confirmation off, and running with secrets marked
   `requires_authorize` open a page on your server that says what you are confirming and asks for your passkey or a
   code from your authenticator app.
@@ -83,8 +83,8 @@ These are the server's real pages: the invitation, adding a passkey, a confirmat
 
 ## Is it for you?
 
-It is for one organization that wants to run its own vault, signs in with Google, uses CI and local development,
-and wants people and machines to see only the secrets they are granted.
+It is for one organization that wants to run its own vault, signs in with Google, uses CI, local development and coding agents,
+and wants people, machines and agents to see only the secrets they are granted.
 
 It is not for you if you need dynamic (short-lived, generated) secrets, SSO or SAML sign-in, several organizations
 on one instance, or a vendor with a support contract. kuukura has one maintainer and uses calendar versions; see

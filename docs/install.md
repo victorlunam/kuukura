@@ -135,5 +135,5 @@ command's own output through unchanged and returns its exit code.
 - **Linux**: with a desktop keyring running, the session goes there; over SSH or in a container it goes to the private file.
 - **Windows**: the Credential Manager holds the session. Windows has no Unix file modes, so the private-file fallback
   relies on your user profile folder's permissions. Use Windows Terminal or PowerShell 7 for the ✓ and ✗ marks.
-  `ku run` runs your command directly; file secrets are written to a temporary folder and deleted when it ends.
+  `ku run` runs your command directly; file secrets are written to a temporary folder and deleted when it ends. If `ku` is killed (SIGKILL) or the machine loses power, that folder can be left behind.
   The Windows build is tested for compilation and for the OS-specific parts in CI; the full flow is not run on Windows in CI.

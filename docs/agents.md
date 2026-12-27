@@ -2,7 +2,7 @@
 
 There is no MCP server and no credential proxy. An agent uses `ku run` to start a command with secrets in its
 environment, and `ku secret list` to see which secrets exist. It does so under either a person's session or a
-machine key (see below). The [Kuukura skill](../skills/kuukura/SKILL.md) teaches discovery,
+machine key (see below). The [kuukura skill](../skills/kuukura/SKILL.md) teaches discovery,
 scoped execution, safe handling of file secrets, and stopping on access or confirmation errors.
 
 ## Install the skill
@@ -31,7 +31,7 @@ Discover it on [skills.sh](https://skills.sh/victorlunam/kuukura/kuukura).
 
 ## Versions and updates
 
-The skill shares Kuukura's release tags: the Git tag is its version, not a separately maintained frontmatter
+The skill shares kuukura's release tags: the Git tag is its version, not a separately maintained frontmatter
 number. The default install follows the repository's default branch and may include unreleased changes.
 For a released snapshot, choose a tag from [Releases](https://github.com/victorlunam/kuukura/releases), set
 `KUUKURA_TAG` to that exact tag, and install:
@@ -65,7 +65,7 @@ installation telemetry; listing and ranking are not guaranteed immediately after
 `DISABLE_TELEMETRY=1` or `DO_NOT_TRACK=1` disables telemetry and security-audit requests in the skills CLI.
 
 Maintainers update the skill, this guide and the Unreleased changelog together. CI checks the skill's format
-and safety instructions. A normal Kuukura release tag versions the skill and packages the download through
+and safety instructions. A normal kuukura release tag versions the skill and packages the download through
 [release.yml](../.github/workflows/release.yml); no second release counter or registry credential is needed.
 
 ## Accepted residual risk
@@ -74,7 +74,7 @@ and safety instructions. A normal Kuukura release tag versions the skill and pac
 print every value it is given**: it can make the command print its environment, or read the temp file. The skill
 asks agents not to; nothing technical stops a determined or confused agent. Revealing a value by hand
 (`ku secret get --reveal`) needs a confirmation with your passkey or authenticator app, which an
-agent cannot give, but `ku run` does not, unless the secret is marked `requires_authorize`.
+agent cannot give, but by default `ku run` does not (a secret marked `requires_authorize` does ask, see below).
 
 ## Isolation is your job
 
@@ -101,6 +101,7 @@ folder, your keyring or the Docker socket, and give that environment only the ma
 - **A machine key** is a separate identity you can give narrow grants, disable on its own, and limit in time. A machine
   reads only what its owner (the admin who invited it) can read **and** what it was granted, so grant it on a few
   tags only; it can never reveal a value or confirm anything.
+- The audit log records the person or machine whose session or key was used, not the agent.
 
 Create a narrower key for an agent:
 

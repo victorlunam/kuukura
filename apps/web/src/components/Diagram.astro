@@ -11,7 +11,7 @@ const wide = {
   clients: [
     { x: 24, y: 90, w: 232, h: 86, title: 'ku (CLI)', sub: ['people'], at: 4 },
     { x: 24, y: 250, w: 232, h: 86, title: 'CI job', sub: ['machine token'], at: 8 },
-    { x: 24, y: 410, w: 232, h: 86, title: 'AI agent', sub: ['through ku run'], at: 12 },
+    { x: 24, y: 410, w: 232, h: 86, title: 'Coding agent', sub: ["person's session, ku run"], at: 12 },
   ] as Box[],
   tls: ['M256 133 C350 133 342 263 436 263', 'M256 293 C340 293 352 303 436 303', 'M256 453 C350 453 342 343 436 343'],
   tlsLabel: { x: 346, y: 303 },
@@ -42,11 +42,11 @@ const wide = {
 const tall = {
   vb: '0 0 360 800',
   clients: [
-    { x: 6, y: 12, w: 110, h: 70, title: 'ku (CLI)', sub: ['people'], at: 4 },
-    { x: 125, y: 12, w: 110, h: 70, title: 'CI job', sub: ['machine token'], at: 8 },
-    { x: 244, y: 12, w: 110, h: 70, title: 'AI agent', sub: ['via ku run'], at: 12 },
+    { x: 6, y: 12, w: 108, h: 86, title: 'ku (CLI)', sub: ['people'], at: 4 },
+    { x: 122, y: 12, w: 108, h: 86, title: 'CI job', sub: ['machine token'], at: 8 },
+    { x: 238, y: 12, w: 118, h: 86, title: 'Coding agent', sub: ["person's session", 'ku run'], at: 12 },
   ] as Box[],
-  tls: ['M61 82 C61 130 140 124 140 170', 'M180 82 L180 170', 'M299 82 C299 130 220 124 220 170'],
+  tls: ['M60 98 C60 140 140 130 140 170', 'M176 98 L176 170', 'M297 98 C297 140 220 130 220 170'],
   tlsLabel: { x: 180, y: 128 },
   server: { x: 30, y: 170, w: 300, h: 214 },
   pills: [
@@ -96,7 +96,7 @@ const range = (a: number, b: number) => `--a: ${a}%; --b: ${b}%`;
       return (
         <svg class={name} viewBox={d.vb} role="img" aria-labelledby={`diagram-${name}`}>
           <title id={`diagram-${name}`}>
-            The ku CLI, CI jobs and AI agents talk to ku-server over TLS. The server authorizes, decrypts and audits.
+            The ku CLI, CI jobs and coding agents (through a person's session) talk to ku-server over TLS. The server authorizes, decrypts and audits.
             The database, SQLite or Postgres, holds only ciphertext and wrapped keys. The master key comes from a
             file, an environment variable or AWS KMS. Google is used for sign-in only, and confirmations use your
             passkey or authenticator app.

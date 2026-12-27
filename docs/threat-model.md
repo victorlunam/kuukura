@@ -1,6 +1,6 @@
 # Threat model walkthrough
 
-Walk through this before real secrets go in. Decryption happens only on the server; the CLI is a secure channel.
+Walk through this before real secrets go in. Values are decrypted only on your server; the CLI is a secure channel.
 
 ## Assets
 
@@ -9,7 +9,7 @@ Secret values; the master key (KEK); session and machine tokens; passkeys/TOTP s
 ## Actors
 
 Members (read/write only what grants allow), admins (manage people, groups, grants; **no** secret access by role), machines (CI),
-coding agents (a command started by `ku run`, which can use whatever its OS user can reach: a person's session, or a machine key if it is given one), an outside attacker, a stolen laptop, a leaked CI token, a leaving employee.
+coding agents (a command started by `ku run`, which can use whatever its OS user can reach: a person's session, or a machine key if it is given one), an outside attacker, a stolen laptop, a leaked CI machine token, a leaving employee.
 
 ## Trust boundaries
 
