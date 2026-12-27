@@ -1,5 +1,5 @@
 # documentation: https://github.com/victorlunam/kuukura/blob/main/docs/deploy.md
-# slogan: Self-hosted secrets vault for small teams, with an audit log and confirmations by passkey.
+# slogan: Self-hosted secrets vault for teams that want tighter control, with an audit log and confirmations by passkey.
 # category: security
 # tags: secrets,vault,security,encryption,self-hosted
 # logo: svgs/kuukura.svg
