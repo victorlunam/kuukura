@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="The vault wheel inside the your-server boundary">
+  <style>
+    :root{--ink:#1A1816;--muted:#5C5752;--card:#FFFFFF;--soft:#EFEBE3;--hollow:#DDD8CF;--acc:#9C4E1A;--amber:#C26D2E}
+    @media (prefers-color-scheme:dark){:root{--ink:#F3EFE8;--muted:#A39E96;--card:#191715;--soft:#221F1C;--hollow:#3A3530;--acc:#E08E52;--amber:#E08E52}}
+    .s-ink{stroke:var(--ink)}.s-mut{stroke:var(--muted)}.s-acc{stroke:var(--acc)}.s-card{stroke:var(--card)}
+    .f-ink{fill:var(--ink)}.f-card{fill:var(--card)}.f-soft{fill:var(--soft)}.f-hollow{fill:var(--hollow)}.f-acc{fill:var(--acc)}.f-amber{fill:var(--amber)}
+  </style>
+  <circle class="f-soft" cx="120" cy="80" r="62"/>
+  <ellipse class="f-soft" cx="120" cy="147" rx="74" ry="6.5"/>
+  <!-- canonical vault-custody icon, scaled -->
+  <g transform="translate(48 20) scale(6)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect class="s-ink" x="2.5" y="2.5" width="19" height="19" rx="4" stroke-width="1.75" stroke-dasharray="2.2 2.4"/>
+    <path class="s-ink" d="M13.75 6.55 A5.6 5.6 0 1 1 10.25 6.55" stroke-width="1.75"/>
+    <path class="s-acc" d="M12 5.1 V7.6" stroke-width="1.75"/>
+    <path class="s-ink" d="M13.75 12 H16.9 M11.1 13.5 L9.55 16.2 M11.1 10.5 L9.55 7.8" stroke-width="1.75"/>
+    <circle class="s-ink" cx="12" cy="12" r="1.7" stroke-width="1.75"/>
+  </g>
+</svg>

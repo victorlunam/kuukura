@@ -1,32 +1,52 @@
 ---
-// The product logo (mark + outlined wordmark), drawn from the server's own logo.svg so the two cannot drift.
-// The tile follows --k-tile and the wordmark follows currentColor, so it works in both docs themes.
-import logo from '~/generated/brand/logo.svg?raw';
-
+// The product lockup, consumed from the frozen light and dark files. Theme CSS picks the file; nothing is redrawn.
 interface Props {
   class?: string;
   height?: number;
 }
 const { class: className, height = 28 } = Astro.props;
-
-const word = logo.match(/<path class="word"([^>]*)\/>/)?.[1];
-const mark = logo
-  .replace(/^[\s\S]*?<\/style>/, '')
-  .replace(/<path class="word"[^>]*\/>[\s\S]*$/, '')
-  .replace('class="tile"', 'fill="var(--k-tile, #071519)"');
-if (!word) throw new Error('logo.svg: wordmark path not found');
-const svg = `${mark}<path stroke="currentColor"${word}/>`;
-const width = Math.round((height * 247) / 64);
+const width = Math.round((height * 131.31) / 40);
 ---
 
-<svg
-  class={className}
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 247 64"
-  width={width}
-  height={height}
-  fill="none"
-  role="img"
-  aria-label="kuukura"
-  set:html={svg}
-/>
+<span class:list={['k-logo', className]} style={`--k-logo-h: ${height}px; --k-logo-w: ${width}px`}>
+  <img class="k-logo-light" src="/brand/logo-light.svg" width={width} height={height} alt="kuukura" />
+  <img class="k-logo-dark" src="/brand/logo-dark.svg" width={width} height={height} alt="" />
+</span>
+
+<style>
+  .k-logo {
+    display: inline-flex;
+    width: var(--k-logo-w);
+    height: var(--k-logo-h);
+  }
+  .k-logo img {
+    width: 100%;
+    height: 100%;
+  }
+  .k-logo img.k-logo-light {
+    display: block;
+  }
+  .k-logo img.k-logo-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .k-logo img.k-logo-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .k-logo img.k-logo-dark {
+      display: block;
+    }
+  }
+  :global(:root[data-theme='dark']) .k-logo img.k-logo-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .k-logo img.k-logo-dark {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .k-logo img.k-logo-light {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .k-logo img.k-logo-dark {
+    display: none;
+  }
+</style>

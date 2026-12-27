@@ -15,6 +15,8 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ### Changed
 
+- The product brand is Dir 1 · Bóveda Precisa: a vault-wheel mark, copper as the only accent, Instrument Sans and
+  JetBrains Mono, and five canonical 24×24 icons. Shield marks and the previous teal/amber palette are gone.
 - **Breaking for nested `ku`:** `ku run` no longer passes the inherited `KU_TOKEN` and `KU_URL`, nor the loader and
   interpreter hook variables it already refuses as secret names (`LD_PRELOAD`, `NODE_OPTIONS`, `PYTHONPATH`,
   `JAVA_TOOL_OPTIONS`, any `DYLD_*`, and the rest of that list), to the command it starts. `PATH` and the other

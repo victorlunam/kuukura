@@ -30,12 +30,11 @@ const { title, chrome = 'terminal', class: className, ...rest } = Astro.props;
   .k-window {
     margin: 0;
     background: var(--k-tile-ink);
-    border: 1px solid #16303a;
-    border-radius: 20px;
+    border: 1px solid #3A3530;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow:
-      0 1px 0 rgba(233, 243, 242, 0.05) inset,
-      var(--k-shadow);
+    color: #F3EFE8;
+    box-shadow: var(--k-shadow);
   }
   .k-bar {
     display: flex;
@@ -43,16 +42,16 @@ const { title, chrome = 'terminal', class: className, ...rest } = Astro.props;
     gap: 0.55rem;
     height: 2.75rem;
     padding: 0 1.1rem;
-    border-bottom: 1px solid rgba(233, 243, 242, 0.06);
-    background: rgba(233, 243, 242, 0.02);
+    border-bottom: 1px solid #3A3530;
+    background: #191715;
     font: 500 var(--k-text-xs) / 1 var(--k-mono);
-    color: var(--k-muted);
+    color: #A39E96;
   }
   .k-bar i {
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
-    background: #1f3a41;
+    background: #3A3530;
   }
   .k-bar-center span {
     flex: 1;
@@ -62,7 +61,7 @@ const { title, chrome = 'terminal', class: className, ...rest } = Astro.props;
   .k-foot {
     padding: 1.1rem var(--k-space-5) 1.4rem;
     font-size: var(--k-text-sm);
-    color: var(--k-muted);
+    color: #A39E96;
   }
   .k-foot :global(a) {
     font-weight: 600;

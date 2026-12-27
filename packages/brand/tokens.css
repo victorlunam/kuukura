@@ -1,46 +1,126 @@
-/* kuukura brand tokens. The server's style.css repeats these values; a test in apps/ku-server/api keeps them equal.
-   The palette is described in docs/brand.md. */
+/* kuukura · Dir 1 · Bóveda Precisa · canonical tokens (D-049, picked by Victor t60u)
+   Source of truth: design/approved/tokens/tokens.json. Consume this file as-is; do not fork values. */
+
 :root {
-  color-scheme: light dark;
-  --bg: #f1f5f5;
-  --card: #ffffff;
-  --ink: #0a1b20;
-  --muted: #566870;
-  --line: #dce5e6;
-  --soft: #e3f1ee;
-  --hollow: #cde3df;
-  --soft-2: #eef3f3;
-  --acc: #0e9384;
-  --acc-ink: #0a6b61;
-  --amber: #f5a524;
-  --danger: #b4332a;
-  --btn: #0a1b20;
-  --btn-ink: #ffffff;
-  --ring: rgba(14, 147, 132, .4);
-  --shadow: 0 1px 2px rgba(7, 21, 25, .05), 0 12px 40px rgba(7, 21, 25, .08);
-  --dot: rgba(7, 21, 25, .07);
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+
+  /* color · light */
+  --k-canvas: #F6F4EF;
+  --k-surface: #FFFFFF;
+  --k-surface-raised: #EFEBE3;
+  --k-ink: #1A1816;
+  --k-ink-muted: #5C5752;
+  --k-hairline: #DDD8CF;
+  --k-accent: #9C4E1A;          /* accent text, links, mark index on light */
+  --k-accent-text: #9C4E1A;
+  --k-accent-graphic: #C26D2E;  /* graphics only on light (3.46:1) — never text */
+  --k-on-accent: #F6F4EF;
+  --k-focus-ring: #9C4E1A;
+  --k-danger: #9B3A2A;
+  --k-success: #3F6B45;
+  --k-warning: #8A5A12;
+
+  /* mark */
+  --k-mark-ink: #1A1816;
+  --k-mark-index: #9C4E1A;
+  --k-mark-hub-hole: #F6F4EF;
+
+  /* type */
+  --k-font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --k-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --k-text-display: 56px;
+  --k-text-h1: 40px;
+  --k-text-h2: 28px;
+  --k-text-h3: 20px;
+  --k-text-body: 16px;
+  --k-text-small: 14px;
+  --k-text-mono: 14px;
+  --k-text-eyebrow: 12px;
+
+  /* spacing (4px base) */
+  --k-space-1: 4px;
+  --k-space-2: 8px;
+  --k-space-3: 12px;
+  --k-space-4: 16px;
+  --k-space-5: 24px;
+  --k-space-6: 32px;
+  --k-space-7: 48px;
+  --k-space-8: 64px;
+  --k-space-9: 96px;
+  --k-space-10: 128px;
+
+  /* radii */
+  --k-radius-xs: 4px;
+  --k-radius-sm: 6px;
+  --k-radius-md: 10px;
+  --k-radius-lg: 14px;
+  --k-radius-xl: 16px;
+  --k-radius-pill: 999px;
+
+  /* strokes and icons */
+  --k-stroke-hairline: 1px;
+  --k-icon-stroke: 1.75;
+
+  /* motion */
+  --k-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --k-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --k-dur-custody: 200ms;
+  --k-dur-inject: 280ms;
+  --k-dur-scope: 180ms;
+  --k-dur-append: 220ms;
+  --k-dur-lane: 160ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --k-canvas: #0F0E0D;
+  --k-surface: #191715;
+  --k-surface-raised: #221F1C;
+  --k-ink: #F3EFE8;
+  --k-ink-muted: #A39E96;
+  --k-hairline: #3A3530;
+  --k-accent: #E08E52;
+  --k-accent-text: #E08E52;
+  --k-accent-graphic: #E08E52;
+  --k-on-accent: #0F0E0D;
+  --k-focus-ring: #E08E52;
+  --k-danger: #E58B7A;
+  --k-success: #8FBF8A;
+  --k-warning: #E3B341;
+  --k-mark-ink: #F3EFE8;
+  --k-mark-index: #E08E52;
+  --k-mark-hub-hole: #0F0E0D;
 }
 
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --k-canvas: #0F0E0D;
+    --k-surface: #191715;
+    --k-surface-raised: #221F1C;
+    --k-ink: #F3EFE8;
+    --k-ink-muted: #A39E96;
+    --k-hairline: #3A3530;
+    --k-accent: #E08E52;
+    --k-accent-text: #E08E52;
+    --k-accent-graphic: #E08E52;
+    --k-on-accent: #0F0E0D;
+    --k-focus-ring: #E08E52;
+    --k-danger: #E58B7A;
+    --k-success: #8FBF8A;
+    --k-warning: #E3B341;
+    --k-mark-ink: #F3EFE8;
+    --k-mark-index: #E08E52;
+    --k-mark-hub-hole: #0F0E0D;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
   :root {
-    --bg: #061215;
-    --card: #0c1d22;
-    --ink: #e9f3f2;
-    --muted: #8fa5aa;
-    --line: #1a3036;
-    --soft: #0f2e2e;
-    --hollow: #07201f;
-    --soft-2: #112429;
-    --acc: #2dd4bf;
-    --acc-ink: #5eead4;
-    --amber: #fbbf24;
-    --danger: #f87171;
-    --btn: #e9f3f2;
-    --btn-ink: #071519;
-    --ring: rgba(45, 212, 191, .45);
-    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 48px rgba(0, 0, 0, .45);
-    --dot: rgba(255, 255, 255, .06);
+    --k-dur-custody: 0ms;
+    --k-dur-inject: 0ms;
+    --k-dur-scope: 0ms;
+    --k-dur-append: 0ms;
+    --k-dur-lane: 0ms;
   }
 }

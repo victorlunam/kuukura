@@ -28,7 +28,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: REPO_URL }],
       sidebar,
-      customCss: ['./src/styles/tokens.css', './src/styles/starlight.css'],
+      customCss: ['./src/styles/fonts.css', './src/styles/tokens.css', './src/styles/starlight.css'],
       components: {
         SiteTitle: './src/components/starlight/SiteTitle.astro',
         SocialIcons: './src/components/starlight/SocialIcons.astro',
@@ -38,7 +38,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1280' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '640' } },
         { tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE}/brand/social-preview.png` } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#061215' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#0F0E0D' } },
       ],
       disable404Route: true,
       lastUpdated: false,

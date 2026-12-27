@@ -296,9 +296,9 @@ audited under the reserved \`ku-server\` principal. See [People from the host](/
 async function brandThemes() {
   const css = await readFile(resolve(APP, BRAND_TOKENS), 'utf8');
   const vars = (block) => Object.fromEntries([...block.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
-  const dark = css.match(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*)\}/);
+  const dark = css.match(/\[data-theme="dark"\]\s*\{([^}]*)\}/);
   const light = css.match(/^:root\s*\{([^}]*)\}/m);
-  if (!light || !dark) fail(`${BRAND_TOKENS}: expected a :root block and a prefers-color-scheme dark block`);
+  if (!light || !dark) fail(`${BRAND_TOKENS}: expected a :root block and a [data-theme="dark"] block`);
   const lightVars = vars(light[1]);
   const darkVars = { ...lightVars, ...vars(dark[1]) };
   const emit = (theme, set) =>
@@ -347,7 +347,8 @@ async function main() {
   await cp(resolve(APP, ART_DIR), join(OUT_GEN, 'art'), { recursive: true });
   await writeFile(join(OUT_GEN, 'brand-themes.css'), await brandThemes());
   await writeFile(join(OUT_GEN, 'release.json'), `${JSON.stringify(await latestRelease())}\n`);
-  for (const f of await readdir(brand)) await cp(join(brand, f), join(OUT_PUBLIC, f));
+  for (const f of await readdir(brand)) await cp(join(brand, f), join(OUT_PUBLIC, f), { recursive: true });
+  await cp(resolve(APP, `${BRAND_PKG}/icons`), join(OUT_PUBLIC, 'icons'), { recursive: true });
   await cp(join(brand, 'favicon.svg'), join(APP, 'public/favicon.svg'));
   await cp(resolve(APP, SOCIAL_PREVIEW), join(OUT_PUBLIC, 'social-preview.png'));
 

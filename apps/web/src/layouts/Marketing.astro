@@ -1,5 +1,6 @@
 ---
-// The marketing layout: head and meta, skip link, the sticky nav and the footer. Dark only.
+// The marketing layout: head and meta, skip link, the sticky nav and the footer.
+import '~/styles/fonts.css';
 import '~/styles/tokens.css';
 import '~/styles/base.css';
 import '~/styles/motion.css';
@@ -53,9 +54,12 @@ const sections = [
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/png/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/brand/png/favicon-16.png" type="image/png" sizes="16x16" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#061215" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0E0D" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="kuukura" />
     <meta property="og:title" content={title} />
@@ -74,7 +78,7 @@ const sections = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="bar">
-        <a class="home" href="/" aria-label="kuukura home"><Logo height={26} /></a>
+        <a class="home" href="/" aria-label="kuukura home"><Logo height={30} /></a>
         <nav aria-label="Main">
           <ul>
             <li class="wide"><a href="/#how">How it works</a></li>
@@ -108,7 +112,7 @@ const sections = [
     <footer class="foot">
       <div class="bar foot-in">
         <div class="foot-brand">
-          <Logo height={24} />
+          <Logo height={30} />
           <p>Self-hosted secrets vault for teams that want tighter control. MIT licensed. Copyright © 2026 Victor Luna.</p>
           <p>
             Latest release: <a href={`${REPO_URL}/releases/tag/v${release.version}`}>{release.version}</a>
@@ -161,10 +165,10 @@ const sections = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(6, 18, 21, 0.72);
+    background: color-mix(in srgb, var(--k-bg) 82%, transparent);
     backdrop-filter: saturate(1.6) blur(18px);
     -webkit-backdrop-filter: saturate(1.6) blur(18px);
-    border-bottom: 1px solid rgba(233, 243, 242, 0.07);
+    border-bottom: 1px solid var(--k-line);
   }
   .nav .bar {
     height: 3.5rem;

@@ -1,5 +1,5 @@
 ---
-// The last call: the mark (its bolts give a quarter turn as it arrives), the README's own promise, install.
+// The last call: the mark at rest, the README's own promise, install.
 import Section from '../ui/Section.astro';
 import Heading from '../ui/Heading.astro';
 import Button from '../ui/Button.astro';
@@ -8,18 +8,10 @@ import InstallCommands from '../InstallCommands.astro';
 
 <Section class="final" aria-labelledby="final-title">
   <div class="stack">
-    <svg class="mark" viewBox="0 0 64 64" width="72" height="72" fill="none" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="var(--k-tile-raised)"></rect>
-      <rect x=".5" y=".5" width="63" height="63" rx="13.5" stroke="var(--k-fg)" stroke-opacity=".14"></rect>
-      <circle cx="32" cy="32" r="20" stroke="var(--k-fg)" stroke-width="4.5"></circle>
-      <path
-        data-turn
-        d="M32 20.5h0M32 43.5h0M20.5 32h0M43.5 32h0M23.87 23.87h0M40.13 23.87h0M23.87 40.13h0M40.13 40.13h0"
-        stroke="var(--k-fg)"
-        stroke-width="4.2"
-        stroke-linecap="round"></path>
-      <circle cx="32" cy="32" r="4.6" fill="var(--k-hub)"></circle>
-    </svg>
+    <span class="mark" aria-hidden="true">
+      <img class="mark-light" src="/brand/mark-light.svg" width="72" height="72" alt="" />
+      <img class="mark-dark" src="/brand/mark-dark.svg" width="72" height="72" alt="" />
+    </span>
     <Heading id="final-title" size="display" align="center" gap={false} maxWidth="12em" eyebrow="Free · MIT · runs on your server">
       A vault you can operate in an afternoon.
     </Heading>
@@ -41,7 +33,7 @@ import InstallCommands from '../InstallCommands.astro';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(50rem 28rem at 50% 60%, rgba(45, 212, 191, 0.1), transparent 70%);
+    background: radial-gradient(50rem 28rem at 50% 60%, color-mix(in srgb, var(--k-accent-graphic) 12%, transparent), transparent 70%);
   }
   .stack {
     display: flex;
@@ -49,9 +41,38 @@ import InstallCommands from '../InstallCommands.astro';
     align-items: center;
   }
   .mark {
-    border-radius: var(--k-radius-tile);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    display: grid;
+    width: 72px;
+    height: 72px;
     margin-bottom: var(--k-space-6);
+  }
+  .mark img {
+    grid-area: 1 / 1;
+    width: 72px;
+    height: 72px;
+  }
+  .mark-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .mark-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .mark-dark {
+      display: block;
+    }
+  }
+  :global(:root[data-theme='dark']) .mark-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .mark-dark {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .mark-light {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .mark-dark {
+    display: none;
   }
   .ctas {
     display: flex;

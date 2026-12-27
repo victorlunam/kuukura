@@ -174,12 +174,6 @@
       animation-timeline: view();
       animation-range: entry 40% cover 42%;
     }
-    [data-turn] {
-      animation: k-unturn linear both;
-      animation-timeline: view();
-      animation-range: entry 30% cover 50%;
-    }
-
     [data-stage] {
       view-timeline: --stage block;
     }
@@ -188,19 +182,9 @@
       animation-fill-mode: both;
     }
     [data-stage-part='vault'] {
-      animation-name: k-grow;
-      animation-timing-function: linear;
-      animation-range: entry 20% cover var(--turn-a);
-    }
-    [data-stage-part='bolts'] {
-      animation-name: k-quarter;
-      animation-timing-function: linear;
-      animation-range: cover var(--turn-a) cover var(--turn-b);
-    }
-    [data-stage-part='glow'] {
       animation-name: k-show;
       animation-timing-function: linear;
-      animation-range: cover var(--glow-a) cover var(--glow-b);
+      animation-range: entry 20% cover var(--turn-a);
     }
     [data-stage-part='first'] {
       animation-name: k-hide;

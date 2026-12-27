@@ -66,13 +66,13 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.key)));
 <style>
   .k-tabs {
     text-align: left;
-    background: rgba(12, 29, 34, 0.78);
-    border: 1px solid var(--k-line);
+    background: #191715;
+    border: 1px solid #3A3530;
     border-radius: 20px;
     padding: 0.375rem;
     box-shadow:
-      0 1px 0 rgba(233, 243, 242, 0.04) inset,
-      0 24px 60px rgba(0, 0, 0, 0.35);
+      0 1px 0 rgba(243, 239, 232, 0.04) inset,
+      0 24px 60px rgba(15, 14, 13, 0.35);
   }
   .k-tablist {
     display: flex;
@@ -85,7 +85,7 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.key)));
     flex: 0 0 auto;
     border: 0;
     background: transparent;
-    color: var(--k-muted);
+    color: #A39E96;
     font: 600 var(--k-text-sm) / 1 var(--k-font);
     padding: 0.6rem 0.85rem;
     border-radius: 12px;
@@ -95,12 +95,12 @@ const panels = await Promise.all(tabs.map((t) => Astro.slots.render(t.key)));
       background-color var(--k-dur-fast) ease;
   }
   button:hover {
-    color: var(--k-ink);
+    color: #F3EFE8;
   }
   button[aria-selected='true'] {
-    background: var(--k-soft-2);
-    color: var(--k-ink);
-    box-shadow: 0 0 0 1px var(--k-line) inset;
+    background: #EFEBE3;
+    color: #1A1816;
+    box-shadow: 0 0 0 1px #DDD8CF inset;
   }
   .k-panel {
     margin-top: 0.375rem;

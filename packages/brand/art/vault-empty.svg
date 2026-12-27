@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="An empty vault, its round door swung open">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="An empty vault, its wheel at rest">
   <style>
-    :root{--ink:#0a1b20;--muted:#566870;--card:#fff;--soft:#e3f1ee;--hollow:#cde3df;--acc:#0e9384;--amber:#f5a524}
-    @media (prefers-color-scheme:dark){:root{--ink:#e9f3f2;--muted:#8fa5aa;--card:#0c1d22;--soft:#0f2e2e;--hollow:#07201f;--acc:#2dd4bf;--amber:#fbbf24}}
+    :root{--ink:#1A1816;--muted:#5C5752;--card:#FFFFFF;--soft:#EFEBE3;--hollow:#DDD8CF;--acc:#9C4E1A;--amber:#C26D2E}
+    @media (prefers-color-scheme:dark){:root{--ink:#F3EFE8;--muted:#A39E96;--card:#191715;--soft:#221F1C;--hollow:#3A3530;--acc:#E08E52;--amber:#E08E52}}
     .s-ink{stroke:var(--ink)}.s-mut{stroke:var(--muted)}.s-acc{stroke:var(--acc)}.s-card{stroke:var(--card)}
     .f-ink{fill:var(--ink)}.f-card{fill:var(--card)}.f-soft{fill:var(--soft)}.f-hollow{fill:var(--hollow)}.f-acc{fill:var(--acc)}.f-amber{fill:var(--amber)}
   </style>
@@ -12,15 +12,15 @@
   <rect class="f-ink" x="104" y="135" width="16" height="7" rx="2.5"/>
   <rect class="f-ink" x="148" y="135" width="16" height="7" rx="2.5"/>
   <rect class="f-card s-ink" x="82" y="30" width="104" height="106" rx="18" stroke-width="2.5"/>
-  <!-- the round doorway: rings getting darker toward the middle read as an empty, deep interior -->
   <circle class="f-hollow s-ink" cx="134" cy="83" r="36" stroke-width="2.5"/>
-  <circle class="f-ink" cx="134" cy="83" r="26" fill-opacity=".08"/>
-  <circle class="f-ink" cx="134" cy="83" r="16" fill-opacity=".1"/>
-  <circle class="f-ink" cx="134" cy="83" r="7" fill-opacity=".14"/>
-  <!-- the door, swung open to the left and seen almost edge-on -->
-  <rect class="f-ink" x="62" y="52" width="24" height="9" rx="3"/>
-  <rect class="f-ink" x="62" y="105" width="24" height="9" rx="3"/>
-  <ellipse class="f-card s-ink" cx="60" cy="83" rx="12" ry="40" stroke-width="2.5"/>
-  <ellipse class="f-soft" cx="60" cy="83" rx="5" ry="27"/>
-  <circle class="f-amber" cx="60" cy="83" r="3.4"/>
+  <!-- Dir 1 vault wheel, same geometry as assets/mark.svg, scaled into the doorway -->
+  <g transform="translate(102 51) scale(2)">
+    <path class="f-ink" d="M19.12 1.33 A15 15 0 1 1 12.88 1.33 L13.67 5.04 A11.2 11.2 0 1 0 18.33 5.04 Z"/>
+    <rect class="f-amber" x="14.4" y="0.2" width="3.2" height="4.6" rx="0.5"/>
+    <line class="s-ink" x1="18.4" y1="16" x2="28" y2="16" stroke-width="3.2" stroke-linecap="round"/>
+    <line class="s-ink" x1="14.8" y1="18.08" x2="10" y2="26.39" stroke-width="3.2" stroke-linecap="round"/>
+    <line class="s-ink" x1="14.8" y1="13.92" x2="10" y2="5.61" stroke-width="3.2" stroke-linecap="round"/>
+    <circle class="f-ink" cx="16" cy="16" r="4.4"/>
+    <circle class="f-card" cx="16" cy="16" r="1.8"/>
+  </g>
 </svg>

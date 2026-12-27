@@ -1,32 +1,12 @@
 ---
-// The brand mark at 6x (mark.svg on a 64 grid: tile, ring, eight bolts, amber hub), turning as it crosses the screen:
-// the bolts make a quarter turn, then the hub lights up. The door never goes away; the line under it changes.
-const bolts = [0, 45, 90, 135, 180, 225, 270, 315]
-  .map((a) => {
-    const r = (a * Math.PI) / 180;
-    return `M${+(192 + 69 * Math.sin(r)).toFixed(2)} ${+(192 - 69 * Math.cos(r)).toFixed(2)}h0`;
-  })
-  .join('');
+// The brand mark at rest. The wheel never turns; the line under it changes.
 ---
 
 <section class="stage" aria-label="The vault" data-stage>
   <div class="scene">
     <div class="vault" aria-hidden="true" data-stage-part="vault">
-      <svg viewBox="0 0 384 384" fill="none">
-        <defs>
-          <radialGradient id="vault-glow" cx="50%" cy="50%" r="50%">
-            <stop offset="0" stop-color="#F5A524" stop-opacity=".5"></stop>
-            <stop offset=".5" stop-color="#F5A524" stop-opacity=".14"></stop>
-            <stop offset="1" stop-color="#F5A524" stop-opacity="0"></stop>
-          </radialGradient>
-        </defs>
-        <rect width="384" height="384" rx="84" fill="var(--k-tile-raised)"></rect>
-        <rect x="1.5" y="1.5" width="381" height="381" rx="82.5" stroke="var(--k-fg)" stroke-opacity=".14" stroke-width="3"></rect>
-        <circle cx="192" cy="192" r="104" fill="url(#vault-glow)" data-stage-part="glow"></circle>
-        <circle cx="192" cy="192" r="120" stroke="var(--k-fg)" stroke-width="27"></circle>
-        <path d={bolts} stroke="var(--k-fg)" stroke-width="25.2" stroke-linecap="round" data-stage-part="bolts"></path>
-        <circle cx="192" cy="192" r="27.6" fill="var(--k-hub)"></circle>
-      </svg>
+      <img class="mark-light" src="/brand/mark-light.svg" width="160" height="160" alt="" />
+      <img class="mark-dark" src="/brand/mark-dark.svg" width="160" height="160" alt="" />
     </div>
     <div class="copy">
       <p data-stage-part="first">Every secret version is encrypted with its own key.</p>
@@ -36,7 +16,6 @@ const bolts = [0, 45, 90, 135, 180, 225, 270, 315]
 </section>
 
 <style>
-  /* a compact band: the scene plays while it crosses the page, nothing is pinned */
   .stage {
     position: relative;
     padding-bottom: var(--k-section);
@@ -49,16 +28,41 @@ const bolts = [0, 45, 90, 135, 180, 225, 270, 315]
     padding-inline: var(--k-gutter);
   }
   .vault {
-    width: min(16rem, 56vw);
+    width: min(10rem, 40vw);
     aspect-ratio: 1;
+    display: grid;
   }
-  .vault svg {
-    display: block;
+  .vault img {
+    grid-area: 1 / 1;
     width: 100%;
     height: 100%;
-    overflow: visible;
   }
-  /* the two lines share one place: the first gives way to the second */
+  .vault img.mark-light {
+    display: block;
+  }
+  .vault img.mark-dark {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .vault img.mark-light {
+      display: none;
+    }
+    :global(:root:not([data-theme='light'])) .vault img.mark-dark {
+      display: block;
+    }
+  }
+  :global(:root[data-theme='dark']) .vault img.mark-light {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .vault img.mark-dark {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .vault img.mark-light {
+    display: block;
+  }
+  :global(:root[data-theme='light']) .vault img.mark-dark {
+    display: none;
+  }
   .copy {
     display: grid;
     width: 100%;
@@ -71,10 +75,9 @@ const bolts = [0, 45, 90, 135, 180, 225, 270, 315]
     font-size: clamp(1.375rem, 0.9rem + 1.8vw, 2.25rem);
     line-height: 1.12;
     letter-spacing: -0.035em;
-    font-weight: 700;
+    font-weight: 600;
     text-wrap: balance;
   }
-  /* reduced motion: the mark with both lines under it, at full contrast */
   @media (prefers-reduced-motion: reduce) {
     .copy p {
       grid-area: auto;
