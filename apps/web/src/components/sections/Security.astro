@@ -39,6 +39,7 @@ const notProtected = [
   '<b>A compromised server host.</b> Root access, a debugger or a memory dump exposes keys and plaintext while the server runs.',
   '<b>A malicious admin with host or database access,</b> who can mint invites, replace the binary or rewrite the audit chain.',
   '<b>A stolen session on an unlocked laptop</b> can <code>ku run</code> plain secrets until it expires (8 hours, 1 hour idle). Reveals still need your second factor.',
+  '<b>Coding agents that print what <code>ku run</code> injects.</b> Give agents low-value development secrets only (<a href="/docs/agents/">agent guide</a>).',
   '<b>Phishing of authenticator codes and recovery codes,</b> which passkeys resist and these do not.',
 ].map((html) => ({ icon: 'x' as const, html }));
 
@@ -77,7 +78,6 @@ cosign verify ghcr.io/victorlunam/kuukura:$v \\
   </div>
   <h3 class="nope">What kuukura does not protect against</h3>
   <IconList items={notProtected} tone="muted" columns={2} />
-  <p class="k-fine">Agents that print what <code>ku run</code> injects are covered in <a href="/docs/agents/">the agent guide</a>.</p>
 </Section>
 
 <style>

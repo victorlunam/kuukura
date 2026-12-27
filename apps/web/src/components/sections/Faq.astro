@@ -13,8 +13,8 @@ const faq = [
     a: 'Back up the database (the <code>/data</code> volume or Postgres) and the master key as two different things in two different places. Run <code>ku-server key show</code> once per key version and keep the text in a password manager; the key file lives in its own <code>/keys</code> volume.',
   },
   {
-    q: 'Can an AI agent see values?',
-    a: 'Not through the commands it is taught: <code>ku run</code> injects them, and reveals need your passkey or code. But a command it runs can print its own environment. Treat that as accepted risk and use low-value secrets (<a href="/docs/agents/">details</a>).',
+    q: 'Can a coding agent see values?',
+    a: 'Yes, it can: a command it runs can print its own environment. <code>ku run</code> means nobody has to paste the value to the agent, and reveals need your passkey or code, but nothing technical stops a confused agent. Treat that as accepted risk and use low-value dev secrets for agents (<a href="/docs/agents/">details</a>).',
   },
   {
     q: 'What if I lose my passkey?',

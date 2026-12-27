@@ -13,7 +13,9 @@ import { REPO_URL } from '../../../site.config.mjs';
       <span class="line">Decrypted only on your server.</span>
       <Fragment slot="lede">
         An open-source vault you run yourself: values are decrypted only on your server, every reveal needs your passkey
-        or authenticator app, and every read is logged.
+        or authenticator app, and the same grants and audit log cover people, CI and coding agents. Coding agents run
+        commands with secrets under your grants; an agent can still print what <code>ku run</code> injects, so give agents
+        dev secrets only.
       </Fragment>
     </Heading>
     <div class="install">

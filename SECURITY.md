@@ -34,10 +34,7 @@ denial of service by sheer volume, and weaknesses in your reverse proxy, Google 
 
 ## Known scanner findings
 
-CI runs `govulncheck` on every change. It reports one module-level advisory that does not affect kuukura:
-GO-2026-5932, the unmaintained `golang.org/x/crypto/openpgp` package. The module comes in through Echo
-(`x/crypto/acme`); kuukura never imports `openpgp`, and govulncheck confirms no vulnerable code is called. There is
-no fixed version; the module is kept at its latest release.
+CI runs `govulncheck` on every change. `govulncheck@v1.9.0` currently reports no vulnerabilities.
 
 ## Safe harbor
 

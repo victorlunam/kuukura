@@ -2,7 +2,9 @@
   <img src="packages/brand/assets/banner.svg" alt="kuukura: secrets for your team, self-hosted" width="720">
 </p>
 
-<h3 align="center">A self-hosted secrets vault for small teams. Values are decrypted only on your server.</h3>
+<h3 align="center">A self-hosted secrets vault for small teams. The same grants and audit log cover people, CI and coding agents.</h3>
+
+<p align="center">Values are decrypted only on your server. Coding agents run commands with secrets under your grants; an agent can still print what <code>ku run</code> injects, so give agents dev secrets only.</p>
 
 <p align="center">Website and docs: <a href="https://kuukura-main-landing.neodev-f72.workers.dev">kuukura-main-landing.neodev-f72.workers.dev</a></p>
 
@@ -11,7 +13,7 @@
   <a href="#quickstart-deploy-it">Deploy</a> ·
   <a href="#security">Security</a> ·
   <a href="docs/deploy.md">Docs</a> ·
-  <a href="docs/agents.md">For AI agents</a>
+  <a href="docs/agents.md">For coding agents</a>
 </p>
 
 <p align="center">
@@ -36,10 +38,10 @@ Teams keep secrets in `.env` files, chat messages and CI settings, and nobody ca
 read it last week. The heavyweight vaults fix that, but they come with an operations burden (seal and unseal,
 storage backends, policy languages) that a team of five to fifty does not want. kuukura is one small server with
 one database and a handful of concepts: tags, grants and people. You run it, you hold the keys, and every read is
-recorded in a tamper-evident log.
+recorded in a hash-chained audit log.
 
 **It is for you if** you are one organization that wants to run its own vault, you sign in with Google, you use
-CI and local development, and you want people and machines to see only the secrets they are granted.
+CI, local development and coding agents, and you want people, machines and agents to see only the secrets they are granted.
 
 **It is not for you if** you need dynamic (short-lived, generated) secrets, SSO/SAML sign-in (not yet: sign-in is
 Google plus a second factor), several organizations on one instance, or a vendor with a support contract.
@@ -52,7 +54,7 @@ flowchart LR
   subgraph Clients
     CLI["ku (CLI)"]
     CI["CI job (machine token)"]
-    AGENT["AI agent via ku run"]
+    AGENT["Coding agent (uses a person's session, via ku run)"]
   end
   CLI -->|TLS| SRV
   CI -->|TLS| SRV
@@ -64,7 +66,7 @@ flowchart LR
   SRV -.->|confirmation page| FACTOR["Passkey or authenticator app"]
 ```
 
-- **Decryption happens only on the server.** The CLI is a secure channel; it never holds a key.
+- **Values are decrypted only on your server.** The CLI is a secure channel; it never holds a key.
 - **Envelope encryption.** Every secret version gets a fresh data key (AES-256-GCM); the master key wraps the data keys.
 - **The master key is not in the database.** It comes from a file or Docker secret, an environment variable, or AWS KMS.
 - **Sensitive actions need your own second factor.** Reveals, file downloads and turning off confirmation open a page that shows what you are confirming.
@@ -74,8 +76,8 @@ flowchart LR
 
 - **Hand a secret to a program without handing it to a person.** `ku run -- cmd` injects environment variables; file secrets arrive as a temporary path.
 - **Least privilege by default.** Read and write grants per tag, groups, and admins who manage people but have no secret access by role.
-- **CI without shared passwords.** Machine tokens are limited by their own grants and their owner's, and can never reveal a value.
-- **Safe with AI coding agents.** An agent skill ([SKILL.md](skills/kuukura/SKILL.md)) teaches agents to run commands with secrets without retrieving values. Install with `npx skills add victorlunam/kuukura --skill kuukura`. Read the [limits, version pinning and updates](docs/agents.md) first.
+- **CI without shared secrets.** Machine tokens are limited by their own grants and their owner's, and can never reveal a value.
+- **Built for coding agents.** An agent skill ([SKILL.md](skills/kuukura/SKILL.md)) teaches agents to run commands with secrets under your grants. An agent can still print what `ku run` injects, so give agents dev secrets only. Install with `npx skills add victorlunam/kuukura --skill kuukura`. Read the [limits, version pinning and updates](docs/agents.md) first.
 - **Invite-only access.** Sign in with Google plus a passkey or authenticator app, with recovery codes; nobody can sign up on their own.
 - **A log you can check.** `ku-server audit verify` detects edited or removed rows in the middle of the chain.
 - **Guard rails in the CLI.** `ku run` refuses variable names that load code (such as `LD_PRELOAD`), and values are never accepted as arguments.
@@ -172,7 +174,7 @@ These prove an artifact came from this repository's workflow at that tag; they d
 - **A compromised server host.** Root access, a debugger or a memory dump exposes keys and plaintext while the server is running.
 - **A malicious admin with host or database access**, who can mint invites, replace the binary or rewrite the audit chain.
 - **A stolen session on an unlocked laptop** can `ku run` plain secrets until it expires (8 hours, 1 hour idle); reveals still need your second factor.
-- **AI agents that print what `ku run` injects.** Give agents low-value development secrets only ([details](docs/agents.md)).
+- **Coding agents that print what `ku run` injects.** Give agents low-value development secrets only ([details](docs/agents.md)).
 - **Phishing of authenticator codes and recovery codes**, which passkeys resist and these do not.
 
 ## How it compares
@@ -186,7 +188,7 @@ These prove an artifact came from this repository's workflow at that tag; they d
 | `.env` files | None | Zero setup | Throwaway local work with nothing worth protecting |
 
 Sources, last checked 2026-10-19: the repository pages linked above (licenses and feature lists as stated by each
-project). Doppler is not listed because its self-hosting status could not be confirmed from its public pages.
+project). Doppler is not listed in this table; its homepage (checked 2026-12-27) says it can be deployed "on-prem or in the cloud".
 Please open an issue if a row is out of date.
 
 ## Status
@@ -209,8 +211,7 @@ the server runs `ku-server user reset-factors you@example.com` and you enroll ag
 different places. Run `ku-server key show` once per key version and keep the text in a password manager; the key file lives
 in its own `/keys` volume.
 
-**Can an AI agent see values?** Not through the commands it is taught: `ku run` injects them, and reveals need your passkey or
-code. But a command it runs can print its own environment. Treat that as accepted risk and use low-value secrets
+**Can a coding agent see values?** Yes, it can: a command it runs can print its own environment. `ku run` means nobody has to paste the value to the agent, and reveals need your passkey or code, but nothing technical stops a confused agent. Treat that as accepted risk and use low-value dev secrets for agents
 ([docs/agents.md](docs/agents.md)).
 
 **What if the server is down?** `ku run` cannot fetch secrets until it is back, because values are decrypted only on the server. The server restarts

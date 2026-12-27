@@ -28,6 +28,9 @@ A release is a tag: its section is copied into the GitHub release notes.
   given, that isolation (another OS user, or a container without your home, keyring or Docker socket) is for you to
   set up, that a machine cannot receive a `requires_authorize` secret, that a machine reads only what its owner can
   read, and when a machine key suits an agent better than a person's session.
+- Public copy uses one vocabulary: people-first positioning, coding agents as a named lane with the
+  print-what-is-injected limit, hash-chained audit log, machine tokens, and kuukura in lowercase. SECURITY.md
+  notes that govulncheck currently reports no vulnerabilities.
 
 ### Security
 

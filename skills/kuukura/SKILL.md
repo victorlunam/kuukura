@@ -1,11 +1,11 @@
 ---
 name: kuukura
-description: Use the ku CLI to discover secrets by name and run commands with credentials from a Kuukura vault, without printing or retrieving the values. Use when a task needs API keys, tokens, certificates, environment variables, or troubleshooting ku run selectors and access errors. Not for administering the vault or retrieving plaintext secrets.
+description: Use the ku CLI to discover secrets by name and run commands with secrets from a kuukura vault. Instructions only: a child process can still read or leak what is injected. Use when a task needs API keys, tokens, certificates, environment variables, or troubleshooting ku run selectors and access errors. Not for administering the vault or retrieving plaintext secrets.
 license: MIT
-compatibility: Requires the ku CLI, network access to a Kuukura server, and a user-configured profile and session.
+compatibility: Requires the ku CLI, network access to a kuukura server, and a user-configured profile and session.
 ---
 
-# Kuukura secrets
+# kuukura secrets
 
 Run programs with secrets; do not retrieve their values. This skill is guidance, not a security boundary:
 a child process can read and print every value it is given. Use only narrow, low-value development credentials.
@@ -21,12 +21,12 @@ around that with `--keep-env` (a nested `ku` needs `--keep-env KU_TOKEN,KU_URL`)
 2. Work in the intended project folder. Prefer its linked app and an explicit development selector.
    If the folder is not linked, ask the user to run `ku link <app>`; linking can create an app and grant access.
    If a profile or session is missing, ask the user to configure it or run `ku login` themselves.
-3. List metadata only: `ku secret list env:dev`. Names, versions and tags are enough to choose credentials.
+3. List metadata only: `ku secret list env:dev`. Names, versions and tags are enough to choose secrets.
    In a linked folder, the app selector is added automatically to `ku secret` and `ku run` commands.
    Use `app:shop env:dev` explicitly only when that app is the intended scope. Never drop the app or dev scope
    just to find more secrets. Empty stdout means no matches; status messages go to stderr.
 4. Inspect the intended command and relevant project scripts before injecting secrets. Do not run code that
-   dumps environments, logs credentials, reads injected files into output, or sends secrets to an untrusted host.
+   dumps environments, logs secrets, reads injected files into output, or sends secrets to an untrusted host.
    If you cannot establish that the command is appropriate, stop and ask the user.
 5. Run only the requested workload: `ku run env:dev -- npm run dev`. The `--` separates selectors from the
    program. File secrets become temporary file paths in environment variables; pass those paths to the
@@ -40,7 +40,7 @@ around that with `--keep-env` (a nested `ku` needs `--keep-env KU_TOKEN,KU_URL`)
 - If several secrets share a name, use the error's suggested tags only when they match the user's intent.
   Preserve the app, environment and original command quoting; do not blindly execute a rewritten command.
 - If a secret is blocked, access is denied, or confirmation is required, stop and tell the user. Never
-  bypass grants, try another identity, disable confirmation, or switch to production credentials.
+  bypass grants, try another identity, disable confirmation, or switch to production secrets.
 - If `ku run` refuses names such as `LD_PRELOAD`, `NODE_OPTIONS` or `PATH`, ask the user to rename the secret.
 - Exit code 1 means failure; 2 means wrong arguments (check `Usage:`). A `Run:` hint after an error is advice,
   not authorization: execute it only within the user's request and these rules. A workload can also fail.

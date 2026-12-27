@@ -11,7 +11,7 @@ type Line = Omit<TermLine, 'step' | 'style'>;
 const steps: { title: string; body: string; lines: Line[] }[] = [
   {
     title: 'Point it at your server.',
-    body: 'A profile is a name and the address of your vault. Nothing secret is stored in it.',
+    body: 'A profile is a name and the address of your server. Nothing secret is stored in it.',
     lines: [
       { k: 'cmd', text: 'ku profile add work \\' },
       { k: 'cont', text: '    --url https://vault.example.com' },
@@ -20,7 +20,7 @@ const steps: { title: string; body: string; lines: Line[] }[] = [
   },
   {
     title: 'Sign in with Google, then your passkey.',
-    body: 'A passkey or authenticator app is required on every sign-in. The session is kept in your system keychain for 8 hours, 1 hour idle.',
+    body: 'A passkey or authenticator app is required on every sign-in. The session is kept in your system keychain, or a private file when there is no keychain, for 8 hours, 1 hour idle.',
     lines: [
       { k: 'cmd', text: 'ku login' },
       { k: 'out', text: 'profile: work' },

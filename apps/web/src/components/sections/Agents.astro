@@ -9,7 +9,7 @@ import Icon from '../ui/Icon.astro';
 <Section id="agents" aria-labelledby="agents-title" inner="agents-grid">
   <div>
     <Heading id="agents-title" eyebrow="Built for AI coding agents" gap={false}>
-      Let agents use secrets without handing them over.
+      Coding agents run commands with secrets under your grants. An agent can still print what <code>ku run</code> injects, so give agents dev secrets only.
       <Fragment slot="lede">
         Add <code>SKILL.md</code> to your agent. It teaches <code>ku run</code> and <code>ku secret list</code>, and what
         never to do: no reveals, no printing values, no values in commands or files.
@@ -26,7 +26,7 @@ import Icon from '../ui/Icon.astro';
   </div>
   <Window title="SKILL.md" chrome="file" data-reveal aria-label="An excerpt of SKILL.md">
     <div class="skill">
-      <p class="quote">Secrets live in a vault. You run commands <em>with</em> them; you never read them.</p>
+      <p class="quote">SKILL.md tells agents: secrets live in a vault. Run commands <em>with</em> them; don't read them.</p>
       <p class="h do">Do</p>
       <ul>
         <li><code>ku secret list app:shop env:dev</code><span>names, versions and tags, never values</span></li>
