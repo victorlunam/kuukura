@@ -2,7 +2,7 @@
   <img src="packages/brand/assets/banner.svg" alt="kuukura: secrets for your team, self-hosted" width="720">
 </p>
 
-<h3 align="center">A self-hosted secrets vault for small teams. The same grants and audit log cover people, CI and coding agents.</h3>
+<h3 align="center">Self-hosted secrets vault for teams that want tighter control. The same grants and audit log cover people, CI and coding agents.</h3>
 
 <p align="center">Values are decrypted only on your server. Coding agents run commands with secrets under your grants; an agent can still print what <code>ku run</code> injects, so give agents dev secrets only.</p>
 
@@ -36,7 +36,7 @@ $ ku run env:dev -- npm run dev             # the command starts with DATABASE_U
 
 Teams keep secrets in `.env` files, chat messages and CI settings, and nobody can say who can read what or who
 read it last week. The heavyweight vaults fix that, but they come with an operations burden (seal and unseal,
-storage backends, policy languages) that a team of five to fifty does not want. kuukura is one small server with
+storage backends, policy languages) that teams who want tighter control do not need to take on. kuukura is one small server with
 one database and a handful of concepts: tags, grants and people. You run it, you hold the keys, and every read is
 recorded in a hash-chained audit log.
 
@@ -181,7 +181,7 @@ These prove an artifact came from this repository's workflow at that tag; they d
 
 | | Hosting | Strengths | Choose it if |
 |---|---|---|---|
-| **kuukura** | Self-hosted, one organization | Small, simple model; server-side decryption with per-person confirmation; no unseal step | You are one small team and want a vault you can operate in an afternoon |
+| **kuukura** | Self-hosted, one organization | Small, simple model; server-side decryption with per-person confirmation; no unseal step | You want tighter control over your secrets and a vault you can operate in an afternoon |
 | [Infisical](https://github.com/Infisical/infisical) | Self-hosted or cloud | MIT core; dynamic secrets listed among its features; paid enterprise edition under `ee` | You want a broader platform and can use its enterprise tier where needed |
 | [OpenBao](https://github.com/openbao/openbao) | Self-hosted | MPL-2.0; dynamic secrets with leases and revocation; encrypts before writing to storage | You need dynamic credentials, many backends or large-scale policy |
 | [SOPS](https://github.com/getsops/sops) | A file tool, no server | MPL-2.0; encrypts YAML, JSON, ENV, INI and binary files; AWS/GCP/Azure KMS, age, PGP | Your secrets live in Git and you do not need access logs or per-person grants |

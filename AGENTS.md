@@ -1,6 +1,6 @@
 # AGENTS.md
 
-kuukura is a self-hosted secrets vault for small teams: a Go server (`ku-server`), a CLI (`ku`) and a website.
+kuukura is a self-hosted secrets vault for teams that want tighter control: a Go server (`ku-server`), a CLI (`ku`) and a website.
 
 Read the "Repository layout" and "Rules" sections of [CONTRIBUTING.md](CONTRIBUTING.md) before moving or adding code.
 

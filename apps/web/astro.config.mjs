@@ -24,7 +24,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'kuukura',
-      description: 'A self-hosted secrets vault for small teams. Values are decrypted only on your server.',
+      description: 'Self-hosted secrets vault for teams that want tighter control. Values are decrypted only on your server.',
       favicon: '/favicon.svg',
       social: [{ icon: 'github', label: 'GitHub', href: REPO_URL }],
       sidebar,
