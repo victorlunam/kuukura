@@ -15,7 +15,8 @@ func markShapes(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := string(b)
+	// Go raw strings drop CR, so a Windows checkout of mark.svg must be compared as LF.
+	s := strings.ReplaceAll(string(b), "\r\n", "\n")
 	s = s[strings.Index(s, ">")+1 : strings.LastIndex(s, "</svg>")]
 	return regexp.MustCompile(`>\s+<`).ReplaceAllString(strings.TrimSpace(s), "><")
 }
