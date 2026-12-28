@@ -7,7 +7,7 @@ import (
 )
 
 // The static brand assets are served by name from an allow-list.
-var assetNames = map[string]bool{"logo.svg": true, "mark.svg": true, "favicon.svg": true, "banner.svg": true}
+var assetNames = map[string]bool{"logo.svg": true, "mark.svg": true, "favicon.svg": true}
 
 // asset serves an embedded SVG. They are sandboxed by CSP in case they are opened directly.
 func (s *Server) asset(c echo.Context) error {

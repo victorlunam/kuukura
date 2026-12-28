@@ -1,4 +1,4 @@
-/* Site tokens. The brand palette and type come from @kuukura/brand/tokens.css (Dir 1 · Bóveda Precisa).
+/* Site tokens. The brand palette and type come from @kuukura/brand/tokens.css (T1 · Ubuntu Humanist / Kura Threshold).
    That file already uses the site's --k-* names and switches by [data-theme] and prefers-color-scheme.
    This file maps the remaining site aliases and holds the site-only scale. */
 @import '@kuukura/brand/tokens.css';
@@ -8,14 +8,14 @@
   --k-card: var(--k-surface);
   --k-muted: var(--k-ink-muted);
   --k-line: var(--k-hairline);
-  --k-soft: var(--k-surface-raised);
+  --k-soft: var(--k-surface-plaster);
   --k-hollow: var(--k-hairline);
-  --k-soft-2: var(--k-surface-raised);
+  --k-soft-2: var(--k-surface-plaster);
   --k-acc: var(--k-accent-text);
   --k-acc-ink: var(--k-accent-text);
-  --k-amber: var(--k-accent-text); /* text and links: never the light graphic copper */
+  --k-amber: var(--k-accent-text);
   --k-ring: var(--k-focus-ring);
-  --k-tile-ink: #0f0e0d; /* terminal chrome stays on the dark canvas */
+  --k-tile-ink: #141311; /* terminal chrome stays on the dark canvas */
   --k-ink-2: var(--k-ink-muted);
   --k-line-2: var(--k-hairline);
   --k-line-3: var(--k-ink-muted);
@@ -59,5 +59,5 @@
   --k-ease: var(--k-ease-out);
   --k-ease-inout: var(--k-ease-in-out);
 
-  --k-shadow: 0 24px 64px rgba(15, 14, 13, 0.18);
+  --k-shadow: 0 24px 64px rgba(20, 19, 17, 0.18);
 }

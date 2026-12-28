@@ -33,7 +33,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 b {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--k-ink);
 }
 code {

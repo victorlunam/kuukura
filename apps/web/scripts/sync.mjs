@@ -17,7 +17,7 @@ import { REPO_URL, SIDEBAR } from '../site.config.mjs';
 // ---- repository paths (relative to the app folder) ----
 const REPO_ROOT = '../..';
 const DOCS_DIR = `${REPO_ROOT}/docs`;
-/** The brand package (@kuukura/brand): assets/ (mark, logo, favicon, banner), art/ and tokens.css. */
+/** The brand package (@kuukura/brand): assets/ (mark, logo, favicon, rasters, OG image), art/ and tokens.css. */
 const BRAND_PKG = `${REPO_ROOT}/packages/brand`;
 const BRAND_DIR = `${BRAND_PKG}/assets`;
 const ART_DIR = `${BRAND_PKG}/art`;
@@ -350,6 +350,13 @@ async function main() {
   for (const f of await readdir(brand)) await cp(join(brand, f), join(OUT_PUBLIC, f), { recursive: true });
   await cp(resolve(APP, `${BRAND_PKG}/icons`), join(OUT_PUBLIC, 'icons'), { recursive: true });
   await cp(join(brand, 'favicon.svg'), join(APP, 'public/favicon.svg'));
+  await cp(join(brand, 'og-image.png'), join(APP, 'public/og-image.png'));
+  await cp(join(brand, 'png/favicon.ico'), join(APP, 'public/favicon.ico'));
+  await cp(join(brand, 'png/favicon-16.png'), join(APP, 'public/favicon-16.png'));
+  await cp(join(brand, 'png/favicon-32.png'), join(APP, 'public/favicon-32.png'));
+  await cp(join(brand, 'png/apple-touch-icon-180.png'), join(APP, 'public/apple-touch-icon-180.png'));
+  await cp(join(brand, 'png/icon-192.png'), join(APP, 'public/icon-192.png'));
+  await cp(join(brand, 'png/icon-512.png'), join(APP, 'public/icon-512.png'));
   await cp(resolve(APP, SOCIAL_PREVIEW), join(OUT_PUBLIC, 'social-preview.png'));
 
   console.log(`sync: ${pages.length} doc pages, brand from ${relative(APP, brand)} (${(await readdir(brand)).length} files)`);

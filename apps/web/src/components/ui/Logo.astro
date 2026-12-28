@@ -5,7 +5,7 @@ interface Props {
   height?: number;
 }
 const { class: className, height = 28 } = Astro.props;
-const width = Math.round((height * 131.31) / 40);
+const width = Math.round((height * 375.1) / 107.8);
 ---
 
 <span class:list={['k-logo', className]} style={`--k-logo-h: ${height}px; --k-logo-w: ${width}px`}>

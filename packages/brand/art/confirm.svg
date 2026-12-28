@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="A fingerprint asking for confirmation">
   <style>
-    :root{--ink:#1A1816;--muted:#5C5752;--card:#FFFFFF;--soft:#EFEBE3;--hollow:#DDD8CF;--acc:#9C4E1A;--amber:#C26D2E}
-    @media (prefers-color-scheme:dark){:root{--ink:#F3EFE8;--muted:#A39E96;--card:#191715;--soft:#221F1C;--hollow:#3A3530;--acc:#E08E52;--amber:#E08E52}}
+    :root{--ink:#1A1917;--muted:#4A453E;--card:#FFFFFF;--soft:#E6E0D4;--hollow:#D4CEC2;--acc:#A63320;--amber:#A63320}
+    @media (prefers-color-scheme:dark){:root{--ink:#F5F2EB;--muted:#B8B1A4;--card:#1E1C19;--soft:#26231F;--hollow:#322E29;--acc:#E05A42;--amber:#E05A42}}
     .s-ink{stroke:var(--ink)}.s-mut{stroke:var(--muted)}.s-acc{stroke:var(--acc)}.s-card{stroke:var(--card)}
     .f-ink{fill:var(--ink)}.f-card{fill:var(--card)}.f-soft{fill:var(--soft)}.f-hollow{fill:var(--hollow)}.f-acc{fill:var(--acc)}.f-amber{fill:var(--amber)}
   </style>

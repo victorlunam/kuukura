@@ -1,8 +1,8 @@
 {
   "meta": {
     "project": "kuukura",
-    "direction": "Dir 1 · Bóveda Precisa",
-    "decision": "D-049; grammar from D-046 audit section 3 (design/2026-12-27-brand-icon-motion-audit.md)",
+    "direction": "T1 · Ubuntu Humanist (Kura Threshold)",
+    "decision": "D-058; grammar from D-046 audit section 3 (design/2026-12-27-brand-icon-motion-audit.md)",
     "fps": 60,
     "appliesTo": [
       "web UI (CSS)",
@@ -33,18 +33,18 @@
       "id": "vault-custody",
       "icon": "design/approved/icons/vault-custody.svg",
       "event": "custody",
-      "meaning": "The vault wheel sits still inside the dashed 'your server' boundary: custody is held by the team on hardware they control.",
-      "motion": "The label 'your server' fades in. The wheel and boundary do not move, turn or close.",
+      "meaning": "The custody icon sits still inside the dashed 'your server' boundary: custody is held by the team on hardware they control.",
+      "motion": "The label 'your server' fades in. The icon and boundary do not move, turn or close.",
       "properties": [
         "opacity"
       ],
       "durationMs": 200,
       "durationFrames": 12,
       "easing": "easeOut",
-      "restingState": "Wheel still, boundary and label 'your server' visible.",
-      "reducedMotion": "Show the labeled boundary and still wheel immediately.",
+      "restingState": "Icon still, boundary and label 'your server' visible.",
+      "reducedMotion": "Show the labeled boundary and still icon immediately.",
       "never": [
-        "wheel turning",
+        "icon turning",
         "door closing",
         "cube",
         "shield",

@@ -1,15 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="kuukura mark">
-  <mask id="kuukura-hub" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
-    <rect width="32" height="32" fill="#FFFFFF"/>
-    <circle cx="16" cy="16" r="1.8" fill="#000000"/>
-  </mask>
-  <g mask="url(#kuukura-hub)">
-  <path d="M19.12 1.33 A15 15 0 1 1 12.88 1.33 L13.67 5.04 A11.2 11.2 0 1 0 18.33 5.04 Z" fill="currentColor"/>
-    <rect x="14.4" y="0.2" width="3.2" height="4.6" rx="0.5" fill="currentColor"/>
-    <line x1="18.4" y1="16" x2="28" y2="16" stroke="currentColor" stroke-width="3.2"/>
-    <line x1="14.8" y1="18.08" x2="10" y2="26.39" stroke="currentColor" stroke-width="3.2"/>
-    <line x1="14.8" y1="13.92" x2="10" y2="5.61" stroke="currentColor" stroke-width="3.2"/>
-    <circle cx="16" cy="16" r="4.4" fill="currentColor"/>
-  
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" role="img" aria-label="kuukura">
+  <title>kuukura icon - T1 Ubuntu Humanist (mono)</title>
+  <path d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z" fill="currentColor"/>
+  <path d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z" fill="currentColor"/>
+  <path d="M7.35 22.3H24.65V24.7H7.35Z" fill="currentColor"/>
 </svg>

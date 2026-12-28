@@ -1,33 +1,34 @@
-/* kuukura · Dir 1 · Bóveda Precisa · canonical tokens (D-049, picked by Victor t60u)
-   Source of truth: design/approved/tokens/tokens.json. Consume this file as-is; do not fork values. */
+/* kuukura · T1 Ubuntu Humanist · Kura Threshold · canonical tokens (D-058, picked by Victor t117u)
+   Source of truth: design/brand/tokens.json (mirrored in design/approved/tokens/tokens.json).
+   Consume as-is; do not fork values or add unapproved palette colors. */
 
 :root {
   color-scheme: light;
 
-  /* color · light */
-  --k-canvas: #F6F4EF;
-  --k-surface: #FFFFFF;
-  --k-surface-raised: #EFEBE3;
-  --k-ink: #1A1816;
-  --k-ink-muted: #5C5752;
-  --k-hairline: #DDD8CF;
-  --k-accent: #9C4E1A;          /* accent text, links, mark index on light */
-  --k-accent-text: #9C4E1A;
-  --k-accent-graphic: #C26D2E;  /* graphics only on light (3.46:1) — never text */
-  --k-on-accent: #F6F4EF;
-  --k-focus-ring: #9C4E1A;
-  --k-danger: #9B3A2A;
-  --k-success: #3F6B45;
-  --k-warning: #8A5A12;
+  /* color · light (Kura Threshold) */
+  --k-canvas: #F5F2EB;           /* Light ground */
+  --k-surface: #FFFFFF;          /* Elevated card / input surface */
+  --k-surface-plaster: #E6E0D4;  /* Plaster secondary surface */
+  --k-ink: #1A1917;              /* Sumi primary ink (15.71:1 on canvas, 13.37:1 on plaster) */
+  --k-ink-soft: #23211E;         /* Sumi soft ink (14.36:1 on canvas) */
+  --k-ink-muted: #4A453E;        /* Muted secondary copy (8.49:1 on canvas) */
+  --k-hairline: #D4CEC2;         /* 1px architectural divider */
+  --k-accent: #A63320;           /* Vermilion accent (6.03:1 on canvas, 5.13:1 on plaster) */
+  --k-accent-text: #A63320;
+  --k-on-accent: #F5F2EB;        /* Text on accent fill (6.03:1) */
+  --k-focus-ring: #A63320;
+  --k-danger: #9B2C1E;           /* 6.77:1 on canvas */
+  --k-success: #2F6440;          /* 6.22:1 on canvas */
+  --k-warning: #82530E;          /* 5.88:1 on canvas */
 
   /* mark */
-  --k-mark-ink: #1A1816;
-  --k-mark-index: #9C4E1A;
-  --k-mark-hub-hole: #F6F4EF;
+  --k-mark-ink: #1A1917;
+  --k-mark-bar: #A63320;
+  --k-favicon-bg: #141311;
 
-  /* type */
-  --k-font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --k-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* typography */
+  --k-font-sans: "Ubuntu", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --k-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --k-text-display: 56px;
   --k-text-h1: 40px;
   --k-text-h2: 28px;
@@ -61,7 +62,7 @@
   --k-stroke-hairline: 1px;
   --k-icon-stroke: 1.75;
 
-  /* motion */
+  /* motion (D-046) */
   --k-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --k-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --k-dur-custody: 200ms;
@@ -73,45 +74,43 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --k-canvas: #0F0E0D;
-  --k-surface: #191715;
-  --k-surface-raised: #221F1C;
-  --k-ink: #F3EFE8;
-  --k-ink-muted: #A39E96;
-  --k-hairline: #3A3530;
-  --k-accent: #E08E52;
-  --k-accent-text: #E08E52;
-  --k-accent-graphic: #E08E52;
-  --k-on-accent: #0F0E0D;
-  --k-focus-ring: #E08E52;
-  --k-danger: #E58B7A;
-  --k-success: #8FBF8A;
-  --k-warning: #E3B341;
-  --k-mark-ink: #F3EFE8;
-  --k-mark-index: #E08E52;
-  --k-mark-hub-hole: #0F0E0D;
+  --k-canvas: #141311;           /* Dark Kura ground */
+  --k-surface: #1E1C19;          /* Elevated dark surface */
+  --k-surface-plaster: #26231F;  /* Raised dark panel */
+  --k-ink: #F5F2EB;              /* Light ink on dark (16.61:1 on canvas, 15.20:1 on surface) */
+  --k-ink-soft: #E6E0D4;         /* Plaster ink on dark (14.13:1 on canvas) */
+  --k-ink-muted: #B8B1A4;        /* Muted copy on dark (8.72:1 on canvas, 7.98:1 on surface) */
+  --k-hairline: #322E29;         /* 1px dark divider */
+  --k-accent: #E05A42;           /* Dark vermilion (5.05:1 on #141311, 4.62:1 on #1E1C19) */
+  --k-accent-text: #E05A42;
+  --k-on-accent: #141311;        /* Ink on dark accent (5.05:1) */
+  --k-focus-ring: #E05A42;
+  --k-danger: #E56B55;           /* 5.81:1 on canvas */
+  --k-success: #7BB888;          /* 8.01:1 on canvas */
+  --k-warning: #E0AD45;          /* 9.05:1 on canvas */
+  --k-mark-ink: #F5F2EB;
+  --k-mark-bar: #E05A42;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --k-canvas: #0F0E0D;
-    --k-surface: #191715;
-    --k-surface-raised: #221F1C;
-    --k-ink: #F3EFE8;
-    --k-ink-muted: #A39E96;
-    --k-hairline: #3A3530;
-    --k-accent: #E08E52;
-    --k-accent-text: #E08E52;
-    --k-accent-graphic: #E08E52;
-    --k-on-accent: #0F0E0D;
-    --k-focus-ring: #E08E52;
-    --k-danger: #E58B7A;
-    --k-success: #8FBF8A;
-    --k-warning: #E3B341;
-    --k-mark-ink: #F3EFE8;
-    --k-mark-index: #E08E52;
-    --k-mark-hub-hole: #0F0E0D;
+    --k-canvas: #141311;
+    --k-surface: #1E1C19;
+    --k-surface-plaster: #26231F;
+    --k-ink: #F5F2EB;
+    --k-ink-soft: #E6E0D4;
+    --k-ink-muted: #B8B1A4;
+    --k-hairline: #322E29;
+    --k-accent: #E05A42;
+    --k-accent-text: #E05A42;
+    --k-on-accent: #141311;
+    --k-focus-ring: #E05A42;
+    --k-danger: #E56B55;
+    --k-success: #7BB888;
+    --k-warning: #E0AD45;
+    --k-mark-ink: #F5F2EB;
+    --k-mark-bar: #E05A42;
   }
 }
 

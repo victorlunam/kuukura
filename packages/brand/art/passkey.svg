@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="A phone with a fingerprint, adding a passkey">
   <style>
-    :root{--ink:#1A1816;--muted:#5C5752;--card:#FFFFFF;--soft:#EFEBE3;--hollow:#DDD8CF;--acc:#9C4E1A;--amber:#C26D2E}
-    @media (prefers-color-scheme:dark){:root{--ink:#F3EFE8;--muted:#A39E96;--card:#191715;--soft:#221F1C;--hollow:#3A3530;--acc:#E08E52;--amber:#E08E52}}
+    :root{--ink:#1A1917;--muted:#4A453E;--card:#FFFFFF;--soft:#E6E0D4;--hollow:#D4CEC2;--acc:#A63320;--amber:#A63320}
+    @media (prefers-color-scheme:dark){:root{--ink:#F5F2EB;--muted:#B8B1A4;--card:#1E1C19;--soft:#26231F;--hollow:#322E29;--acc:#E05A42;--amber:#E05A42}}
     .s-ink{stroke:var(--ink)}.s-mut{stroke:var(--muted)}.s-acc{stroke:var(--acc)}.s-card{stroke:var(--card)}
     .f-ink{fill:var(--ink)}.f-card{fill:var(--card)}.f-soft{fill:var(--soft)}.f-hollow{fill:var(--hollow)}.f-acc{fill:var(--acc)}.f-amber{fill:var(--amber)}
   </style>
@@ -18,7 +18,7 @@
   <g class="s-acc" fill="none" stroke-width="3" stroke-linecap="round" transform="translate(120 83)"><path d="M-16 18v-9a16 16 0 0 1 32 0v4"/><path d="M-9 23v-14a9 9 0 0 1 18 0v8"/><path d="M-2 25v-16a2 2 0 0 1 4 0v12"/><path d="M-22.5 7a22.5 22.5 0 0 1 45 0"/></g>
   <!-- key badge -->
   <circle class="f-amber s-card" cx="158" cy="116" r="18" stroke-width="4"/>
-  <g transform="translate(158 116) rotate(45)" fill="none" stroke="#1A1816" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <g class="s-ink" transform="translate(158 116) rotate(45)" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
     <circle cx="-5.5" cy="0" r="4"/>
     <path d="M-1.5 0H9M5 0v3.6M9 0v3"/>
   </g>
