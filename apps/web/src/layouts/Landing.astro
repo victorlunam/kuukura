@@ -1,8 +1,7 @@
 ---
-// D-060 L3 · Editorial Threshold landing chrome: wordmark, section nav, theme toggle, footer.
+// D-067 + D-068 M2 landing chrome: wordmark, section nav, theme toggle, footer.
 import '~/styles/fonts.css';
 import '~/styles/tokens.css';
-import '~/styles/base.css';
 import '~/styles/landing.css';
 import Logo from '~/components/ui/Logo.astro';
 import { REPO_URL, SITE } from '../../site.config.mjs';
@@ -14,6 +13,13 @@ interface Props {
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE).href;
 const og = new URL('/og-image.png', SITE).href;
+const sections = [
+  { href: '#system', label: 'System' },
+  { href: '#custody', label: 'Custody' },
+  { href: '#grants', label: 'Grants' },
+  { href: '#audit', label: 'Audit' },
+  { href: '#self-host', label: 'Self-host' },
+];
 ---
 
 <!doctype html>
@@ -31,7 +37,7 @@ const og = new URL('/og-image.png', SITE).href;
     <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#11100E" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="kuukura" />
@@ -72,10 +78,14 @@ const og = new URL('/og-image.png', SITE).href;
         <a href="/" class="brand-link" aria-label="kuukura home"><Logo height={29} /></a>
         <div class="nav-right">
           <nav class="nav-links" aria-label="Primary">
-            <a href="#system">System</a>
-            <a href="#guarantees">Guarantees</a>
-            <a href="#cli">CLI</a>
+            {sections.map((s) => <a href={s.href}>{s.label}</a>)}
           </nav>
+          <details class="nav-menu" id="mobile-menu">
+            <summary aria-label="Section menu" aria-expanded="false">Menu</summary>
+            <nav aria-label="Sections">
+              {sections.map((s) => <a href={s.href}>{s.label}</a>)}
+            </nav>
+          </details>
           <button class="theme-btn" type="button" aria-label="Toggle color theme">
             <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -112,6 +122,28 @@ const og = new URL('/og-image.png', SITE).href;
         try {
           localStorage.setItem('starlight-theme', next);
         } catch (e) {}
+      });
+
+      const menu = document.querySelector<HTMLDetailsElement>('#mobile-menu');
+      const summary = menu?.querySelector('summary');
+      const syncMenu = () => {
+        if (summary && menu) summary.setAttribute('aria-expanded', menu.open ? 'true' : 'false');
+      };
+      menu?.addEventListener('toggle', syncMenu);
+      summary?.addEventListener('click', () => queueMicrotask(syncMenu));
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu?.open) {
+          menu.open = false;
+          syncMenu();
+          summary?.focus();
+        }
+      });
+      menu?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (!menu) return;
+          menu.open = false;
+          syncMenu();
+        });
       });
 
       const live = document.querySelector('.copy-live');

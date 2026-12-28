@@ -1,19 +1,19 @@
 ---
 import Landing from '~/layouts/Landing.astro';
 import Hero from '~/components/sections/Hero.astro';
-import Monument from '~/components/sections/Monument.astro';
-import Guarantees from '~/components/sections/Guarantees.astro';
-import CliBand from '~/components/sections/CliBand.astro';
+import Custody from '~/components/sections/Custody.astro';
+import Grants from '~/components/sections/Grants.astro';
+import Audit from '~/components/sections/Audit.astro';
 import SelfHost from '~/components/sections/SelfHost.astro';
 ---
 
 <Landing
-  title="kuukura: self-hosted secrets vault for teams that want tighter control"
-  description="kuukura is an open-source, self-hosted secrets vault for teams that want tighter control. Values are decrypted only on your server, reveals are confirmed with your passkey, and every read is audited."
+  title="kuukura — Self-hosted secrets vault for teams that want tighter control."
+  description="Self-hosted secrets vault for teams that want tighter control. Stores API keys, database passwords and access tokens encrypted on your own server."
 >
   <Hero />
-  <Monument />
-  <Guarantees />
-  <CliBand />
+  <Custody />
+  <Grants />
+  <Audit />
   <SelfHost />
 </Landing>

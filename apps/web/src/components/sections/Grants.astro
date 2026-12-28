@@ -1,0 +1,42 @@
+<!-- S3 · Grants · M2 Panoramic Stage · Band A -->
+    <section class="band band-a" id="grants">
+      <div class="wrap m2-sec">
+        <div class="m2-head">
+          <span class="sec-index">03 / GRANTS</span>
+          <h2>Who can read what, decided per tag.</h2>
+          <p>Read and write grants are set per tag, for people, groups and machines.</p>
+        </div>
+        <div class="m2-table">
+          <table class="ledger">
+            <caption>WHO CAN READ WHAT · EXAMPLE GRANTS</caption>
+            <thead><tr><th scope="col">WHO</th><th scope="col">GRANT</th><th scope="col">TAGS</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="who">victor<small>person</small></td>
+                <td class="grant">write</td>
+                <td class="tags">app:shop</td>
+              </tr>
+              <tr>
+                <td class="who">ci-deploy<small>machine token</small></td>
+                <td class="grant">read</td>
+                <td class="tags">app:shop</td>
+              </tr>
+              <tr>
+                <td class="who">agent-dev<small>coding agent</small></td>
+                <td class="grant">read</td>
+                <td class="tags">env:dev</td>
+              </tr>
+              <tr class="row-admins">
+                <td class="who">admins<small>manage people</small></td>
+                <td class="grant grant-none cell-grant-desktop">no grant</td>
+                <td class="tags-muted cell-tags-desktop">— · no secret access by role</td>
+                <td class="row-mobile-note" colspan="2"><strong>No grant</strong> — no secret access by role</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ledger-note m2-note">Admins manage people and access, but being an admin gives no access to secret values. Machine tokens for CI are limited by their own grants and can never reveal a value.</p>
+        <p class="ledger-note m2-note"><strong>Agent limit:</strong> an agent can still print what <span class="mono">ku run</span> injects, so give agents dev secrets only.</p>
+        <div class="cmd-line m2-cmd"><span>$</span> ku workspace grant agent-dev read env:dev</div>
+      </div>
+    </section>
