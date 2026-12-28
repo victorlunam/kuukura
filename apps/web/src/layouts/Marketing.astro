@@ -30,16 +30,10 @@ const footer = [
 ];
 // The long page's sections, for the phone menu (the top bar has no room for them)
 const sections = [
-  { href: '/#why', label: 'Why kuukura' },
-  { href: '/#session', label: 'A session' },
-  { href: '/#deploy', label: 'Deploy' },
-  { href: '/#confirm', label: 'Confirmation' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/#agents', label: 'Coding agents' },
-  { href: '/#security', label: 'Security' },
-  { href: '/#compare', label: 'Compare' },
-  { href: '/#open-source', label: 'Open source' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/#system', label: 'System' },
+  { href: '/#guarantees', label: 'Guarantees' },
+  { href: '/#cli', label: 'CLI' },
+  { href: '/#deploy', label: 'Self-host' },
   { href: '/docs/', label: 'Docs' },
   { href: REPO_URL, label: 'GitHub' },
 ];
@@ -83,9 +77,9 @@ const sections = [
         <a class="home" href="/" aria-label="kuukura home"><Logo height={30} /></a>
         <nav aria-label="Main">
           <ul>
-            <li class="wide"><a href="/#how">How it works</a></li>
-            <li class="wide"><a href="/#security">Security</a></li>
-            <li class="wide"><a href="/#deploy">Deploy</a></li>
+            <li class="wide"><a href="/#system">System</a></li>
+            <li class="wide"><a href="/#guarantees">Guarantees</a></li>
+            <li class="wide"><a href="/#cli">CLI</a></li>
             <li class="wide"><a href="/docs/">Docs</a></li>
             <li class="wide">
               <a class="gh" href={REPO_URL} aria-label="kuukura on GitHub">
