@@ -16,6 +16,7 @@ export const SIDEBAR = [
     label: 'Getting started',
     pages: [
       { slug: '', label: 'Overview' },
+      { slug: 'architecture', label: 'Architecture' },
       { slug: 'install', label: 'Install the CLI' },
       { slug: 'local-testing', label: 'Try it locally' },
     ],

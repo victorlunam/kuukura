@@ -8,6 +8,7 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ### Added
 
+- The website offers a simulated CLI walkthrough, guided diagrams, a full-screen menu and a guide to the vault architecture.
 - `ku workspace invite <name> --machine` takes `--read-only` (a key with the read scope only, 8 hours unless
   `--ttl` is given) and `--ttl <1h-90d>` (`8h`, `36h`, `30d`). The default key is unchanged: read and write, 90 days.
   The API's machine invite accepts `read_only` and `ttl`, and the key's audit entry records its scopes and lifetime.

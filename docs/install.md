@@ -47,11 +47,19 @@ by the workflow at that tag). The image and the SBOM are covered in [deploy.md](
 
 ## First run
 
+Finish enrollment through your invitation first. Replace the URL with your server's address.
+
 ```sh
 ku --version
 ku profile add work --url https://vault.example.com     # a profile = a server address
+ku profile use work
 ku login
+ku account factor list
 ```
+
+The first profile becomes active automatically. For a single request to another profile, use
+`ku secret list --profile work`. To end your session, run `ku logout --profile work` before
+removing the profile. Removing a profile alone only forgets the local credentials.
 
 macOS: a signed binary keeps the same identity across versions, so the Keychain stops asking every time. Release
 binaries are signed when the repository has the `MACOS_CERT_P12` and `MACOS_CERT_PASSWORD` secrets; otherwise the
@@ -69,8 +77,8 @@ ku account factor default <id>         # the one the sign-in and confirmation pa
 ku account factor remove <id>          # the id (or its start) from `list`; the last one cannot be removed
 ```
 
-Adding or removing asks you to confirm with a passkey or authenticator app you already have, then opens a one-time
-page to register the new one. To move from an authenticator app to a passkey: add the passkey, then remove the app.
+Adding or removing asks you to confirm with an existing passkey or authenticator app. Only adding opens
+a registration page. To move from an authenticator app to a passkey, add the passkey first, then remove the app.
 
 ## Where things live
 
@@ -87,8 +95,8 @@ page to register the new one. To move from an authenticator app to a passkey: ad
 
 The session token (valid 8 hours, 1 hour idle) is stored in this order:
 
-1. **The system keychain**, encrypted by the OS and tied to this device. Nothing is written to disk.
-2. **Only when there is no keychain** (a server, a container, WSL, a Linux box without a desktop): a private file
+1. **The system keychain** manages the token. `ku` does not need a separate session file.
+2. **When the keychain is unavailable** (for example on a server or in a container), `ku` uses a private file
    `<config>/sessions/<profile>`, readable only by your user (mode `0600`, folder `0700`). `ku` tells you when it does
    this. The file is not encrypted: anyone who can run programs as you can read it. It is bounded by the short session
    life, and `ku workspace disable <person>` ends a session on the server at once. `ku` refuses a session file that
@@ -106,7 +114,7 @@ invite link, `profile list` rows. Every status line (the `✓` and `✗` marks, 
 found.") goes to stderr, so `ku workspace invite ci --machine | pbcopy` copies the token alone. `ku run` passes the
 command's own output through unchanged and returns its exit code.
 
-- An unknown flag (`--profle`) is an error, never ignored.
+- Commands that parse options reject unknown flags such as `--profle`. Arguments after `ku run`'s `--` go to the child.
 - An argument with a colon that is not a `key:value` tag is refused and never echoed or sent: values are never
   arguments. No error message repeats what you typed in a place where a value could be.
 - `ku run` refuses to inject a secret named like a loader or interpreter hook (`LD_PRELOAD`, `DYLD_*`, `PATH`,
@@ -125,7 +133,7 @@ command's own output through unchanged and returns its exit code.
 |---|---|
 | 0 | done |
 | 1 | the command ran and failed (not logged in, not permitted, the server said no) |
-| 2 | wrong arguments: the command prints its own `Usage:` line and does nothing else |
+| 2 | usage error, such as a missing argument or unknown command |
 | other | `ku run` returns the exit code of the command it ran |
 
 ## Notes per system

@@ -26,6 +26,7 @@ const SOCIAL_PREVIEW = `${DOCS_DIR}/social-preview.png`;
 
 /** Doc pages synced from repository files, by slug. Paths are relative to REPO_ROOT. */
 const SOURCES = {
+  architecture: 'docs/architecture.md',
   install: 'docs/install.md',
   'local-testing': 'docs/local-testing.md',
   deploy: 'docs/deploy.md',
@@ -213,6 +214,7 @@ function helpRows(text) {
   for (const line of text.split('\n')) {
     const m = line.match(/^ {2}(\S.*?)\s{2,}(\S.*)$/);
     if (m) rows.push([m[1], m[2]]);
+    else if (/^\s+\S/.test(line)) fail(`cannot parse help line: ${line}`);
   }
   if (rows.length < 5) fail('help text format changed');
   return rows;
@@ -225,7 +227,7 @@ const table = (rows) =>
  * The help text as a table per command group, each under its own heading (so it has an anchor). Commands whose
  * first word is not a group (login, link, version) lead in a table of their own.
  */
-function helpTables(text, groups) {
+function helpTables(text, groups, notes = {}) {
   const rows = helpRows(text);
   const lead = rows.filter(([c]) => !groups.includes(c.split(' ')[0]));
   const parts = lead.length ? [table(lead)] : [];
@@ -233,6 +235,7 @@ function helpTables(text, groups) {
     const own = rows.filter(([c]) => c.split(' ')[0] === g);
     if (!own.length) fail(`help text has no "${g}" commands`);
     parts.push(`### ${g}\n\n${table(own)}`);
+    if (notes[g]) parts.push(notes[g]);
   }
   return parts.join('\n\n');
 }
@@ -247,43 +250,102 @@ async function cliPage() {
     .replace('--profile <name>', '`--profile <name>`');
   return `${frontmatter({
     title: 'Command reference',
-    description: 'Every ku and ku-server command, one noun-verb line each, as printed by their help.',
+    description: 'Commands, flags and examples for ku and ku-server, from linking your first app to checking the audit chain.',
   })}
 There are two programs. \`ku\` (also installed as \`kuukura\`) is the CLI for people and CI. \`ku-server\` is the server
-and the operator's tool on the host. Both print this list with \`help\`; the tables below are read from their source
-when the site is built.
+and the operator's tool on the host. Both accept \`help\`, \`-h\` or \`--help\` at the top level and
+\`version\` or \`--version\`. The tables come from their Go help text. The notes cover additional flags.
 
-**Start here:** add your server with [\`ku profile add\`](#profile), sign in with \`ku login\`, save a value with
-[\`ku secret set\`](#secret), then start your app with [\`ku run\`](#run). Jump to a group:
+[Try the simulated CLI lesson](/#try) or jump to a command group.
 ${[...KU_GROUPS, ...SERVER_GROUPS].map((g) => `[${g}](#${g})`).join(' · ')}.
 
 ## ku
 
 ${kuNote}
 
-A typical session:
+After enrollment, replace the URL with yours and work in a fresh folder. Choose a new app name
+to avoid changing an existing secret. This POSIX shell example tests a generated value without displaying it.
 
 \`\`\`sh wrap
-ku profile add work --url https://vault.example.com   # the profile holds the server URL
-ku login                                              # Google, then your passkey or authenticator app
-ku secret set DATABASE_URL app:shop                   # the value comes from a hidden prompt
-ku link shop                                          # this folder belongs to the "shop" app
-ku run env:dev -- npm run dev                         # the command starts with its secrets in the environment
+ku profile add work --url https://vault.example.com
+ku profile use work
+ku login
+ku link shop
+ku secret set DEMO_KEY env:dev --generate --yes
+ku secret list DEMO_KEY env:dev
+ku run DEMO_KEY env:dev -- sh -c 'test -n "$DEMO_KEY"'
 \`\`\`
 
-Values are never arguments, stdout carries only data, and \`ku run\` refuses secret names that load code. The details
+The shell test returns status 0 if the variable is present and nonempty.
+\`ku run\` refuses known loader and interpreter hook names. The details
 are in [What goes where](/docs/install/#what-goes-where) and the exit codes in
 [Errors and exit codes](/docs/install/#errors-and-exit-codes). Passkeys and authenticator apps:
 [Your passkeys and authenticator apps](/docs/install/#your-passkeys-and-authenticator-apps).
 
-${helpTables(ku, KU_GROUPS)}
+${helpTables(ku, KU_GROUPS, {
+    profile: `The first profile becomes active automatically. For a single command, use \`ku secret list --profile work\`.
+Profile selection checks \`--profile\`, then \`KU_URL\` with \`KU_TOKEN\` or \`KU_PROFILE\`, then the folder's
+profile, then the active profile. Set only one of \`KU_URL\` and \`KU_PROFILE\`. Unset \`KU_URL\` and
+\`KU_TOKEN\` before interactive login.
+
+\`ku link shop --profile work\` saves the folder link locally and asks the server to create the app.
+A new app gives its creator write access. Linking an existing app leaves grants unchanged.
+Run \`ku link\` alone to inspect the link.`,
+    secret: `If you supply a name, put it first. All positive tags must match. Use \`~role:worker\` to exclude a tag when selecting
+secrets. A linked folder supplies its app tag unless you give an explicit one.
+
+- \`set\` needs a name and at least one tag. It reads a hidden prompt or piped input. Choose \`--generate\`
+  for a server-generated value or \`--file <path>\` for a file up to 1 MiB. Saving the same name and exact tags adds a version.
+- \`get\` also accepts tags alone despite the name shown in help. Select exactly one readable secret and
+  choose either \`--reveal\` (stdout) or \`--out <path>\` (overwrites the file).
+  Both require browser confirmation.
+- \`update\` accepts \`--name <new>\` for a single match, \`+tag\` and \`-tag\` for tag changes, and
+  \`--authorize on|off\` for run confirmations. For example, \`ku secret update DEMO_KEY env:dev --authorize on\`
+  makes future runs with this secret require confirmation. Turning it off also requires confirmation.
+- \`--yes\` accepts the local prompt for creation or for multiple matches on \`update\`, \`revoke\` and \`archive\`.
+  Browser confirmations still apply.`,
+    run: `Outside a linked folder, include a tag even when selecting by name. Put all ku flags before \`--\`.
+Text becomes an environment variable. A file secret gives the program a temporary path instead.
+The CLI rejects secrets named \`KU_URL\`, \`KU_TOKEN\` or a known hook such as \`PATH\`.
+The child normally loses inherited \`KU_TOKEN\`, \`KU_URL\` and known loader and interpreter hooks.
+Use [\`--keep-env NAME[,NAME]\`](/docs/agents/#what-ku-run-passes-to-the-command) only for trusted commands.
+You can repeat the flag.`,
+    workspace: `Workspace commands require an admin. To grant an enrolled colleague access through a group, run
+\`ku workspace group developers +dev@example.com\` then \`ku workspace grant developers read app:shop env:dev\`.
+Use \`-dev@example.com\` to remove a member. Supply tags explicitly for \`workspace audit\`
+because it ignores folder links.
+
+For CI, \`ku workspace invite build --machine --read-only --ttl 8h\` issues a token on stdout once.
+Store it privately as \`KU_TOKEN\` alongside \`KU_URL\`. Grant the machine access separately.
+\`--read-only\` defaults to 8 hours and a regular machine token to 90 days. Both accept \`--ttl\` from 1h to 90d.`,
+    account: `Use the ID prefix from \`ku account factor list\`. Adding and removing factors require browser confirmation.
+\`ku account factor remove <id> --yes\` skips only the local prompt.`,
+  })}
 
 ## ku-server
 
-${helpTables(srv, SERVER_GROUPS)}
+On a running [Compose deployment](/docs/deploy/), check the local listener, list identities and verify the audit chain.
 
-Run it inside the container, for example \`docker compose exec kuukura /ku-server user list\`. Every state change is
-audited under the reserved \`ku-server\` principal. See [People from the host](/docs/deploy/#5-people-from-the-host-first-admin-lost-factors),
+\`\`\`sh
+docker compose exec kuukura /ku-server healthcheck
+docker compose exec kuukura /ku-server user list
+docker compose exec kuukura /ku-server audit verify
+\`\`\`
+
+\`serve\` reads configuration from the environment. \`healthcheck\` requests \`/healthz\` on
+\`127.0.0.1\` using the port from \`VAULT_ADDR\` (default 8080).
+
+${helpTables(srv, SERVER_GROUPS, {
+    key: `\`key init\` uses \`VAULT_MASTER_KEY_FILE\` unless you pass \`--key-file\`. It refuses to overwrite a file.
+\`key show\` requires an interactive terminal and applies only to manual keys. Plain \`key rotate\` adds a
+version to a writable manual key file. \`--rewrap-only\` uses the existing active version. With AWS KMS,
+rotation rewraps to the configured key ARN.`,
+    user: `\`user invite\` and \`user reset-factors\` issue single-use links valid for 15 minutes.
+An admin's \`ku workspace invite <email>\` link lasts 24 hours.`,
+    audit: `Keep the verified head hash and row count outside the database for comparison after a restore.`,
+  })}
+
+See [People from the host](/docs/deploy/#5-people-from-the-host-first-admin-lost-factors),
 [the master key](/docs/deploy/#2-the-master-key) and the [key rotation drill](/docs/runbook-key-rotation-drill/).
 `;
 }

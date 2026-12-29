@@ -1,11 +1,13 @@
-/* kuukura D-074/D-075: anchor framing, active nav state, motion replay on enter.
+/* kuukura D-074/D-075: anchor framing, active nav state.
    External file so the production CSP (script-src 'self') accepts it. */
 (function () {
   'use strict';
-  var html = document.documentElement;
   var header = document.querySelector('header.nav');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var NAV_IDS = ['system', 'custody', 'grants', 'audit', 'self-host'];
+  var links = Array.from(document.querySelectorAll('.nav-links a[href^="#"], #site-menu a[href^="#"]'));
+  var sections = Array.from(document.querySelectorAll('.nav-links a'), function (link) {
+    return document.getElementById(link.hash.slice(1));
+  });
   var GAP = 16;   // breathing room between sticky header and section label
   var EDGE = 12;  // minimum room kept under the key visual
 
@@ -18,7 +20,7 @@
   function docBottom(el) { return el.getBoundingClientRect().bottom + window.scrollY; }
   function headerH() { return header ? header.getBoundingClientRect().height : 69; }
 
-  /* Key visual = the section's protagonist graphic or table, plus its mobile pin legend. */
+  /* Key visual = the section's protagonist graphic or table, including the guide. */
   function keyVisualBottom(sec) {
     var end = null;
     var pick = [];
@@ -28,10 +30,7 @@
       var cards = sec.querySelector('.audit-cards-wrap');
       pick = [visible(cards) ? cards : sec.querySelector('.m2-audit-grid')];
     } else {
-      var svg = Array.prototype.filter.call(sec.querySelectorAll('svg'), visible)[0];
-      pick = [svg];
-      var legend = sec.querySelector('.pin-legend');
-      if (visible(legend)) pick.push(legend);
+      pick = [sec.querySelector('[data-guide]')];
     }
     pick.forEach(function (el) { if (el) end = Math.max(end === null ? -Infinity : end, docBottom(el)); });
     return end;
@@ -94,32 +93,28 @@
       else history.pushState(null, '', '#' + id);
     }
     if (push) focusTarget(sec);
-    setActive(id === 'system' ? 'system' : id);
+    setActive(id);
   }
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var id = a.getAttribute('href').slice(1);
-    if (NAV_IDS.indexOf(id) === -1 && id !== 'deploy') return;
+    if (!sections.includes(document.getElementById(id))) return;
     e.preventDefault();
-    var menu = document.getElementById('mobile-menu');
-    if (menu && menu.open) menu.open = false;
     goTo(id, true);
   });
 
   window.addEventListener('hashchange', function () {
     var id = location.hash.slice(1);
-    if (document.getElementById(id) && (NAV_IDS.indexOf(id) !== -1 || id === 'deploy')) goTo(id, false);
+    if (sections.includes(document.getElementById(id))) goTo(id, false);
   });
 
   window.addEventListener('load', function () {
     var id = location.hash.slice(1);
-    if (id && document.getElementById(id)) setTimeout(function () { goTo(id, false); }, 0);
+    if (sections.includes(document.getElementById(id))) setTimeout(function () { goTo(id, false); }, 0);
   });
 
-  /* Active nav state via IntersectionObserver: a 1px band at 40% of the viewport height. */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"], #mobile-menu nav a[href^="#"]'));
   var current = null;
   function setActive(id) {
     if (id === current) return;
@@ -131,63 +126,17 @@
   }
   function spy() {
     var line = window.innerHeight * 0.4;
-    var active = NAV_IDS[0];
-    NAV_IDS.forEach(function (id) {
-      var s = document.getElementById(id);
-      if (s && s.getBoundingClientRect().top <= line) active = id;
+    var active = sections[0];
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= line) active = section;
     });
-    var dep = document.getElementById('deploy');
-    if (dep && dep.getBoundingClientRect().top <= line) active = 'self-host';
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = 'self-host';
-    setActive(active);
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      active = sections[sections.length - 1];
+    }
+    setActive(active.id);
   }
-  if ('IntersectionObserver' in window) {
-    var spyIo = null;
-    var armSpy = function () {
-      if (spyIo) spyIo.disconnect();
-      var vh = window.innerHeight;
-      var top = Math.round(vh * 0.4);
-      spyIo = new IntersectionObserver(function () { spy(); }, {
-        rootMargin: '-' + top + 'px 0px -' + Math.max(0, vh - top - 1) + 'px 0px',
-        threshold: 0
-      });
-      NAV_IDS.concat(['deploy']).forEach(function (id) {
-        var s = document.getElementById(id);
-        if (s) spyIo.observe(s);
-      });
-    };
-    armSpy();
-    window.addEventListener('resize', armSpy);
-  } else {
-    window.addEventListener('scroll', function () { spy(); }, { passive: true });
-  }
-  window.addEventListener('scroll', function () {
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) spy();
-  }, { passive: true });
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+  window.addEventListener('pageshow', spy);
   spy();
-
-  /* Motion replay (D-072 default): each diagram plays its 3 cycles when it enters the viewport,
-     and again when it re-enters. prefers-reduced-motion stays static. */
-  if (!reduce.matches && 'IntersectionObserver' in window) {
-    html.classList.add('motion-replay');
-    var groups = [];
-    Array.prototype.forEach.call(document.querySelectorAll('[class*="anim-"]'), function (el) {
-      var host = el.closest('svg');
-      if (host && groups.indexOf(host) === -1) groups.push(host);
-    });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        var svg = en.target;
-        if (en.isIntersecting && en.intersectionRatio >= 0.35) {
-          if (!svg.classList.contains('motion-play')) {
-            svg.classList.remove('motion-done');
-            svg.classList.add('motion-play');
-          }
-        } else if (!en.isIntersecting) {
-          svg.classList.remove('motion-play');
-        }
-      });
-    }, { threshold: [0, 0.35] });
-    groups.forEach(function (g) { io.observe(g); });
-  }
 })();

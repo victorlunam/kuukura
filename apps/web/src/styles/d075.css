@@ -56,9 +56,6 @@
   .m2-head h2 { margin-bottom: 18px; line-height: 1.16; }
   .m2-head p { line-height: 1.7; }
 
-  .pin-legend, .monument .pin-legend, .visual .pin-legend { margin-top: 26px; padding-top: 22px; row-gap: 20px; }
-  .pin-legend li { padding: 2px 0; }
-  .pin-legend em { line-height: 1.5; }
 
   .m2-specs { margin-top: 36px; padding-top: 26px; gap: 22px; }
   .m2-specs dd { line-height: 1.62; }

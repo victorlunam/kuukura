@@ -35,8 +35,9 @@
             </tbody>
           </table>
         </div>
-        <p class="ledger-note m2-note">Admins manage people and access, but being an admin gives no access to secret values. Machine tokens for CI are limited by their own grants and can never reveal a value.</p>
-        <p class="ledger-note m2-note"><strong>Agent limit:</strong> an agent can still print what <span class="mono">ku run</span> injects, so give agents dev secrets only.</p>
+        <p class="ledger-note m2-note">Admins manage people and access, but being an admin gives no access to secret values. A machine token needs both its own grant and its owner’s access. It cannot use the reveal command.</p>
+        <p class="ledger-note m2-note"><strong>Limit agent access.</strong> An agent can print what <span class="mono">ku run</span> injects, so give agents dev secrets only.</p>
         <div class="cmd-line m2-cmd"><span>$</span> ku workspace grant agent-dev read env:dev</div>
+        <a class="guide-doc" href="/docs/cli/#workspace">See CLI commands for grants →</a>
       </div>
     </section>

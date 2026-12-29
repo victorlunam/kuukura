@@ -1,4 +1,159 @@
-/* Motion, all of it, driven by data attributes:
+/* Diagram controls progressively replace the static list of captions. */
+[data-guide] {
+  --guide-ink: var(--k-ink);
+  --guide-muted: var(--k-ink-muted);
+  --guide-accent: var(--k-accent-text);
+  --guide-contrast: var(--k-on-accent);
+  --guide-line: var(--k-line-strong);
+}
+
+.audit [data-guide] {
+  --guide-ink: var(--k-sumi-ink);
+  --guide-muted: var(--k-sumi-muted);
+  --guide-accent: var(--k-sumi-accent);
+  --guide-contrast: var(--k-sumi);
+  --guide-line: var(--k-sumi-muted);
+}
+
+.guide-doc {
+  display: inline-block;
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--k-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.audit .guide-doc { color: var(--k-sumi-accent); }
+
+.diagram-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin: 20px auto 0;
+  container-type: inline-size;
+}
+.guide-controls { display: none; }
+[data-ready] .guide-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guide-controls button {
+  color: var(--guide-ink);
+  background: transparent;
+  border: 1px solid var(--guide-line);
+  border-radius: 100px;
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  font: 600 14px var(--k-font-mono);
+  cursor: pointer;
+}
+.guide-controls [data-playback] {
+  min-width: 5.2em;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-controls button:hover { border-color: var(--guide-accent); }
+.guide-controls button:focus-visible {
+  outline: 2px solid var(--guide-accent);
+  outline-offset: 2px;
+}
+.guide-controls [aria-pressed="true"] {
+  background: var(--guide-accent);
+  color: var(--guide-contrast);
+  border-color: var(--guide-accent);
+}
+.guide-captions {
+  display: grid;
+  flex: 1 1 340px;
+  max-width: 58ch;
+  color: var(--guide-muted);
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: left;
+}
+.guide-captions strong { display: block; color: var(--guide-ink); }
+[data-ready] [data-caption] {
+  grid-area: 1 / 1;
+  align-self: center;
+  visibility: hidden;
+}
+[data-ready] [data-caption][data-active] { visibility: visible; }
+@container (max-width: 630px) {
+  .guide-captions { flex-basis: 100%; }
+  [data-ready] [data-caption] { align-self: start; }
+}
+@container (max-width: 280px) {
+  .guide-controls button { min-width: 36px; }
+  .guide-controls [data-playback] { min-width: 60px; }
+}
+
+[data-ready] [data-node] { cursor: pointer; }
+[data-ready] g[data-node]:not([data-active]) {
+  --k-accent: var(--k-line-strong);
+  --k-accent-soft: var(--k-line);
+}
+[data-ready] g[data-node]:not([data-active], :hover) { opacity: 0.9; }
+g[data-active] :is(.sv-t, .sv-act, .sv-pin-lbl) { fill: var(--guide-accent); }
+g[data-active] > g[filter] > rect:first-of-type,
+g[data-active] > rect[stroke]:first-of-type,
+g[data-active] > path[marker-end],
+.pin[data-active] line {
+  stroke: var(--guide-accent);
+  stroke-width: 3;
+  opacity: 1;
+}
+.pin[data-active] circle,
+.monument-desktop [data-active] circle {
+  fill: var(--guide-accent);
+  stroke: var(--guide-accent);
+  stroke-width: 3;
+}
+.pin[data-active] text:not(.sv-pin-lbl) { fill: var(--guide-contrast); }
+.audit [data-guide] :is(tr, li)[data-active] {
+  background: color-mix(in srgb, var(--guide-accent) 15%, transparent);
+  box-shadow: -3px 0 var(--guide-accent);
+}
+.audit-cards-rail [data-active] circle {
+  fill: var(--guide-ink);
+  stroke: var(--guide-accent);
+  stroke-width: 5;
+}
+.visual svg.audit-cards-rail { height: 100%; }
+.visual svg.dg-landscape { display: none; }
+@media (max-width: 960px) {
+  [data-guide] svg:is(.monument-mobile, .dg-mobile) {
+    max-width: 460px;
+    margin-inline: auto;
+  }
+}
+
+[data-beam] { opacity: 0; }
+@keyframes guide-flow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: -100; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  g[data-node] { transition: opacity 240ms ease; }
+  [data-running] [data-active] [data-beam] {
+    stroke: var(--guide-accent);
+    stroke-width: 4;
+    stroke-dasharray: 20 100;
+    stroke-linecap: round;
+    opacity: 1;
+    animation: guide-flow 2s ease-in-out infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-controls [data-playback] { display: none; }
+}
+
+/* Scroll motion driven by data attributes:
 
    data-intro          children rise in once, on load (the hero)
    data-reveal         fades up as it enters the viewport; style="--i: n" staggers siblings
