@@ -19,7 +19,7 @@ require (
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/pquerna/otp v1.5.0
 	github.com/zalando/go-keyring v0.2.9
-	golang.org/x/oauth2 v0.37.0
+	golang.org/x/oauth2 v0.38.0
 	golang.org/x/term v0.49.0
 	modernc.org/sqlite v1.64.0
 	rsc.io/qr v0.2.0
