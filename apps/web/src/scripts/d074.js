@@ -68,7 +68,8 @@
         if (visible(first)) kv = docBottom(first);
       }
       if (kv !== null && kv - y > vh - EDGE) {
-        var maxY2 = docTop(label) - H - 16;
+        var gap = window.innerWidth <= 960 ? GAP + 1 : GAP;
+        var maxY2 = docTop(label) - H - gap;
         var need = kv - vh + EDGE;
         y = Math.max(y, Math.min(need, maxY2));
       }
