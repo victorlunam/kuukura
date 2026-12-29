@@ -13,7 +13,7 @@ require (
 	github.com/fxamacker/cbor/v2 v2.9.6
 	github.com/go-webauthn/webauthn v0.18.2
 	github.com/google/uuid v1.6.0
-	github.com/jackc/pgx/v5 v5.11.0
+	github.com/jackc/pgx/v5 v5.14.0
 	github.com/keybase/go-keychain v0.0.1
 	github.com/labstack/echo/v4 v4.16.6
 	github.com/pelletier/go-toml/v2 v2.4.3
