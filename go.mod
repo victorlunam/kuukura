@@ -3,7 +3,7 @@ module github.com/victorlunam/kuukura
 go 1.27.0
 
 require (
-	github.com/amacneil/dbmate/v2 v2.37.0
+	github.com/amacneil/dbmate/v2 v2.39.0
 	github.com/aws/aws-sdk-go-v2 v1.51.3
 	github.com/aws/aws-sdk-go-v2/config v1.34.4
 	github.com/aws/aws-sdk-go-v2/service/kms v1.66.1
