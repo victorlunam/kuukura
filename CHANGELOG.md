@@ -15,6 +15,7 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ### Changed
 
+- The landing page frames each top-nav section under the sticky header, marks the active section in the top nav and the mobile menu, raises the listed mobile text sizes, and replays diagram motion when a diagram enters the viewport.
 - Public site URLs now use `https://kuukura.com` (README, the website canonical, Open Graph, sitemap and robots, the server pages' install and docs links, deploy templates, the Homebrew homepage and Docker labels).
 - The product brand is T1 · Ubuntu Humanist (Kura Threshold): a lowercase `ku` mark with a vermilion underline,
   the `kuukura` wordmark, vermilion as the only accent, Ubuntu and IBM Plex Mono, and five canonical 24×24 icons.

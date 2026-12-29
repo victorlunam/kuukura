@@ -91,7 +91,7 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    #system, #custody, #grants, #audit, #self-host, #deploy { scroll-margin-top: 84px; }
+    #system, #custody, #grants, #audit, #self-host, #deploy { scroll-margin-top: var(--k-header-h); }
     body {
       margin: 0;
       background: var(--k-band-a);
