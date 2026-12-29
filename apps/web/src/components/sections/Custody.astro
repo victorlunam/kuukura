@@ -1,0 +1,205 @@
+<!-- S2 · Custody · M2 Panoramic Stage · Band B -->
+    <section class="band band-b" id="custody">
+      <div class="wrap m2-sec">
+        <div class="m2-head">
+          <span class="sec-index">02 / CUSTODY</span>
+          <h2>Encrypted in the database. Decrypted only on your server.</h2>
+          <p>Every secret version is encrypted with its own data key. The master key, which unlocks those data keys, is kept outside the database.</p>
+        </div>
+        <div class="m2-open visual">
+          <div class="m2-stage-svg">
+<!-- Desktop Custody SVG (L4 v4: softened rounded host boundary, layered rounded cards, key/cylinder glyphs, curved animated Bézier beams) -->
+          <svg class="dg-desktop" viewBox="0 0 640 480" role="img" aria-label="Envelope encryption diagram: your kuukura server and database sit inside a softened dashed server and database boundary, while the master key is kept outside the database. A smooth curved vermilion beam connects the master key into the server to unwrap data keys; the server reads ciphertext and wrapped keys up from the database.">
+            <defs>
+              <marker id="c-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="c-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <linearGradient id="c-card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-card-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-card-bot)"/>
+              </linearGradient>
+              <linearGradient id="c-db-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-base-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-base-bot)"/>
+              </linearGradient>
+              <filter id="c-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="var(--k-svg-shadow)"/>
+              </filter>
+              <filter id="c-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Softened Dashed Host + Database Boundary (Master Key stays OUTSIDE) -->
+            <rect x="142" y="76" width="294" height="346" rx="22" fill="var(--k-svg-boundary-fill)" stroke="var(--k-line-strong)" stroke-width="1.35" stroke-dasharray="6 6" stroke-linecap="round"/>
+            <rect x="154" y="63" width="268" height="26" rx="13" fill="var(--k-band-b)" stroke="var(--k-line)" stroke-width="1"/>
+            <text x="288" y="80" text-anchor="middle" class="sv-slab" style="font-size:14.2px; letter-spacing:0.035em;">SERVER + DATABASE BOUNDARY</text>
+
+            <!-- Server Card (ku-server) -->
+            <g filter="url(#c-shadow)">
+              <rect x="164" y="122" width="240" height="104" rx="16" fill="url(#c-card-grad)" stroke="var(--k-ink)" stroke-width="1.5"/>
+              <rect x="169" y="127" width="230" height="94" rx="12" fill="none" stroke="var(--k-hairline)" stroke-width="0.9" opacity="0.7"/>
+              <rect x="164" y="140" width="5" height="68" rx="2.5" fill="var(--k-accent)"/>
+            </g>
+            <g transform="translate(180,151) scale(1.2)">
+              <path d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z" fill="var(--k-ink)"/>
+  <path d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z" fill="var(--k-ink)"/>
+  <path d="M7.35 22.3H24.65V24.7H7.35Z" fill="var(--k-accent)"/>
+            </g>
+            <text x="226" y="166" class="sv-t">ku-server</text>
+            <text x="226" y="186" class="sv-s">decrypts in memory</text>
+            <text x="226" y="206" class="sv-slab" style="font-size:14.2px; letter-spacing:0.03em;">ALLOWED GRANTS</text>
+
+            <!-- Smooth animated upward flow: Database -> Server -->
+            <path d="M284,294 L284,234" stroke="var(--k-line-strong)" stroke-width="1.6" stroke-linecap="round" fill="none" marker-end="url(#c-arr-ink)"/>
+            <path d="M284,294 L284,234" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.4" fill="none" class="anim-flow-in"/>
+            <text x="298" y="269" class="sv-act">READS CIPHERTEXT ↑</text>
+
+            <!-- Database Card (Ciphertext + geometric cylinder icon) -->
+            <g filter="url(#c-shadow)">
+              <rect x="164" y="294" width="240" height="100" rx="16" fill="url(#c-db-grad)" stroke="var(--k-line-strong)" stroke-width="1.45"/>
+              <rect x="169" y="299" width="230" height="90" rx="12" fill="none" stroke="var(--k-hairline)" stroke-width="0.9" opacity="0.65"/>
+            </g>
+            <!-- Clean geometric cylinder glyph (NO padlocks/shields) -->
+            <g transform="translate(188,325)" fill="none" stroke="var(--k-ink)" stroke-width="1.5" stroke-linecap="round">
+              <ellipse cx="14" cy="6" rx="12" ry="4.5" fill="var(--k-svg-card-top)"/>
+              <path d="M2,6 L2,28 C2,30.5 7.4,32.5 14,32.5 C20.6,32.5 26,30.5 26,28 L26,6"/>
+              <path d="M2,17 C2,19.5 7.4,21.5 14,21.5 C20.6,21.5 26,19.5 26,17" stroke="var(--k-line-strong)"/>
+            </g>
+            <text x="228" y="338" class="sv-t">CIPHERTEXT</text>
+            <text x="228" y="358" class="sv-s">+ wrapped data keys</text>
+            <text x="228" y="378" class="sv-slab" style="font-size:14.2px; letter-spacing:0.03em;">SQLITE / POSTGRES</text>
+
+            <!-- Master Key Card (STRICTLY OUTSIDE the dashed boundary) -->
+            <g filter="url(#c-shadow)">
+              <rect x="466" y="60" width="166" height="96" rx="16" fill="url(#c-card-grad)" stroke="var(--k-accent)" stroke-width="1.6"/>
+              <rect x="471" y="65" width="156" height="86" rx="12" fill="none" stroke="var(--k-accent-soft)" stroke-width="1"/>
+            </g>
+            <!-- Clean geometric key glyph -->
+            <g transform="translate(482,82)" fill="none" stroke="var(--k-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8" cy="10" r="5.5"/>
+              <path d="M13.5,10 L26,10 M21,10 L21,14.5 M25,10 L25,13.5"/>
+            </g>
+            <text x="516" y="97" class="sv-t sv-a">KEY</text>
+            <text x="482" y="120" class="sv-s">held outside DB</text>
+            <text x="482" y="140" class="sv-slab" style="font-size:14.2px; letter-spacing:0.025em;">FILE · ENV · KMS</text>
+
+            <!-- Smooth curved Bézier Master Key -> Server beam across boundary -->
+            <path d="M510,156 C504,186 456,184 412,178" stroke="var(--k-accent)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" fill="none" marker-end="url(#c-arr-accent)" opacity="0.5"/>
+            <path d="M510,156 C504,186 456,184 412,178" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.8" fill="none" filter="url(#c-glow)" class="anim-flow-out"/>
+            <circle cx="510" cy="156" r="4" fill="var(--k-accent)" stroke="var(--k-surface)" stroke-width="1.4"/>
+            <text x="474" y="206" class="sv-act sv-act-a">UNWRAPS DATA</text>
+            <text x="474" y="222" class="sv-act sv-act-a">KEYS AT RUNTIME</text>
+
+            <!-- Smooth Curved Leader 01 · Master Key -->
+            <path d="M550,60 Q550,24 514,24 L452,24" stroke="var(--k-line-strong)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+            <circle cx="550" cy="60" r="3.5" fill="var(--k-ink)"/>
+            <text x="442" y="17" text-anchor="end" class="sv-act">HELD OUTSIDE THE DATABASE</text>
+            <text x="442" y="34" text-anchor="end" class="sv-t">01 · MASTER KEY</text>
+            <text x="442" y="51" text-anchor="end" class="sv-s">file, env var or AWS KMS</text>
+
+            <!-- Smooth Curved Leader 02 · Your Server -->
+            <path d="M164,174 Q112,174 96,214" stroke="var(--k-accent)" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+            <circle cx="164" cy="174" r="4" fill="var(--k-accent)"/>
+            <text x="0" y="236" class="sv-act sv-act-a">DECRYPTS READS</text>
+            <text x="0" y="253" class="sv-t sv-a">02 · SERVER</text>
+            <text x="0" y="270" class="sv-s">allowed reads</text>
+
+            <!-- Smooth Curved Leader 03 · Database -->
+            <path d="M284,394 Q296,448 348,448 L392,448" stroke="var(--k-line-strong)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+            <circle cx="284" cy="394" r="3.5" fill="var(--k-ink)"/>
+            <text x="402" y="440" class="sv-act">ENCRYPTED AT REST</text>
+            <text x="402" y="457" class="sv-t">03 · DATABASE</text>
+            <text x="402" y="473" class="sv-s">SQLite or Postgres</text>
+          </svg>
+
+          <!-- Mobile Custody SVG (L4 v4: softened rounded cards + smooth curved animated lines) -->
+          <svg class="dg-mobile" viewBox="0 0 360 400" role="img" aria-label="Custody mobile diagram: master key (01) sits outside the softened dashed server and database boundary and connects via a smooth curved vermilion beam into your server (02), which reads ciphertext from the database (03).">
+            <defs>
+              <marker id="cm-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="cm-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <linearGradient id="cm-card-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-card-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-card-bot)"/>
+              </linearGradient>
+              <linearGradient id="cm-db-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-base-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-base-bot)"/>
+              </linearGradient>
+              <filter id="cm-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="var(--k-svg-shadow)"/>
+              </filter>
+            </defs>
+
+            <!-- Softened Dashed Host Boundary -->
+            <rect x="46" y="102" width="214" height="272" rx="18" fill="var(--k-svg-boundary-fill)" stroke="var(--k-line-strong)" stroke-width="1.3" stroke-dasharray="6 6" stroke-linecap="round"/>
+            <text x="54" y="124" class="sv-slab" style="font-size:15px; letter-spacing:0.02em;">SERVER + DB BOUNDARY</text>
+
+            <!-- Server Card -->
+            <g filter="url(#cm-shadow)">
+              <rect x="64" y="142" width="178" height="76" rx="14" fill="url(#cm-card-grad)" stroke="var(--k-ink)" stroke-width="1.4"/>
+              <rect x="64" y="156" width="4.5" height="48" rx="2" fill="var(--k-accent)"/>
+            </g>
+            <g transform="translate(80,164) scale(1.05)">
+              <path d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z" fill="var(--k-ink)"/>
+  <path d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z" fill="var(--k-ink)"/>
+  <path d="M7.35 22.3H24.65V24.7H7.35Z" fill="var(--k-accent)"/>
+            </g>
+            <text x="118" y="185" class="sv-t" style="font-size:16.5px;">ku-server</text>
+
+            <!-- Upward animated ciphertext beam -->
+            <path d="M153,276 L153,226" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#cm-arr-ink)"/>
+            <path d="M153,276 L153,226" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" class="anim-flow-in"/>
+
+            <!-- Database Card -->
+            <g filter="url(#cm-shadow)">
+              <rect x="64" y="278" width="178" height="72" rx="14" fill="url(#cm-db-grad)" stroke="var(--k-line-strong)" stroke-width="1.35"/>
+            </g>
+            <text x="153" y="320" text-anchor="middle" class="sv-t" style="font-size:16.5px;">CIPHERTEXT</text>
+
+            <!-- Master Key Card OUTSIDE boundary -->
+            <g filter="url(#cm-shadow)">
+              <rect x="226" y="18" width="122" height="60" rx="14" fill="url(#cm-card-grad)" stroke="var(--k-accent)" stroke-width="1.5"/>
+            </g>
+            <g transform="translate(238,38)" fill="none" stroke="var(--k-accent)" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="6" cy="9" r="4.5"/>
+              <path d="M10.5,9 L21,9 M17,9 L17,13 M20,9 L20,12"/>
+            </g>
+            <text x="272" y="54" class="sv-t sv-a" style="font-size:16.5px;">KEY</text>
+
+            <!-- Smooth curved Master key -> server unwrap beam -->
+            <path d="M294,78 C294,142 288,180 248,180" stroke="var(--k-accent)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" fill="none" marker-end="url(#cm-arr-accent)" opacity="0.55"/>
+            <path d="M294,78 C294,142 288,180 248,180" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.6" fill="none" class="anim-flow-out"/>
+            <rect x="266" y="114" width="88" height="24" rx="12" fill="var(--k-band-b)"/>
+            <text x="310" y="131" text-anchor="middle" class="sv-act sv-act-a" style="font-size:16px;">UNWRAPS</text>
+
+            <!-- Pins -->
+            <g class="pin"><line x1="226" y1="48" x2="206" y2="48" stroke-linecap="round"/><circle cx="188" cy="48" r="15"/><text x="188" y="53" text-anchor="middle">01</text></g>
+            <g class="pin pin-active"><line x1="64" y1="180" x2="36" y2="180" stroke-linecap="round"/><circle cx="20" cy="180" r="15"/><text x="20" y="185" text-anchor="middle">02</text></g>
+            <g class="pin"><line x1="242" y1="314" x2="282" y2="314" stroke-linecap="round"/><circle cx="300" cy="314" r="15"/><text x="300" y="319" text-anchor="middle">03</text></g>
+          </svg>
+
+          <ol class="pin-legend" aria-label="Custody diagram legend">
+            <li><span class="pin-n mono">01</span><span><span class="pin-act">Held outside DB</span><strong>Master key</strong><em>unwraps data keys at runtime</em></span></li>
+            <li><span class="pin-n mono pin-n-active">02</span><span><span class="pin-act pin-act-a">Decrypts on read</span><strong>Your server</strong><em>only for allowed grants</em></span></li>
+            <li><span class="pin-n mono">03</span><span><span class="pin-act">Encrypted at rest</span><strong>Database</strong><em>ciphertext + wrapped keys</em></span></li>
+          </ol>
+        
+          </div>
+        </div>
+        <dl class="m2-specs m2-specs-3">
+          <div><dt>DATABASE</dt><dd>SQLite by default, or Postgres. Ciphertext and wrapped keys only.</dd></div>
+          <div><dt>MASTER KEY</dt><dd>From a file or Docker secret, an environment variable, or AWS KMS.</dd></div>
+          <div><dt>REVEAL</dt><dd>Showing a value to a person asks for their passkey or authenticator app.</dd></div>
+        </dl>
+        <div class="cmd-line m2-cmd"><span>$</span> ku secret get DATABASE_URL --reveal</div>
+      </div>
+    </section>

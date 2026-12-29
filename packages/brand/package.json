@@ -1,11 +1,13 @@
 {
   "name": "@kuukura/brand",
   "private": true,
-  "description": "kuukura brand: logo, illustrations, icon sprite and design tokens. Go embeds the same files (brand.go).",
+  "description": "kuukura brand: logo, illustrations, icon sprite, canonical icons and design tokens. Go embeds the same files (brand.go).",
   "exports": {
     "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
     "./sprite.svg": "./sprite.svg",
     "./assets/*": "./assets/*",
-    "./art/*": "./art/*"
+    "./art/*": "./art/*",
+    "./icons/*": "./icons/*"
   }
 }

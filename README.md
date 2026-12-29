@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="packages/brand/assets/banner.svg" alt="kuukura: secrets for your team, self-hosted" width="720">
+  <img src="docs/social-preview.png" alt="kuukura: secrets for your team, self-hosted" width="720">
 </p>
 
 <h3 align="center">Self-hosted secrets vault for teams that want tighter control. The same grants and audit log cover people, CI and coding agents.</h3>

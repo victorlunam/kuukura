@@ -1,0 +1,137 @@
+<!-- S4 · Audit · M2 Panoramic Stage · Sumi Dark Band -->
+    <section class="audit" id="audit">
+      <div class="wrap m2-sec">
+        <div class="m2-head">
+          <span class="sec-index">04 / AUDIT</span>
+          <h2>Every read on record.</h2>
+          <p>Every decision is written to an insert-only, SHA-256 hash-chained audit log. Editing or removing a row in the middle of the chain makes <span class="mono">ku-server audit verify</span> fail.</p>
+        </div>
+        <div class="m2-stage">
+          <div class="m2-audit-grid">
+            <div>
+              <div class="terminal">
+                <div class="term-bar"><span>server shell</span><span>illustrative</span></div>
+                <pre><span class="t-prompt">$</span> ku-server audit verify
+<span class="t-ok">OK: audit log verified, 1432 rows, head 3f5a...</span></pre>
+              </div>
+              <p class="term-note">If a row in the middle was edited or removed, it exits non-zero and reports where the chain breaks.</p>
+              <p class="chain-note">Keep a copy of the latest head hash offsite to detect a rewritten tail.</p>
+            </div>
+            <div class="visual">
+          <div class="audit-panel-cap">
+            <span>ILLUSTRATIVE CHAIN VIEW · ku workspace audit</span>
+            <span>SHA-256 LINKED ↑</span>
+          </div>
+
+          <!-- Desktop Audit Table + Real Vertical Hash-Chain SVG Connector Rail -->
+          <div class="audit-chain-wrap">
+            <table class="audit-table" aria-label="Illustrative ku workspace audit output">
+              <thead>
+                <tr>
+                  <th scope="col">WHEN (UTC)</th>
+                  <th scope="col">WHO</th>
+                  <th scope="col">ACTION</th>
+                  <th scope="col">SECRET</th>
+                  <th scope="col">RESULT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="col-when">14:02:11</td><td>ci-deploy</td><td>read</td><td>SHOP_API_KEY</td><td class="col-res">ok</td></tr>
+                <tr><td class="col-when">14:04:39</td><td>agent-dev</td><td>read</td><td>SHOP_DEV_TOKEN</td><td class="col-res">ok</td></tr>
+                <tr><td class="col-when">14:09:04</td><td>victor</td><td>reveal</td><td>DATABASE_URL</td><td class="col-res">ok</td></tr>
+                <tr><td class="col-when">14:12:51</td><td>victor</td><td>grant</td><td></td><td class="col-res">ok</td></tr>
+              </tbody>
+            </table>
+
+            <div class="chain-rail-col" aria-hidden="true">
+              <div class="chain-rail-hd">CHAIN HASH</div>
+              <svg class="chain-rail-svg" viewBox="0 0 116 208">
+                <defs>
+                  <marker id="ch-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                    <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-sumi-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <linearGradient id="ch-pill-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#22201C"/>
+                    <stop offset="100%" stop-color="#12110F"/>
+                  </linearGradient>
+                </defs>
+                <!-- Row 1 hash capsule (y=25) -->
+                <rect x="3" y="12" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
+                <circle cx="15" cy="25" r="3.5" fill="var(--k-sumi-accent)"/>
+                <text x="25" y="29" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-accent)">3d7a…c094</text>
+
+                <!-- Smooth animated vertical chain link 2 -> 1 -->
+                <path d="M15,62 L15,41" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#ch-arr)" class="anim-chain-3"/>
+                <path d="M15,62 L15,41" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" class="anim-flow-out anim-delay-2"/>
+
+                <!-- Row 2 hash capsule (y=77) -->
+                <rect x="3" y="64" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
+                <circle cx="15" cy="77" r="3.5" fill="var(--k-sumi-accent)"/>
+                <text x="25" y="81" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-accent)">91be…20af</text>
+
+                <!-- Smooth animated vertical chain link 3 -> 2 -->
+                <path d="M15,114 L15,93" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#ch-arr)" class="anim-chain-2"/>
+                <path d="M15,114 L15,93" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" class="anim-flow-out anim-delay-1"/>
+
+                <!-- Row 3 hash capsule (y=129) -->
+                <rect x="3" y="116" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
+                <circle cx="15" cy="129" r="3.5" fill="var(--k-sumi-accent)"/>
+                <text x="25" y="133" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-accent)">c4e0…77d1</text>
+
+                <!-- Smooth animated vertical chain link 4 -> 3 -->
+                <path d="M15,166 L15,145" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#ch-arr)" class="anim-chain-1"/>
+                <path d="M15,166 L15,145" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" class="anim-flow-out"/>
+
+                <!-- Row 4 HEAD hash capsule (y=181) -->
+                <rect x="3" y="168" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-accent)" stroke-width="1.35"/>
+                <circle cx="15" cy="181" r="6" fill="var(--k-sumi-accent)" class="anim-halo"/>
+                <circle cx="15" cy="181" r="3.5" fill="var(--k-sumi-accent)"/>
+                <text x="25" y="185" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-ink)">8b12…a401</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Mobile Audit Cards + Vertical Chain SVG Rail -->
+          <div class="audit-cards-wrap">
+            <svg class="audit-cards-rail" viewBox="0 0 28 280" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <marker id="mch-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+                  <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-sumi-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </marker>
+              </defs>
+              <circle cx="14" cy="24" r="4.2" fill="var(--k-sumi-accent)"/>
+              <path d="M14,86 L14,34" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#mch-arr)" class="anim-chain-3"/>
+              <path d="M14,86 L14,34" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" class="anim-flow-out anim-delay-2"/>
+              <circle cx="14" cy="96" r="4.2" fill="var(--k-sumi-accent)"/>
+              <path d="M14,158 L14,106" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#mch-arr)" class="anim-chain-2"/>
+              <path d="M14,158 L14,106" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" class="anim-flow-out anim-delay-1"/>
+              <circle cx="14" cy="168" r="4.2" fill="var(--k-sumi-accent)"/>
+              <path d="M14,230 L14,178" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#mch-arr)" class="anim-chain-1"/>
+              <path d="M14,230 L14,178" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" class="anim-flow-out"/>
+              <circle cx="14" cy="240" r="7.5" fill="var(--k-sumi-accent)" class="anim-halo"/>
+              <circle cx="14" cy="240" r="4.5" fill="var(--k-sumi-ink)" stroke="var(--k-sumi-accent)" stroke-width="1.6"/>
+            </svg>
+            <ol class="audit-cards" aria-label="Illustrative audit record">
+              <li>
+                <div class="row1"><span>14:02 · ci-deploy</span><span class="res-ok">ok</span></div>
+                <div class="row2">read SHOP_API_KEY · <span class="chain">3d7a…c094</span></div>
+              </li>
+              <li>
+                <div class="row1"><span>14:04 · agent-dev</span><span class="res-ok">ok</span></div>
+                <div class="row2">read SHOP_DEV_TOKEN · <span class="chain">↑ 91be…20af</span></div>
+              </li>
+              <li>
+                <div class="row1"><span>14:09 · victor</span><span class="res-ok">ok</span></div>
+                <div class="row2">reveal DATABASE_URL · <span class="chain">↑ c4e0…77d1</span></div>
+              </li>
+              <li>
+                <div class="row1"><span>14:12 · victor</span><span class="res-ok">ok</span></div>
+                <div class="row2">grant · <span class="chain">↑ 8b12…a401</span></div>
+              </li>
+            </ol>
+          </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>

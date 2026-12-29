@@ -5,7 +5,7 @@
   box-sizing: border-box;
 }
 html {
-  color-scheme: dark;
+  color-scheme: light dark;
   background: var(--k-bg);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 4.5rem;
@@ -33,7 +33,7 @@ a:hover {
   text-decoration-thickness: 2px;
 }
 b {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--k-ink);
 }
 code {

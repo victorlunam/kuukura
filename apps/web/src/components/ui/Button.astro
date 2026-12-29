@@ -22,7 +22,7 @@ const { variant = 'primary', size = 'md', class: className, ...rest } = Astro.pr
     padding: 0.75rem 1.375rem;
     border-radius: var(--k-radius-pill);
     border: 1px solid transparent;
-    font: 600 var(--k-text-base) / 1.2 var(--k-font);
+    font: 500 var(--k-text-base) / 1.2 var(--k-font);
     letter-spacing: -0.01em;
     text-decoration: none;
     transition:
@@ -36,20 +36,20 @@ const { variant = 'primary', size = 'md', class: className, ...rest } = Astro.pr
   }
   .k-btn-primary {
     background: var(--k-ink);
-    color: var(--k-tile-ink);
+    color: var(--k-bg);
   }
   .k-btn-primary:hover {
-    background: #fff;
-    box-shadow: 0 8px 30px rgba(45, 212, 191, 0.16);
+    background: var(--k-ink);
+    box-shadow: 0 8px 30px color-mix(in srgb, var(--k-accent) 18%, transparent);
   }
   .k-btn-ghost {
     color: var(--k-ink);
     border-color: var(--k-line-2);
-    background: rgba(233, 243, 242, 0.02);
+    background: color-mix(in srgb, var(--k-ink) 2%, transparent);
   }
   .k-btn-ghost:hover {
     border-color: var(--k-line-3);
-    background: rgba(233, 243, 242, 0.06);
+    background: color-mix(in srgb, var(--k-ink) 6%, transparent);
   }
   .k-btn-sm {
     min-height: 2.125rem;

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="A closed vault with a check mark">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-label="The ku mark at rest">
   <style>
-    :root{--ink:#0a1b20;--muted:#566870;--card:#fff;--soft:#e3f1ee;--hollow:#cde3df;--acc:#0e9384;--amber:#f5a524}
-    @media (prefers-color-scheme:dark){:root{--ink:#e9f3f2;--muted:#8fa5aa;--card:#0c1d22;--soft:#0f2e2e;--hollow:#07201f;--acc:#2dd4bf;--amber:#fbbf24}}
+    :root{--ink:#1A1917;--muted:#4A453E;--card:#FFFFFF;--soft:#E6E0D4;--hollow:#D4CEC2;--acc:#A63320;--amber:#A63320}
+    @media (prefers-color-scheme:dark){:root{--ink:#F5F2EB;--muted:#B8B1A4;--card:#1E1C19;--soft:#26231F;--hollow:#322E29;--acc:#E05A42;--amber:#E05A42}}
     .s-ink{stroke:var(--ink)}.s-mut{stroke:var(--muted)}.s-acc{stroke:var(--acc)}.s-card{stroke:var(--card)}
     .f-ink{fill:var(--ink)}.f-card{fill:var(--card)}.f-soft{fill:var(--soft)}.f-hollow{fill:var(--hollow)}.f-acc{fill:var(--acc)}.f-amber{fill:var(--amber)}
   </style>
@@ -12,10 +12,10 @@
   <rect class="f-ink" x="82" y="135" width="16" height="7" rx="2.5"/>
   <rect class="f-ink" x="142" y="135" width="16" height="7" rx="2.5"/>
   <rect class="f-card s-ink" x="60" y="30" width="120" height="106" rx="18" stroke-width="2.5"/>
-  <!-- the door: a rim, eight bolts, a hub (the mark, large) -->
-  <circle class="f-soft s-ink" cx="120" cy="83" r="38" stroke-width="2.5"/>
-  <path class="s-ink" d="M120 56h0M120 110h0M93 83h0M147 83h0M100.91 63.91h0M139.09 63.91h0M100.91 102.09h0M139.09 102.09h0" fill="none" stroke-width="5.6" stroke-linecap="round"/>
-  <circle class="f-amber s-ink" cx="120" cy="83" r="7" stroke-width="2.5"/>
-  <circle class="f-acc s-card" cx="176" cy="40" r="18" stroke-width="4"/>
-  <path d="m167.5 40.5 6 6 11-12.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- T1 ku mark, same geometry as assets/mark.svg -->
+  <g transform="translate(88 51) scale(2)">
+    <path class="f-ink" d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z"/>
+    <path class="f-ink" d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z"/>
+    <path class="f-acc" d="M7.35 22.3H24.65V24.7H7.35Z"/>
+  </g>
 </svg>

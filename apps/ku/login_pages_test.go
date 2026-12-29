@@ -15,7 +15,8 @@ func markShapes(t *testing.T) string {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s := string(b)
+	// Go raw strings drop CR, so a Windows checkout of mark.svg must be compared as LF.
+	s := strings.ReplaceAll(string(b), "\r\n", "\n")
 	s = s[strings.Index(s, ">")+1 : strings.LastIndex(s, "</svg>")]
 	return regexp.MustCompile(`>\s+<`).ReplaceAllString(strings.TrimSpace(s), "><")
 }
@@ -24,7 +25,7 @@ func markShapes(t *testing.T) string {
 func TestSignedInPageBrand(t *testing.T) {
 	page := signedInPage("some_name")
 	// the CLI page and the web pages must draw the same mark: this copy is the file's shapes, byte for byte
-	if want := markShapes(t); !strings.Contains(page, want) || !strings.Contains(want, `fill="#F5A524"`) {
+	if want := markShapes(t); !strings.Contains(page, want) || !strings.Contains(want, `class="k-bar"`) {
 		t.Fatalf("the CLI page must carry packages/brand/assets/mark.svg exactly:\n%s", want)
 	}
 	if !strings.Contains(page, "<small>some_name</small>") || !strings.Contains(page, "You're signed in") {

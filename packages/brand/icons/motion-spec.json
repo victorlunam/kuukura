@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "project": "kuukura",
+    "direction": "T1 · Ubuntu Humanist (Kura Threshold)",
+    "decision": "D-058; grammar from D-046 audit section 3 (design/2026-12-27-brand-icon-motion-audit.md)",
+    "fps": 60,
+    "appliesTo": [
+      "web UI (CSS)",
+      "Remotion video v5 (Director)"
+    ],
+    "principle": "Every motion encodes one causal event and settles on a resting state where the outcome stays visible. If a motion cannot be named as custody, inject, scope, append, lane or revoke, remove it."
+  },
+  "easing": {
+    "easeOut": {
+      "css": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "use": "entrances and state changes"
+    },
+    "easeInOut": {
+      "css": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "use": "a value moving across the screen"
+    }
+  },
+  "globalRules": [
+    "Animate transform, opacity, and stroke drawing for diagram lines only.",
+    "UI feedback stays between 150 and 300 ms. Video beats may hold longer, but each move stays short and settles.",
+    "No decorative spinning, floating, pulsing, drifting, glow or endless loops.",
+    "The logo never animates its geometry. At most one fade of its wrapper.",
+    "No animation on frequent keyboard actions.",
+    "prefers-reduced-motion: show the end state immediately (durations 0 ms)."
+  ],
+  "concepts": [
+    {
+      "id": "vault-custody",
+      "icon": "design/approved/icons/vault-custody.svg",
+      "event": "custody",
+      "meaning": "The custody icon sits still inside the dashed 'your server' boundary: custody is held by the team on hardware they control.",
+      "motion": "The label 'your server' fades in. The icon and boundary do not move, turn or close.",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 200,
+      "durationFrames": 12,
+      "easing": "easeOut",
+      "restingState": "Icon still, boundary and label 'your server' visible.",
+      "reducedMotion": "Show the labeled boundary and still icon immediately.",
+      "never": [
+        "icon turning",
+        "door closing",
+        "cube",
+        "shield",
+        "padlock",
+        "seal"
+      ]
+    },
+    {
+      "id": "ku-run-injection",
+      "icon": "design/approved/icons/ku-run-injection.svg",
+      "event": "inject",
+      "meaning": "ku run hands one value from ku-server to the app process, once.",
+      "motion": "One labeled value travels once, left to right, from the server node to the process node when the command finishes, and arrives.",
+      "properties": [
+        "transform"
+      ],
+      "durationMs": 280,
+      "durationFrames": 17,
+      "easing": "easeInOut",
+      "restingState": "Process node shows the variable name 'in memory'.",
+      "reducedMotion": "Show the value already in the process node.",
+      "never": [
+        "looping pulses",
+        "packets travelling endlessly",
+        "'.env' struck through",
+        "'zero .env' claims"
+      ]
+    },
+    {
+      "id": "tag-grants",
+      "icon": "design/approved/icons/tag-grants.svg",
+      "event": "scope",
+      "meaning": "A tag grant gives one principal access to one tag set.",
+      "motion": "A matrix cell fills right after its ku workspace grant line appears.",
+      "properties": [
+        "opacity"
+      ],
+      "durationMs": 180,
+      "durationFrames": 11,
+      "easing": "easeOut",
+      "restingState": "Matrix with filled cells and empty cells reading 'no grant'.",
+      "reducedMotion": "Show the filled cell immediately after the grant line.",
+      "never": [
+        "checkmark icons",
+        "shields",
+        "keys handed over"
+      ]
+    },
+    {
+      "id": "audit-log",
+      "icon": "design/approved/icons/audit-log.svg",
+      "event": "append",
+      "meaning": "Every read is appended to the audit log.",
+      "motion": "A new row appends at the bottom as each read happens; one accent pass runs down the WHO column once.",
+      "properties": [
+        "transform",
+        "opacity"
+      ],
+      "durationMs": 220,
+      "durationFrames": 13,
+      "easing": "easeOut",
+      "restingState": "Full table visible: WHEN (UTC) · WHO · ACTION · SECRET · RESULT.",
+      "reducedMotion": "Show the appended row immediately.",
+      "never": [
+        "seal",
+        "lock",
+        "'verified' stamp",
+        "spinning"
+      ]
+    },
+    {
+      "id": "agent-ci-lane",
+      "icon": "design/approved/icons/agent-ci-lane.svg",
+      "event": "lane",
+      "meaning": "Agents and CI are a separate lane with an explicit scope.",
+      "motion": "Scope pills (for example read-only · 8h · app:shop env:dev) appear one by one as the invite or grant output prints.",
+      "properties": [
+        "opacity"
+      ],
+      "staggerMs": 60,
+      "staggerFrames": 4,
+      "durationMs": 160,
+      "durationFrames": 10,
+      "easing": "easeOut",
+      "restingState": "Lane row visible with its scope pills.",
+      "reducedMotion": "Show all pills immediately.",
+      "never": [
+        "shields",
+        "locks",
+        "safety checkmarks",
+        "walls or sandbox borders"
+      ],
+      "revoke": {
+        "event": "revoke",
+        "motion": "The row's pills fade and the row reads 'revoked'.",
+        "properties": [
+          "opacity"
+        ],
+        "durationMs": 180,
+        "durationFrames": 11,
+        "easing": "easeOut",
+        "restingState": "Row visible, labeled 'revoked'."
+      }
+    }
+  ]
+}

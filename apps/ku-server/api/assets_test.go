@@ -12,7 +12,7 @@ import (
 func TestBrandAssetsAndPageHygiene(t *testing.T) {
 	storagetest.Each(t, func(t *testing.T, kind string, p storage.Provider) {
 		e := setup(t, p)
-		for _, path := range []string{"/favicon.svg", "/assets/logo.svg", "/assets/mark.svg", "/assets/banner.svg"} {
+		for _, path := range []string{"/favicon.svg", "/assets/logo.svg", "/assets/mark.svg"} {
 			r := e.do("GET", path, "", nil)
 			if r.Code != 200 || r.Header().Get("Content-Type") != "image/svg+xml" || !strings.HasPrefix(strings.TrimSpace(r.Body.String()), "<svg") {
 				t.Fatalf("%s: %d %s", path, r.Code, r.Header().Get("Content-Type"))

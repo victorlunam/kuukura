@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#071519">
+<meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <title>{{.Title}} · kuukura</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style nonce="{{.Nonce}}">{{.CSS}}</style>
@@ -21,13 +22,13 @@
   <h1>You're invited</h1>
   <p class="lead">Your team set up a vault for you. Sign in with the account for {{email .Email}} to join.</p>
   <a class="btn google" href="{{.Link}}"><svg aria-hidden="true"><use href="#i-google"/></svg>Continue with Google</a>
-  <p class="note"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>This invite works once and is tied to that email. Next you will add a passkey to protect your account.</span></p>
+  <p class="note"><svg aria-hidden="true"><use href="#i-vault-custody"/></svg><span>This invite works once and is tied to that email. Next you will add a passkey to protect your account.</span></p>
 
   {{else if eq .Mode "signin"}}
   <h1>Sign in</h1>
   <p class="lead">Choose your account to continue. Your terminal is waiting.</p>
   <a class="btn google" href="{{.Link}}"><svg aria-hidden="true"><use href="#i-google"/></svg>Continue with Google</a>
-  <p class="note"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>Only invited accounts can sign in. Next you will confirm with your passkey or authenticator app.</span></p>
+  <p class="note"><svg aria-hidden="true"><use href="#i-vault-custody"/></svg><span>Only invited accounts can sign in. Next you will confirm with your passkey or authenticator app.</span></p>
 
   {{else if eq .Mode "mfa"}}
   <h1>Confirm it's you</h1>
@@ -87,7 +88,7 @@
   <h1>Add a passkey or authenticator app</h1>
   <p class="lead">You asked from your terminal to add a passkey or an authenticator app to your account. Continue to register it.</p>
   <a class="btn primary" href="{{.Link}}">Continue</a>
-  <p class="note"><svg aria-hidden="true"><use href="#i-shield"/></svg><span>This link works once. If you did not ask for this, close the tab.</span></p>
+  <p class="note"><svg aria-hidden="true"><use href="#i-vault-custody"/></svg><span>This link works once. If you did not ask for this, close the tab.</span></p>
 
   {{else if eq .Mode "add"}}
   {{if eq .Add "passkey"}}
@@ -110,7 +111,7 @@
 
   {{else if eq .Mode "added"}}
   <h1>Added</h1>
-  <p class="lead"><span class="ok-badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Done.</span> Your account now has it. You can close this tab and go back to your terminal.</p>
+  <p class="lead"><span class="ok-badge">Done.</span> Your account now has it. You can close this tab and go back to your terminal.</p>
 
   {{else if eq .Mode "stepup"}}
   <div id="ask">
@@ -130,7 +131,7 @@
   <template id="art-done">{{.ArtDone}}</template>
   <div id="okay" hidden>
     <h1>Confirmed</h1>
-    <p class="lead"><span class="ok-badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Done.</span> You can close this tab and go back to your terminal.</p>
+    <p class="lead"><span class="ok-badge">Done.</span> You can close this tab and go back to your terminal.</p>
   </div>
 
   {{else if eq .Mode "done"}}

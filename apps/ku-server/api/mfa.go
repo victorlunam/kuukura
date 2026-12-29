@@ -109,6 +109,6 @@ func (s *Server) factorPage(c echo.Context, p auth.Pending) error {
 	if p.Mode == "enroll" {
 		return s.page(c, http.StatusOK, pageData{Title: "Secure your account", Mode: "enroll", Token: p.Token, Art: art("passkey"), Step: 2, Label: p.Profile})
 	}
-	return s.page(c, http.StatusOK, pageData{Title: "Confirm it's you", Mode: "mfa", Token: p.Token, Art: art("shield"), Label: p.Profile,
+	return s.page(c, http.StatusOK, pageData{Title: "Confirm it's you", Mode: "mfa", Token: p.Token, Art: art("custody"), Label: p.Profile,
 		HasPasskey: p.Passkey, HasTOTP: p.TOTP, Default: p.Default})
 }

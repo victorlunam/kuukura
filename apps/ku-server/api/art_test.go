@@ -39,7 +39,7 @@ func TestPageCSSThemesTheArt(t *testing.T) {
 		}
 	}
 	// inside a page the art loses its <style> (the page CSS themes it) but keeps its shapes
-	for _, name := range []string{"vault-empty", "passkey", "shield", "done", "alert", "confirm"} {
+	for _, name := range []string{"vault-empty", "passkey", "custody", "done", "alert", "confirm"} {
 		out := string(art(name))
 		if strings.Contains(out, "<style") || !strings.Contains(out, "<path") && !strings.Contains(out, "<circle") {
 			t.Fatalf("art(%s) should be shapes only inside a page", name)

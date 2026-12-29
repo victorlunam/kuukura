@@ -1,5 +1,6 @@
 ---
-// The marketing layout: head and meta, skip link, the sticky nav and the footer. Dark only.
+// The marketing layout: head and meta, skip link, the sticky nav and the footer.
+import '~/styles/fonts.css';
 import '~/styles/tokens.css';
 import '~/styles/base.css';
 import '~/styles/motion.css';
@@ -16,7 +17,7 @@ interface Props {
 }
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE).href;
-const og = new URL('/brand/social-preview.png', SITE).href;
+const og = new URL('/og-image.png', SITE).href;
 const footer = [
   { href: '/docs/', label: 'Docs' },
   { href: '/docs/install/', label: 'Install' },
@@ -29,16 +30,11 @@ const footer = [
 ];
 // The long page's sections, for the phone menu (the top bar has no room for them)
 const sections = [
-  { href: '/#why', label: 'Why kuukura' },
-  { href: '/#session', label: 'A session' },
-  { href: '/#deploy', label: 'Deploy' },
-  { href: '/#confirm', label: 'Confirmation' },
-  { href: '/#how', label: 'How it works' },
-  { href: '/#agents', label: 'Coding agents' },
-  { href: '/#security', label: 'Security' },
-  { href: '/#compare', label: 'Compare' },
-  { href: '/#open-source', label: 'Open source' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/#system', label: 'System' },
+  { href: '/#custody', label: 'Custody' },
+  { href: '/#grants', label: 'Grants' },
+  { href: '/#audit', label: 'Audit' },
+  { href: '/#self-host', label: 'Self-host' },
   { href: '/docs/', label: 'Docs' },
   { href: REPO_URL, label: 'GitHub' },
 ];
@@ -53,17 +49,22 @@ const sections = [
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#061215" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#F5F2EB" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="kuukura" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="kuukura: secrets for your team. Self-hosted. Decrypted only on your server." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -74,12 +75,12 @@ const sections = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="bar">
-        <a class="home" href="/" aria-label="kuukura home"><Logo height={26} /></a>
+        <a class="home" href="/" aria-label="kuukura home"><Logo height={30} /></a>
         <nav aria-label="Main">
           <ul>
-            <li class="wide"><a href="/#how">How it works</a></li>
-            <li class="wide"><a href="/#security">Security</a></li>
-            <li class="wide"><a href="/#deploy">Deploy</a></li>
+            <li class="wide"><a href="/#system">System</a></li>
+            <li class="wide"><a href="/#custody">Custody</a></li>
+            <li class="wide"><a href="/#grants">Grants</a></li>
             <li class="wide"><a href="/docs/">Docs</a></li>
             <li class="wide">
               <a class="gh" href={REPO_URL} aria-label="kuukura on GitHub">
@@ -108,7 +109,7 @@ const sections = [
     <footer class="foot">
       <div class="bar foot-in">
         <div class="foot-brand">
-          <Logo height={24} />
+          <Logo height={30} />
           <p>Self-hosted secrets vault for teams that want tighter control. MIT licensed. Copyright © 2026 Victor Luna.</p>
           <p>
             Latest release: <a href={`${REPO_URL}/releases/tag/v${release.version}`}>{release.version}</a>
@@ -146,7 +147,7 @@ const sections = [
     color: var(--k-bg);
     padding: 0.6rem 1rem;
     border-radius: var(--k-radius-sm);
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
   }
   .skip:focus {
@@ -161,10 +162,10 @@ const sections = [
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(6, 18, 21, 0.72);
+    background: color-mix(in srgb, var(--k-bg) 82%, transparent);
     backdrop-filter: saturate(1.6) blur(18px);
     -webkit-backdrop-filter: saturate(1.6) blur(18px);
-    border-bottom: 1px solid rgba(233, 243, 242, 0.07);
+    border-bottom: 1px solid var(--k-line);
   }
   .nav .bar {
     height: 3.5rem;
@@ -220,7 +221,7 @@ const sections = [
     border-radius: var(--k-radius-pill);
     color: var(--k-ink);
     font-size: var(--k-text-sm);
-    font-weight: 600;
+    font-weight: 500;
     cursor: pointer;
     list-style: none;
   }

@@ -1,0 +1,200 @@
+<!-- S5 · Self-Host · M2 Panoramic Stage · Band A -->
+    <section class="band band-a" id="self-host">
+      <div class="wrap m2-sec">
+        <div class="m2-head">
+          <span class="sec-index">05 / SELF-HOST</span>
+          <h2>One container on your own server.</h2>
+          <p>kuukura is one small server with one database. You run it, and you hold the keys.</p>
+        </div>
+        <div class="m2-open visual">
+          <div class="m2-stage-svg">
+<!-- Desktop Self-Host SVG (L4 v4: softened rounded VPS host frame, dot-grid interior, rounded service/volume capsules, curved animated boundary flow) -->
+          <svg class="dg-desktop" viewBox="0 0 658 430" role="img" aria-label="Self-host deployment blueprint: your VPS host behind HTTPS port 443 runs one container (ku-server) mounted to one /data volume for SQLite or Postgres. The master key is kept outside the database, inside your VPS host and apart from the /data volume, connected by a smooth curved vermilion beam, with database and key backups stored separately.">
+            <defs>
+              <marker id="sh-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="sh-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <pattern id="sh-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="2" cy="2" r="1" fill="var(--k-svg-dot)"/>
+              </pattern>
+              <linearGradient id="sh-host-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-card-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-card-bot)"/>
+              </linearGradient>
+              <linearGradient id="sh-vol-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-base-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-base-bot)"/>
+              </linearGradient>
+              <filter id="sh-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="var(--k-svg-shadow)"/>
+              </filter>
+              <filter id="sh-glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="2" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <!-- Incoming TLS / HTTPS entry pill + animated flow -->
+            <rect x="4" y="114" width="104" height="54" rx="14" fill="var(--k-svg-pill-bg)" stroke="var(--k-line)" stroke-width="1.2"/>
+            <text x="56" y="137" text-anchor="middle" class="sv-act">HTTPS :443</text>
+            <text x="56" y="156" text-anchor="middle" class="sv-s" style="font-size:15px;">your domain</text>
+            <path d="M108,141 L128,141" stroke="var(--k-line-strong)" stroke-width="1.6" stroke-linecap="round" fill="none" marker-end="url(#sh-arr-ink)"/>
+            <path d="M108,141 L128,141" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.4" fill="none" class="anim-flow-in"/>
+
+            <!-- Outer VPS / Single-Server Softened Architectural Card -->
+            <g filter="url(#sh-shadow)">
+              <rect x="134" y="34" width="520" height="346" rx="20" fill="url(#sh-host-grad)" stroke="var(--k-ink)" stroke-width="1.55"/>
+              <rect x="135" y="72" width="518" height="307" rx="19" fill="url(#sh-dots)" opacity="0.65"/>
+              <line x1="134" y1="72" x2="654" y2="72" stroke="var(--k-hairline)" stroke-width="1"/>
+            </g>
+            <!-- Subtle host header dots + title -->
+            <circle cx="154" cy="53" r="3.2" fill="var(--k-accent)"/>
+            <circle cx="166" cy="53" r="3.2" fill="var(--k-line-strong)"/>
+            <text x="180" y="58" class="sv-t" style="font-size:15.5px;">YOUR VPS / HOST</text>
+
+            <!-- Inside Host: Container capsule (ku-server) with generous right padding -->
+            <rect x="150" y="94" width="270" height="98" rx="14" fill="var(--k-band-b)" stroke="var(--k-ink)" stroke-width="1.35"/>
+            <rect x="150" y="110" width="5" height="66" rx="2.5" fill="var(--k-accent)"/>
+            <g transform="translate(164,124) scale(1.08)">
+              <path d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z" fill="var(--k-ink)"/>
+  <path d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z" fill="var(--k-ink)"/>
+  <path d="M7.35 22.3H24.65V24.7H7.35Z" fill="var(--k-accent)"/>
+            </g>
+            <text x="204" y="132" class="sv-t">ku-server</text>
+            <text x="204" y="152" class="sv-s">single Go binary · web + API</text>
+            <text x="204" y="173" class="sv-slab" style="font-size:14.2px; letter-spacing:0.025em;">PORT 8080 · INTERNAL</text>
+
+            <!-- Internal mount animated flow -->
+            <path d="M285,192 L285,242" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#sh-arr-ink)"/>
+            <path d="M285,192 L285,242" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" class="anim-flow-out anim-delay-1"/>
+            <text x="298" y="223" class="sv-act">MOUNTS VOLUME</text>
+
+            <!-- Inside Host: /data volume capsule (SQLite / Postgres) -->
+            <rect x="150" y="250" width="270" height="104" rx="14" fill="url(#sh-vol-grad)" stroke="var(--k-line-strong)" stroke-width="1.35"/>
+            <g transform="translate(166,276)" fill="none" stroke="var(--k-ink)" stroke-width="1.45" stroke-linecap="round">
+              <ellipse cx="12" cy="5" rx="10" ry="4" fill="var(--k-svg-card-top)"/>
+              <path d="M2,5 L2,24 C2,26.2 6.5,28 12,28 C17.5,28 22,26.2 22,24 L22,5"/>
+              <path d="M2,14.5 C2,16.7 6.5,18.5 12,18.5 C17.5,18.5 22,16.7 22,14.5" stroke="var(--k-line-strong)"/>
+            </g>
+            <text x="202" y="284" class="sv-t">/data</text>
+            <text x="202" y="304" class="sv-s">SQLite file or Postgres</text>
+            <text x="202" y="325" class="sv-slab" style="font-size:14.2px; letter-spacing:0.025em;">CIPHERTEXT + AUDIT LOG</text>
+
+            <!-- Inside host, outside the database: Master Key rounded card (CA-16) -->
+            <g filter="url(#sh-shadow)">
+              <rect x="470" y="90" width="164" height="102" rx="16" fill="url(#sh-host-grad)" stroke="var(--k-accent)" stroke-width="1.6"/>
+              <rect x="475" y="95" width="154" height="92" rx="12" fill="none" stroke="var(--k-accent-soft)" stroke-width="1"/>
+            </g>
+            <text x="486" y="120" class="sv-act sv-act-a" style="font-size:14.2px; letter-spacing:0.03em;">OUTSIDE DB</text>
+            <g transform="translate(486,132)" fill="none" stroke="var(--k-accent)" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="5.5" cy="7.5" r="4"/>
+              <path d="M9.5,7.5 L19,7.5 M15,7.5 L15,11 M18,7.5 L18,10.5"/>
+            </g>
+            <text x="512" y="145" class="sv-t sv-a" style="font-size:15px;">MASTER KEY</text>
+            <text x="486" y="170" class="sv-s" style="font-size:15.5px;">/keys · env · KMS</text>
+
+            <!-- Smooth curved Bézier vermilion flow from master key into ku-server, inside the host -->
+            <path d="M470,142 C452,142 446,143 426,143" stroke="var(--k-accent)" stroke-width="1.9" stroke-dasharray="5 4" stroke-linecap="round" fill="none" marker-end="url(#sh-arr-accent)" opacity="0.5"/>
+            <path d="M470,142 C452,142 446,143 426,143" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.7" fill="none" filter="url(#sh-glow)" class="anim-flow-out"/>
+            <circle cx="470" cy="142" r="3.8" fill="var(--k-accent)" stroke="var(--k-surface)" stroke-width="1.4"/>
+
+            <!-- Separate backup callout, inside the host frame beside /data (CA-16) -->
+            <text x="552" y="262" text-anchor="middle" class="sv-act">BACK UP APART</text>
+            <text x="552" y="284" text-anchor="middle" class="sv-t" style="font-size:16px;">DB + KEY</text>
+            <text x="552" y="306" text-anchor="middle" class="sv-s" style="font-size:16px;">two separate stores</text>
+
+            <!-- Bottom caption -->
+            <text x="134" y="408" class="sv-slab">YOUR DOMAIN · YOUR DATA</text>
+          </svg>
+
+          <!-- Mobile Self-Host Architectural Blueprint SVG (L4 v4: softened rounded capsules + curved animated flow) -->
+          <svg class="dg-mobile" viewBox="0 0 360 372" role="img" aria-label="Self-host mobile blueprint: inside your VPS host boundary sit ku-server (01), the /data volume (02) and, outside the database, the master key (03) connected by a smooth curved vermilion beam.">
+            <defs>
+              <marker id="shm-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="shm-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <linearGradient id="shm-host-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--k-svg-card-top)"/>
+                <stop offset="100%" stop-color="var(--k-svg-card-bot)"/>
+              </linearGradient>
+              <filter id="shm-shadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="var(--k-svg-shadow)"/>
+              </filter>
+            </defs>
+
+            <!-- Softened Host Frame -->
+            <g filter="url(#shm-shadow)">
+              <rect x="46" y="18" width="302" height="344" rx="18" fill="url(#shm-host-grad)" stroke="var(--k-ink)" stroke-width="1.5"/>
+              <line x1="46" y1="52" x2="348" y2="52" stroke="var(--k-hairline)" stroke-width="1"/>
+            </g>
+            <circle cx="62" cy="35" r="3" fill="var(--k-accent)"/>
+            <text x="74" y="40" class="sv-t" style="font-size:16px;">YOUR VPS · :443</text>
+
+            <!-- Container capsule -->
+            <rect x="64" y="68" width="178" height="64" rx="12" fill="var(--k-band-b)" stroke="var(--k-ink)" stroke-width="1.3"/>
+            <rect x="64" y="80" width="4.5" height="40" rx="2" fill="var(--k-accent)"/>
+            <text x="80" y="96" class="sv-t" style="font-size:15.5px;">ku-server</text>
+            <text x="80" y="116" class="sv-s" style="font-size:16px;">single Go binary</text>
+
+            <!-- Mount animated beam -->
+            <path d="M153,132 L153,166" stroke="var(--k-line-strong)" stroke-width="1.4" stroke-linecap="round" fill="none" marker-end="url(#shm-arr-ink)"/>
+            <path d="M153,132 L153,166" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" class="anim-flow-out anim-delay-1"/>
+
+            <!-- /data volume capsule -->
+            <rect x="64" y="174" width="178" height="64" rx="12" fill="var(--k-iso-base-top)" stroke="var(--k-line-strong)" stroke-width="1.3"/>
+            <text x="80" y="202" class="sv-t" style="font-size:15.5px;">/data</text>
+            <text x="80" y="222" class="sv-s" style="font-size:16px;">SQLite / Postgres</text>
+
+            <!-- Master Key inside host, outside the database (CA-16) -->
+            <g filter="url(#shm-shadow)">
+              <rect x="114" y="290" width="202" height="62" rx="14" fill="url(#shm-host-grad)" stroke="var(--k-accent)" stroke-width="1.5"/>
+            </g>
+            <text x="130" y="317" class="sv-t sv-a" style="font-size:15.5px;">MASTER KEY</text>
+            <text x="130" y="337" class="sv-s" style="font-size:16px;">outside DB · env / KMS</text>
+
+            <!-- Smooth rounded-elbow curved path from Master Key up into ku-server -->
+            <path d="M215,290 L282,290 Q294,290 294,278 L294,118 Q294,100 276,100 L248,100" stroke="var(--k-accent)" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round" fill="none" marker-end="url(#shm-arr-accent)" opacity="0.55"/>
+            <path d="M215,290 L282,290 Q294,290 294,278 L294,118 Q294,100 276,100 L248,100" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.6" fill="none" class="anim-flow-out"/>
+
+            <!-- Pins -->
+            <g class="pin pin-active"><line x1="64" y1="100" x2="36" y2="100" stroke-linecap="round"/><circle cx="20" cy="100" r="15"/><text x="20" y="105" text-anchor="middle">01</text></g>
+            <g class="pin"><line x1="64" y1="206" x2="36" y2="206" stroke-linecap="round"/><circle cx="20" cy="206" r="15"/><text x="20" y="211" text-anchor="middle">02</text></g>
+            <g class="pin"><line x1="114" y1="321" x2="36" y2="321" stroke-linecap="round"/><circle cx="20" cy="321" r="15"/><text x="20" y="326" text-anchor="middle">03</text></g>
+          </svg>
+
+          <ol class="pin-legend" aria-label="Self-host blueprint legend">
+            <li><span class="pin-n mono pin-n-active">01</span><span><span class="pin-act pin-act-a">Inside your host</span><strong>ku-server container</strong><em>single Go binary, web + API</em></span></li>
+            <li><span class="pin-n mono">02</span><span><span class="pin-act">Mounted volume</span><strong>/data storage</strong><em>SQLite default or Postgres</em></span></li>
+            <li><span class="pin-n mono">03</span><span><span class="pin-act">Outside database</span><strong>Master key</strong><em>backed up apart from DB</em></span></li>
+          </ol>
+        
+          </div>
+        </div>
+        <dl class="m2-specs">
+          <div><dt>RUNS AS</dt><dd>One container behind your domain and TLS. SQLite by default, Postgres optional.</dd></div>
+          <div><dt>TEMPLATES</dt><dd>Docker Compose, Dokploy, Coolify, Render and Swarm.</dd></div>
+          <div><dt>LICENSE</dt><dd>MIT open source.</dd></div>
+          <div><dt>BACK UP</dt><dd>Database and master key, stored separately. Without the master key, a copy of the database does not reveal the values.</dd></div>
+        </dl>
+      </div>
+    </section>
+    <!-- S6 · Closing CTA · Band B -->
+    <section class="band band-b closing" id="deploy">
+      <div class="wrap closing-grid">
+        <div class="sec-index">06 / START</div>
+        <div>
+          <h2>Run kuukura on your own infrastructure.</h2>
+          <p>Start from the quickstart: run one container behind your domain, then sign in with Google and a passkey or authenticator app.</p>
+          <div class="hero-bar">
+            <a href="https://github.com/victorlunam/kuukura#quickstart-deploy-it" class="btn-primary">Read the quickstart</a>
+            <button class="quiet-cmd" type="button" data-copy="docker compose up -d"><span>$</span> docker compose up -d</button>
+          </div>
+        </div>
+      </div>
+    </section>
