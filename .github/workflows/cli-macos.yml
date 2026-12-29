@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   cli-macos:
-    runs-on: macos-latest
+    # Keep routine checks on Intel while the native arm64 release check runs through ci.yml.
+    runs-on: macos-15-intel
     env:
       VAULT_STORAGE: sqlite
     steps:

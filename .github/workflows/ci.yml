@@ -66,6 +66,8 @@ jobs:
         with:
           go-version: "1.27"
           check-latest: true
+      # Migrations create a cluster-wide role. Exercise them once before packages migrate in parallel.
+      - run: go test -race ./internal/storage -run '^TestMigrationsReversibleWithData$'
       - run: go test -race ./...
 
   # Linux and Windows: every PR and main push builds, vets and tests the CLI. macOS CLI tests run in

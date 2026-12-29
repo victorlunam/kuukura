@@ -96,6 +96,12 @@ VAULT_TEST_POSTGRES_URL='postgres://kuukura:kuukura@localhost:55432/kuukura?sslm
   go test -race ./...
 ```
 
+On a fresh PostgreSQL cluster, run `go test -race ./internal/storage -run '^TestMigrationsReversibleWithData$'`
+with the same environment first. This exercises migrations and creates the shared database role before packages
+migrate their test databases in parallel. CI runs this step automatically.
+
+Routine macOS CLI and installer checks use a hosted Intel runner. Release CI also tests the CLI on native arm64.
+
 CI also runs `staticcheck`, `gosec` and `govulncheck` (versions are pinned in `.github/workflows/ci.yml`):
 
 ```sh

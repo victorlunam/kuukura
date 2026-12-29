@@ -1,5 +1,5 @@
 name: install
-# Installs the CLI from the latest published release on every OS. On push and pull_request the scripts under test
+# Installs the CLI from the latest published release on every OS. On main pushes and pull requests the scripts under test
 # are the checked-out ones; the archives they download are the published ones.
 on:
   workflow_dispatch:
@@ -8,6 +8,7 @@ on:
   release:
     types: [published]
   push:
+    branches: [main]
     paths:
       - scripts/install.sh
       - scripts/install.ps1
@@ -26,7 +27,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Use Intel for the macOS smoke test to avoid the hosted arm64 queue.
+        os: [ubuntu-latest, macos-15-intel]
     runs-on: ${{ matrix.os }}
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
