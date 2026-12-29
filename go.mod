@@ -3,23 +3,23 @@ module github.com/victorlunam/kuukura
 go 1.27.0
 
 require (
-	github.com/amacneil/dbmate/v2 v2.37.0
+	github.com/amacneil/dbmate/v2 v2.39.0
 	github.com/aws/aws-sdk-go-v2 v1.51.3
 	github.com/aws/aws-sdk-go-v2/config v1.34.4
 	github.com/aws/aws-sdk-go-v2/service/kms v1.66.1
 	github.com/charmbracelet/bubbles v1.0.1
 	github.com/charmbracelet/bubbletea v1.3.11
-	github.com/coreos/go-oidc/v3 v3.21.0
-	github.com/fxamacker/cbor/v2 v2.9.6
+	github.com/coreos/go-oidc/v3 v3.22.0
+	github.com/fxamacker/cbor/v2 v2.10.0
 	github.com/go-webauthn/webauthn v0.18.2
 	github.com/google/uuid v1.6.0
-	github.com/jackc/pgx/v5 v5.11.0
+	github.com/jackc/pgx/v5 v5.14.1
 	github.com/keybase/go-keychain v0.0.1
 	github.com/labstack/echo/v4 v4.16.6
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/pquerna/otp v1.5.0
 	github.com/zalando/go-keyring v0.2.9
-	golang.org/x/oauth2 v0.37.0
+	golang.org/x/oauth2 v0.38.0
 	golang.org/x/term v0.49.0
 	modernc.org/sqlite v1.64.0
 	rsc.io/qr v0.2.0

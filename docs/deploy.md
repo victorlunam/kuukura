@@ -159,7 +159,14 @@ see the [runbook](runbook-key-rotation-drill.md) (including the two-step path fo
 **SQLite (default)**: nothing to do. Data lives in the `/data` volume (WAL mode, single writer). Back up the volume
 however you back up Docker volumes (backups are out of scope for kuukura itself).
 
-**Postgres**: `VAULT_STORAGE=postgres`. Audit rows must be insert-only, which Postgres enforces with grants, so use
+**Postgres**: `VAULT_STORAGE=postgres`. Use PostgreSQL 15 or newer. The database driver no longer supports
+PostgreSQL 14, so upgrade the database before updating kuukura.
+
+For TLS, use `sslmode=verify-full` in `VAULT_DATABASE_URL` and `VAULT_MIGRATE_DATABASE_URL` to verify the server's
+certificate and hostname. The runtime driver also checks the hostname with `sslmode=verify-ca` when it uses
+system trust roots without an explicitly configured CA. Use a hostname covered by the server certificate.
+
+Audit rows must be insert-only, which Postgres enforces with grants, so use
 two roles, and mind the order: the login role can only be created after the group role it joins exists, and
 that role is created by the first start.
 
