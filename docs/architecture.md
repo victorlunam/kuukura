@@ -13,7 +13,10 @@ database access and permission to unwrap data keys.
 | [Domain services](../internal) | Handle sign-in, identities, grants, secret versions, key rotation and audit entries. |
 | [Storage](../internal/storage) | Provides SQLite and PostgreSQL backends with paired migrations. Both store identities, grants, encrypted versions and the audit chain. |
 
-The [public website](../apps/web) hosts these docs and a simulated lesson. Your own server hosts the
+The [public website](../apps/web) hosts these docs and a [CLI playground](https://kuukura.com/playground/).
+The playground walks through a profile, sign-in, linking an app, generating and listing a secret, and
+running a program. It compares commands locally with built-in examples. It never starts a shell,
+connects to a vault or creates credentials. Your own server hosts the
 invitation, sign-in and confirmation pages. The website has no role in a real vault request.
 
 ## Sign-in and trust boundaries

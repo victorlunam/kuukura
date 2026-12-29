@@ -16,6 +16,8 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ### Changed
 
+- The homepage now lets visitors compare vault behavior and opens the docs overview. A separate interactive terminal replaces the multiple-choice exercise.
+
 - The landing page frames each top-nav section under the sticky header, marks the active section in the top nav and the mobile menu, raises the listed mobile text sizes, and replays diagram motion when a diagram enters the viewport.
 - The landing page keeps Custody and Self-host centered on short desktop viewports, restores the dark accent text colour, adds air on mobile, and moves keyboard focus to the section heading after a nav activation.
 - Public site URLs now use `https://kuukura.com` (README, the website canonical, Open Graph, sitemap and robots, the server pages' install and docs links, deploy templates, the Homebrew homepage and Docker labels).

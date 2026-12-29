@@ -256,7 +256,7 @@ There are two programs. \`ku\` (also installed as \`kuukura\`) is the CLI for pe
 and the operator's tool on the host. Both accept \`help\`, \`-h\` or \`--help\` at the top level and
 \`version\` or \`--version\`. The tables come from their Go help text. The notes cover additional flags.
 
-[Try the simulated CLI lesson](/#try) or jump to a command group.
+[Open the CLI playground](/playground/) or jump to a command group.
 ${[...KU_GROUPS, ...SERVER_GROUPS].map((g) => `[${g}](#${g})`).join(' · ')}.
 
 ## ku

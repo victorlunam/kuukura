@@ -1,32 +1,29 @@
 ---
-// D-067 + D-068 M2 landing chrome: wordmark, section nav, theme toggle, footer.
 import '~/styles/fonts.css';
 import '~/styles/tokens.css';
 import '~/styles/landing.css';
-import '~/styles/d074.css';
-import '~/styles/d075.css';
 import '~/styles/motion.css';
 import Logo from '~/components/ui/Logo.astro';
 import { REPO_URL, SITE } from '../../site.config.mjs';
 
 interface Props {
+  playground?: boolean;
   title: string;
   description: string;
 }
-const { title, description } = Astro.props;
+const { title, description, playground = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, SITE).href;
 const og = new URL('/og-image.png', SITE).href;
 const sections = [
-  { href: '#system', label: 'Overview' },
-  { href: '#try', label: 'Try the CLI' },
-  { href: '#custody', label: 'Custody' },
-  { href: '#grants', label: 'Grants' },
+  { href: '#system', label: 'How it works' },
+  { href: '#custody', label: 'Encryption' },
+  { href: '#grants', label: 'Access' },
   { href: '#audit', label: 'Audit' },
-  { href: '#self-host', label: 'Self-host' },
-  { href: '#deploy', label: 'Get started' },
+  { href: '#self-host', label: 'Hosting' },
 ];
 const guides = [
-  { href: '/docs/', label: 'Documentation' },
+  { href: '/playground/', label: 'CLI playground' },
+  { href: '/docs/', label: 'Docs overview' },
   { href: '/docs/cli/', label: 'Command reference' },
   { href: '/docs/architecture/', label: 'Architecture' },
   { href: '/docs/local-testing/', label: 'Try locally' },
@@ -83,15 +80,16 @@ const guides = [
       })();
     </script>
   </head>
-  <body class="landing">
+  <body class:list={['landing', { playground }]}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav">
       <div class="wrap nav-inner">
         <a href="/" class="brand-link" aria-label="kuukura home"><Logo height={29} /></a>
         <div class="nav-right">
-          <nav class="nav-links" aria-label="Primary">
+          {!playground && <nav class="nav-links" aria-label="Sections">
             {sections.map((s) => <a href={s.href}>{s.label}</a>)}
-          </nav>
+          </nav>}
+          <a class="play-link" href={playground ? '/' : '/playground/'}>{playground ? 'Home' : 'Playground'}</a>
           <a class="docs-link" href="/docs/">Docs</a>
           <button class="menu-btn" type="button" aria-controls="site-menu" aria-haspopup="dialog" hidden>Menu</button>
           <button class="theme-btn" type="button" aria-label="Toggle color theme">
@@ -113,9 +111,9 @@ const guides = [
           <form method="dialog"><button class="menu-btn" autofocus>Close ×</button></form>
         </div>
         <div class="menu-columns">
-          <nav aria-label="On this page">
-            <h2 class="sec-index">On this page</h2>
-            {sections.map((s) => <a href={s.href}>{s.label}</a>)}
+          <nav aria-label="Product">
+            <h2 class="sec-index">Product</h2>
+            {sections.map((s) => <a href={playground ? '/' + s.href : s.href}>{s.label}</a>)}
           </nav>
           <nav aria-label="Guides">
             <h2 class="sec-index">Guides</h2>
@@ -127,7 +125,7 @@ const guides = [
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer>
+    {!playground && <footer>
       <div class="wrap foot-inner">
         <a href="/" class="brand-link" aria-label="kuukura home"><Logo height={29} /></a>
         <div class="foot-links mono">
@@ -137,10 +135,10 @@ const guides = [
           <a href={`${REPO_URL}/blob/main/LICENSE`}>MIT License</a>
         </div>
       </div>
-    </footer>
+    </footer>}
     <script src="../scripts/motion.ts"></script>
-    <script src="../scripts/d074.js"></script>
     <script>
+      if (location.pathname === '/' && location.hash === '#try') location.replace('/playground/');
       const root = document.documentElement;
       const themeBtn = document.querySelector<HTMLButtonElement>('.theme-btn');
       themeBtn?.addEventListener('click', () => {

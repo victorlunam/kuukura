@@ -1,161 +1,41 @@
 ---
 import DiagramGuide from '../ui/DiagramGuide.astro';
 ---
-<!-- S4 · Audit · M2 Panoramic Stage · Sumi Dark Band -->
-    <section class="audit" id="audit">
-      <div class="wrap m2-sec">
-        <div class="m2-head">
-          <span class="sec-index">04 / AUDIT</span>
-          <h2>Every read on record.</h2>
-          <p>The server links each audit entry to the previous one with SHA-256. Editing or removing a middle row without rebuilding the chain makes <span class="mono">ku-server audit verify</span> fail.</p>
-        </div>
-        <div class="m2-stage">
-          <div class="m2-audit-grid">
-            <div>
-              <div class="terminal">
-                <div class="term-bar"><span>server shell</span><span>illustrative</span></div>
-                <pre><span class="t-prompt">$</span> ku-server audit verify
-<span class="t-ok">OK: audit log verified, 1432 rows, head 8b12...</span></pre>
-              </div>
-              <p class="term-note">If a row in the middle was edited or removed, it exits non-zero and reports where the chain breaks.</p>
-              <p class="chain-note">Save the head hash offsite after each check so you can detect a truncated log.</p>
-              <a class="guide-doc" href="/docs/threat-model/">Read the threat model →</a>
-            </div>
-            <div class="visual" data-guide>
-          <div class="audit-panel-cap">
-            <span>EXAMPLE AUDIT LOG</span>
-            <span>SHA-256 LINKED ↑</span>
-          </div>
-
-          <!-- Desktop Audit Table + Real Vertical Hash-Chain SVG Connector Rail -->
-          <div class="audit-chain-wrap">
-            <table class="audit-table" aria-label="Example audit entries">
-              <thead>
-                <tr>
-                  <th scope="col">WHEN (UTC)</th>
-                  <th scope="col">WHO</th>
-                  <th scope="col">ACTION</th>
-                  <th scope="col">SECRET</th>
-                  <th scope="col">RESULT</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr data-node="1"><td class="col-when">14:02:11</td><td>ci-deploy</td><td>read</td><td>SHOP_API_KEY</td><td class="col-res">ok</td></tr>
-                <tr data-node="2"><td class="col-when">14:04:39</td><td>agent-dev</td><td>read</td><td>SHOP_DEV_TOKEN</td><td class="col-res">ok</td></tr>
-                <tr data-node="3"><td class="col-when">14:09:04</td><td>victor</td><td>reveal</td><td>DATABASE_URL</td><td class="col-res">ok</td></tr>
-                <tr data-node="4"><td class="col-when">14:12:51</td><td>victor</td><td>grant</td><td></td><td class="col-res">ok</td></tr>
-              </tbody>
-            </table>
-
-            <div class="chain-rail-col" aria-hidden="true">
-              <div class="chain-rail-hd">CHAIN HASH</div>
-              <svg class="chain-rail-svg" viewBox="0 0 116 208">
-                <defs>
-                  <marker id="ch-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-                    <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-sumi-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  </marker>
-                  <linearGradient id="ch-pill-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="var(--k-sumi)"/>
-                    <stop offset="100%" stop-color="var(--k-sumi-card)"/>
-                  </linearGradient>
-                </defs>
-                <!-- Row 1 hash capsule (y=25) -->
-                <g data-node="1">
-                  <rect x="3" y="12" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
-                  <circle cx="15" cy="25" r="3.5" fill="var(--k-sumi-accent)"/>
-                  <text x="25" y="29" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-accent)">3d7a…c094</text>
-                </g>
-
-                <!-- Smooth animated vertical chain link 2 -> 1 -->
-                <g data-node="2">
-                  <path d="M15,62 L15,41" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#ch-arr)"/>
-                  <path d="M15,62 L15,41" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" data-beam=""/>
-
-                  <!-- Row 2 hash capsule (y=77) -->
-                  <rect x="3" y="64" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
-                  <circle cx="15" cy="77" r="3.5" fill="var(--k-sumi-accent)"/>
-                  <text x="25" y="81" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-accent)">91be…20af</text>
-                </g>
-
-                <!-- Smooth animated vertical chain link 3 -> 2 -->
-                <g data-node="3">
-                  <path d="M15,114 L15,93" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#ch-arr)"/>
-                  <path d="M15,114 L15,93" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" data-beam=""/>
-
-                  <!-- Row 3 hash capsule (y=129) -->
-                  <rect x="3" y="116" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
-                  <circle cx="15" cy="129" r="3.5" fill="var(--k-sumi-accent)"/>
-                  <text x="25" y="133" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-accent)">c4e0…77d1</text>
-                </g>
-
-                <!-- Smooth animated vertical chain link 4 -> 3 -->
-                <g data-node="4">
-                  <path d="M15,166 L15,145" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#ch-arr)"/>
-                  <path d="M15,166 L15,145" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" data-beam=""/>
-
-                  <!-- Row 4 HEAD hash capsule (y=181) -->
-                  <rect x="3" y="168" width="110" height="26" rx="13" fill="url(#ch-pill-grad)" stroke="var(--k-sumi-line)" stroke-width="1"/>
-                  <circle cx="15" cy="181" r="3.5" fill="var(--k-sumi-accent)"/>
-                  <text x="25" y="185" font-family="IBM Plex Mono" font-size="13.5" fill="var(--k-sumi-ink)">8b12…a401</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-
-          <!-- Mobile Audit Cards + Vertical Chain SVG Rail -->
-          <div class="audit-cards-wrap">
-            <svg class="audit-cards-rail" viewBox="0 0 28 280" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <marker id="mch-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-                  <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-sumi-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-              </defs>
-              <g data-node="1">
-                <circle cx="14" cy="24" r="4.2" fill="var(--k-sumi-accent)"/>
-              </g>
-              <g data-node="2">
-                <path d="M14,86 L14,34" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#mch-arr)"/>
-                <path d="M14,86 L14,34" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" data-beam=""/>
-                <circle cx="14" cy="96" r="4.2" fill="var(--k-sumi-accent)"/>
-              </g>
-              <g data-node="3">
-                <path d="M14,158 L14,106" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#mch-arr)"/>
-                <path d="M14,158 L14,106" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" data-beam=""/>
-                <circle cx="14" cy="168" r="4.2" fill="var(--k-sumi-accent)"/>
-              </g>
-              <g data-node="4">
-                <path d="M14,230 L14,178" stroke="var(--k-sumi-accent)" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.45" marker-end="url(#mch-arr)"/>
-                <path d="M14,230 L14,178" pathLength="100" stroke="var(--k-sumi-accent)" stroke-width="2.4" fill="none" data-beam=""/>
-                <circle cx="14" cy="240" r="4.5" fill="var(--k-sumi-ink)" stroke="var(--k-sumi-accent)" stroke-width="1.6"/>
-              </g>
-            </svg>
-            <ol class="audit-cards" aria-label="Illustrative audit record">
-              <li data-node="1">
-                <div class="row1"><span>14:02 · ci-deploy</span><span class="res-ok">ok</span></div>
-                <div class="row2">read SHOP_API_KEY · <span class="chain">3d7a…c094</span></div>
-              </li>
-              <li data-node="2">
-                <div class="row1"><span>14:04 · agent-dev</span><span class="res-ok">ok</span></div>
-                <div class="row2">read SHOP_DEV_TOKEN · <span class="chain">↑ 91be…20af</span></div>
-              </li>
-              <li data-node="3">
-                <div class="row1"><span>14:09 · victor</span><span class="res-ok">ok</span></div>
-                <div class="row2">reveal DATABASE_URL · <span class="chain">↑ c4e0…77d1</span></div>
-              </li>
-              <li data-node="4">
-                <div class="row1"><span>14:12 · victor</span><span class="res-ok">ok</span></div>
-                <div class="row2">grant · <span class="chain">↑ 8b12…a401</span></div>
-              </li>
-            </ol>
-          </div>
-          <DiagramGuide label="Follow the audit chain" steps={[
-            ['CI read', 'The first entry shown records which secret ci-deploy read, without storing its value.'],
-            ['Agent read', 'The hash for agent-dev’s read includes the previous entry’s hash.'],
-            ['Human reveal', 'Victor’s confirmed reveal links back to the agent’s read.'],
-            ['Access change', 'Victor grants access. This entry’s hash is now the head reported by audit verify.'],
-          ]} />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="chapter" id="audit" tabindex="-1">
+  <div class="wrap spread">
+    <div class="copy">
+      <span class="sec-index">03 / Audit</span>
+      <h2>Who read the key?</h2>
+      <p>The audit log records who accessed a secret and when. Each entry includes the previous entry’s hash. Run <code>ku-server audit verify</code> to check the chain.</p>
+      <p>Keep a trusted copy of the latest hash offsite to detect a rewritten or missing tail.</p>
+      <a class="more" href="/docs/cli/#audit">Check the audit log</a>
+    </div>
+    <DiagramGuide title="Example audit log" options={['Original', 'Edited row']}
+      results={['The stored hashes match the entries. Verification succeeds.',
+                'Changing the reader without updating the chain breaks verification. The command exits with an error.']}>
+      <svg viewBox="0 0 400 245" role="img" aria-label="Three linked audit records. Changing the reader on the second record causes verification to fail.">
+        <path class="muted" d="M28 39v128"/>
+        {[['14:02','ci-deploy','read'],['14:04','agent-dev','read'],['14:09','victor','reveal']].map(([time,who,action], i) => (
+          <g transform={`translate(0,${i*56+14})`}>
+            <circle cx="28" cy="23" r="9" class="edge"/>
+            <path d="M37 23h17"/>
+            <rect x="54" width="337" height="46" rx="8" class="paper"/>
+            <text x="94" y="28">{time}</text>
+            <text x="200" y="28" data-case={i === 1 ? '0' : undefined}>{who}</text>
+            <text x="331" y="28">{action}</text>
+            {i === 1 && <g data-case="1">
+              <rect x="54" width="337" height="46" rx="8" class="trace"/>
+              <text x="200" y="28" class="label">ci-deploy</text>
+              <circle cx="28" cy="23" r="11" class="accent"/>
+              <path class="white" d="M24 19l8 8m-8 0 8-8"/>
+            </g>}
+          </g>
+        ))}
+        <g data-travel>
+          <text x="200" y="213" class="label" data-case="0">✓ Audit log verified</text>
+          <text x="200" y="213" class="label" data-case="1">Mismatch at row 2</text>
+        </g>
+      </svg>
+    </DiagramGuide>
+  </div>
+</section>

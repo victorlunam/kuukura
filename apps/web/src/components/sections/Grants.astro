@@ -1,43 +1,40 @@
-<!-- S3 · Grants · M2 Panoramic Stage · Band A -->
-    <section class="band band-a" id="grants">
-      <div class="wrap m2-sec">
-        <div class="m2-head">
-          <span class="sec-index">03 / GRANTS</span>
-          <h2>Who can read what, decided per tag.</h2>
-          <p>Read and write grants are set per tag, for people, groups and machines.</p>
-        </div>
-        <div class="m2-table">
-          <table class="ledger">
-            <caption>WHO CAN READ WHAT · EXAMPLE GRANTS</caption>
-            <thead><tr><th scope="col">WHO</th><th scope="col">GRANT</th><th scope="col">TAGS</th></tr></thead>
-            <tbody>
-              <tr>
-                <td class="who">victor<small>person</small></td>
-                <td class="grant">write</td>
-                <td class="tags">app:shop</td>
-              </tr>
-              <tr>
-                <td class="who">ci-deploy<small>machine token</small></td>
-                <td class="grant">read</td>
-                <td class="tags">app:shop</td>
-              </tr>
-              <tr>
-                <td class="who">agent-dev<small>coding agent</small></td>
-                <td class="grant">read</td>
-                <td class="tags">env:dev</td>
-              </tr>
-              <tr class="row-admins">
-                <td class="who">admins<small>manage people</small></td>
-                <td class="grant grant-none cell-grant-desktop">no grant</td>
-                <td class="tags-muted cell-tags-desktop">— · no secret access by role</td>
-                <td class="row-mobile-note" colspan="2"><strong>No grant</strong> — no secret access by role</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="ledger-note m2-note">Admins manage people and access, but being an admin gives no access to secret values. A machine token needs both its own grant and its owner’s access. It cannot use the reveal command.</p>
-        <p class="ledger-note m2-note"><strong>Limit agent access.</strong> An agent can print what <span class="mono">ku run</span> injects, so give agents dev secrets only.</p>
-        <div class="cmd-line m2-cmd"><span>$</span> ku workspace grant agent-dev read env:dev</div>
-        <a class="guide-doc" href="/docs/cli/#workspace">See CLI commands for grants →</a>
-      </div>
-    </section>
+---
+import DiagramGuide from '../ui/DiagramGuide.astro';
+---
+<section class="chapter" id="grants" tabindex="-1">
+  <div class="wrap spread">
+    <div class="copy">
+      <span class="sec-index">02 / Access</span>
+      <h2>One grant can cover an entire app.</h2>
+      <p>Grant access to people, groups or machines by tag. Every tag in a grant must match. Adding <code>env:dev</code> narrows access to development.</p>
+      <p>Admins have no secret access by role. A machine also needs its owner’s access and the right token scope.</p>
+      <a class="more" href="/docs/cli/#workspace">See workspace commands</a>
+    </div>
+    <DiagramGuide title="Compare read grants" options={['App only', 'App + env']}
+      results={['Both keys belong to shop. A reader with this grant can use either one.',
+                'Only the development key matches both tags. A production key needs a separate grant.']}>
+      <svg viewBox="0 0 400 245" role="img" aria-label="Compare access to two shop secrets with and without a development tag on the read grant.">
+        <rect x="44" y="20" width="312" height="46" rx="8" class="paper"/>
+        <text x="200" y="49" data-case="0">read app:shop</text>
+        <text x="200" y="49" data-case="1">read app:shop env:dev</text>
+        <path class="trace" d="M200 66v15q0 14-14 14h-75q-14 0-14 14v18"/>
+        <path data-case="0" class="trace" d="M200 66v15q0 14 14 14h75q14 0 14 14v18"/>
+        <path data-case="1" class="muted" d="M211 95h78q14 0 14 14v18"/>
+        {[97,303].map((x,i) => (
+          <g transform={`translate(${x}, 0)`}>
+            <g class="shadow">
+              <rect class="side" x="-88" y="132" width="176" height="93" rx="10"/>
+              <rect class="paper" x="-88" y="125" width="176" height="93" rx="10"/>
+              <text y="150">API_KEY</text>
+              <text class="small" y="173">app:shop env:{i ? 'prod' : 'dev'}</text>
+              <path d="M-88 183H88"/>
+            </g>
+            <g data-case={i ? '0' : undefined}><text y="205" class="label">✓ Read</text></g>
+            {i === 1 && <g data-case="1"><text y="205">No access</text><path class="trace" d="M-6 89l12 12m0-12-12 12"/></g>}
+          </g>
+        ))}
+        <g data-layer style="--dx:-83px"><circle cx="194" cy="95" r="5" class="accent"/></g>
+      </svg>
+    </DiagramGuide>
+  </div>
+</section>
