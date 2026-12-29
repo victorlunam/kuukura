@@ -61,3 +61,16 @@
 
   --k-shadow: 0 24px 64px rgba(20, 19, 17, 0.18);
 }
+
+:root {
+  --k-console-bg: var(--k-tile-ink);
+  --k-console-text: #f5f2eb;
+  --k-console-muted: #c4bdb0;
+  --k-console-accent: #f2856f;
+  --k-console-line: #454039;
+  --k-print: color-mix(in srgb, var(--k-ink) 15%, transparent);
+  --k-tint: color-mix(in srgb, var(--k-accent) 10%, var(--k-canvas));
+  --k-band-a: var(--k-canvas);
+  --k-band-divider: var(--k-print);
+  --k-accent-soft: var(--k-tint);
+}

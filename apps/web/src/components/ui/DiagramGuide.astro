@@ -1,24 +1,46 @@
 ---
 interface Props {
-  label: string;
-  steps: [title: string, description: string][];
+  title: string;
+  options: [string, string];
+  results: [string, string];
 }
-
-const { label, steps } = Astro.props;
+const { title, options, results } = Astro.props;
 ---
+<figure class="illustration" data-diagram data-view="0" aria-label={title}>
+  <div class="tools">
+    <span class="figure-title">{title}</span>
+    <div role="group" aria-label={title} class="switch">
+      {options.map((option, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"}>{option}</button>)}
+    </div>
+  </div>
+  <div class="drawing"><slot /></div>
+  <figcaption aria-live="polite" aria-atomic="true">
+    {results.map((result, i) => <span data-case={i}><strong>{options[i]}</strong> {result}</span>)}
+  </figcaption>
+</figure>
 
-<div class="diagram-guide" role="group" aria-label={label}>
-  <div class="guide-controls">
-    {steps.map(([title, description], i) => (
-      <button type="button" data-select={i + 1} aria-label={`${String(i + 1).padStart(2, '0')}. ${title}. ${description}`}>
-        {String(i + 1).padStart(2, '0')}
-      </button>
-    ))}
-    <button type="button" data-playback>Pause</button>
-  </div>
-  <div class="guide-captions">
-    {steps.map(([title, description], i) => (
-      <div data-caption={i + 1}><strong>{title}</strong> {description}</div>
-    ))}
-  </div>
-</div>
+<style>
+  figure { margin: 0 auto; width: 100%; max-width: 540px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; }
+  .switch { display: flex; gap: 3px; padding: 3px; background: var(--k-print); border-radius: var(--k-radius-md); }
+  button {
+    background: transparent; color: var(--k-ink-muted); border: 0; border-radius: 7px;
+    min-height: 40px; padding-inline: 14px; font-size: .925rem; font-weight: 500;
+  }
+  [aria-pressed="true"] { background: var(--k-surface); color: var(--k-accent-text); box-shadow: 0 2px 3px var(--k-print); }
+  .drawing {
+    margin-block: 14px;
+    background: radial-gradient(circle, var(--k-print) .8px, transparent 1px) center / 16px 16px;
+  }
+  figcaption {
+    display: grid; padding: 14px 0 0; border-top: 1px solid var(--k-print);
+    font-size: 1rem; color: var(--k-ink-muted); line-height: 1.5;
+  }
+  figcaption span { grid-area: 1 / 1; }
+  strong { color: var(--k-ink); margin-right: 5px; }
+  @media (max-width: 470px) {
+    .tools { gap: 10px; }
+    .switch { flex: 1 0 100%; }
+    button { flex: 1; min-height: 44px; }
+  }
+</style>

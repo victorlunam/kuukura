@@ -1,226 +1,64 @@
 ---
 import DiagramGuide from '../ui/DiagramGuide.astro';
 ---
-<!-- S1 · Hero + Kura Threshold monument · Band A -->
-    <div class="s1" id="system">
-      <section class="hero">
-        <div class="wrap hero-grid">
-          <div class="sec-index">01 / OVERVIEW</div>
-          <div>
-            <h1>Know who can read each secret, and who read it.</h1>
-            <p class="hero-sub">Self-hosted secrets vault for teams that want tighter control.</p>
-            <p class="hero-lead">kuukura stores API keys, database passwords and access tokens encrypted on your own server. Values are decrypted only on your host. The same grants and audit log cover people, CI and coding agents.</p>
-            <div class="hero-bar">
-              <a href="#try" class="btn-primary">Try the CLI</a>
-              <a href="/docs/" class="btn-secondary">Read the docs</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="monument" aria-label="How kuukura sits between who asks and what runs">
-        <div class="wrap">
-          <div class="monument-frame" data-guide>
-            <!-- Desktop Hero Monument SVG (L4 v4: softened rounded isometric slabs, dot-grid backdrop, smooth Bézier animated flow lines) -->
-            <svg class="monument-desktop" viewBox="0 0 1080 410" role="img" aria-label="CLI clients, CI runners and agents request secrets from your server. Commands receive values through ku run. Human reveals require confirmation.">
-              <defs>
-                <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                  <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-                  <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <pattern id="h-dots" width="18" height="18" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="1.1" fill="var(--k-svg-dot)"/>
-                </pattern>
-                <radialGradient id="h-dot-fade" cx="50%" cy="48%" r="48%">
-                  <stop offset="0%" stop-color="#fff" stop-opacity="1"/>
-                  <stop offset="68%" stop-color="#fff" stop-opacity="0.6"/>
-                  <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
-                </radialGradient>
-                <mask id="h-dot-mask">
-                  <rect x="240" y="10" width="600" height="350" fill="url(#h-dot-fade)"/>
-                </mask>
-                <linearGradient id="h-slab-top" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="var(--k-svg-card-top)"/>
-                  <stop offset="100%" stop-color="var(--k-svg-card-bot)"/>
-                </linearGradient>
-                <linearGradient id="h-base-top" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="var(--k-svg-base-top)"/>
-                  <stop offset="100%" stop-color="var(--k-svg-base-bot)"/>
-                </linearGradient>
-                <filter id="h-shadow" x="-15%" y="-15%" width="130%" height="140%">
-                  <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="var(--k-svg-shadow)"/>
-                </filter>
-                <filter id="h-beam-glow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="2.2" result="blur"/>
-                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-              </defs>
-
-              <!-- Subtle radial-masked technical dot-grid backdrop -->
-              <rect x="240" y="10" width="600" height="350" fill="url(#h-dots)" mask="url(#h-dot-mask)"/>
-
-              <!-- Softened threshold rings (rounded isometric paths) -->
-              <path d="M526,46 Q540,40 554,46 L772,146 Q786,152 772,158 L554,258 Q540,264 526,258 L308,158 Q294,152 308,146 Z" fill="none" stroke="var(--k-line)" stroke-width="1" stroke-dasharray="4 6" stroke-linecap="round"/>
-              <path d="M528,74 Q540,68 552,74 L726,152 Q738,158 726,164 L552,242 Q540,248 528,242 L354,164 Q342,158 354,152 Z" fill="none" stroke="var(--k-line)" stroke-width="1" opacity="0.8"/>
-
-              <!-- Lower runtime / server slab (softened rounded corners + elevation) -->
-              <g filter="url(#h-shadow)">
-                <path d="M394,218 L394,238 Q394,244 402,248 L528,304 Q540,310 552,304 L678,248 Q686,244 686,238 L686,218 Z" fill="var(--k-iso-base-side)" stroke="var(--k-line-strong)" stroke-width="1.15" stroke-linejoin="round"/>
-                <path d="M540,284 L540,308" stroke="var(--k-line-strong)" stroke-width="1" opacity="0.5"/>
-                <path d="M528,158 Q540,152 552,158 L676,213 Q688,218 676,223 L552,278 Q540,284 528,278 L404,223 Q392,218 404,213 Z" fill="url(#h-base-top)" stroke="var(--k-line-strong)" stroke-width="1.25" stroke-linejoin="round"/>
-              </g>
-              <line x1="540" y1="309" x2="540" y2="322" stroke="var(--k-line-strong)" stroke-width="1.2" stroke-linecap="round"/>
-              <text x="540" y="340" text-anchor="middle" class="sv-slab">YOUR SERVER &amp; RUNTIME</text>
-
-              <!-- Raised kuukura vault core slab (softly rounded isometric volume + inner highlight) -->
-              <g filter="url(#h-shadow)">
-                <!-- Left & right side walls -->
-                <path d="M396,160 L396,182 Q396,190 406,195 L524,248 Q540,255 540,255 L540,223 Z" fill="var(--k-surface-iso-left)" stroke="var(--k-ink)" stroke-width="1.3" stroke-linejoin="round"/>
-                <path d="M684,160 L684,182 Q684,190 674,195 L556,248 Q540,255 540,255 L540,223 Z" fill="var(--k-surface-iso-right)" stroke="var(--k-ink)" stroke-width="1.3" stroke-linejoin="round"/>
-                <!-- Vermilion threshold ribbon along front-right edge -->
-                <path d="M540,223 L682,160 L682,169 L540,232 Z" fill="var(--k-accent)"/>
-                <!-- Rounded top face with gradient wash -->
-                <path d="M520,100 Q540,89 560,100 L668,149 Q688,158 668,167 L560,216 Q540,227 520,216 L412,167 Q392,158 412,149 Z" fill="url(#h-slab-top)" stroke="var(--k-ink)" stroke-width="1.55" stroke-linejoin="round"/>
-                <!-- Subtle nested inner hairline -->
-                <path d="M523,106 Q540,97 557,106 L659,152 Q674,158 659,164 L557,210 Q540,219 523,210 L421,164 Q406,158 421,152 Z" fill="none" stroke="var(--k-hairline)" stroke-width="0.9" opacity="0.75"/>
-              </g>
-              <g transform="translate(514,132) scale(1.6)">
-                <path d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z" fill="var(--k-ink)"/>
-  <path d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z" fill="var(--k-ink)"/>
-  <path d="M7.35 22.3H24.65V24.7H7.35Z" fill="var(--k-accent)"/>
-              </g>
-
-              <!-- Left-Upper Vertex (394,158): Smooth Bézier IN from CLI & CI -->
-              <g data-node="1">
-                <path d="M220,76 C294,76 322,126 384,152" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
-                <path d="M220,76 C294,76 322,126 384,152" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" data-beam=""/>
-                <circle cx="394" cy="158" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
-                <text x="206" y="60" text-anchor="end" class="sv-act">SCOPED REQUEST →</text>
-                <text x="206" y="78" text-anchor="end" class="sv-t">01 · CLI &amp; CI</text>
-                <text x="206" y="96" text-anchor="end" class="sv-s">limited by tag grants</text>
-              </g>
-
-              <!-- Left-Lower Vertex (394,188): Smooth Bézier IN from Coding Agents -->
-              <g data-node="4">
-                <path d="M220,298 C294,298 322,232 384,194" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
-                <path d="M220,298 C294,298 322,232 384,194" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" data-beam=""/>
-                <circle cx="394" cy="188" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
-                <text x="206" y="264" text-anchor="end" class="sv-act">GIVE DEV SECRETS</text>
-                <text x="206" y="282" text-anchor="end" class="sv-act">ONLY →</text>
-                <text x="206" y="300" text-anchor="end" class="sv-t">04 · CODING AGENTS</text>
-                <text x="206" y="318" text-anchor="end" class="sv-s">limited by tag grants</text>
-              </g>
-
-              <!-- Right-Upper Vertex (686,158): Smooth Bézier OUT vermilion beam to Child Processes -->
-              <g data-node="2">
-                <path d="M686,158 C754,128 784,76 858,76" stroke="var(--k-accent)" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arr-accent)" opacity="0.45"/>
-                <path d="M686,158 C754,128 784,76 858,76" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.8" fill="none" filter="url(#h-beam-glow)" data-beam=""/>
-                <circle cx="686" cy="158" r="4.5" fill="var(--k-accent)" stroke="var(--k-surface)" stroke-width="1.5"/>
-                <text x="872" y="60" text-anchor="start" class="sv-act">→ INJECTS VALUES</text>
-                <text x="872" y="78" text-anchor="start" class="sv-t">02 · COMMANDS</text>
-                <text x="872" y="96" text-anchor="start" class="sv-s">via the environment</text>
-              </g>
-
-              <!-- Right-Lower Vertex (686,188): Smooth Bézier OUT/CONFIRM to Reveal & Audit -->
-              <g data-node="3">
-                <path d="M686,188 C754,224 784,298 858,298" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
-                <path d="M686,188 C754,224 784,298 858,298" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" data-beam=""/>
-                <circle cx="686" cy="188" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
-                <text x="872" y="282" text-anchor="start" class="sv-act">CONFIRM &amp; LOG →</text>
-                <text x="872" y="300" text-anchor="start" class="sv-t">03 · REVEAL &amp; AUDIT</text>
-                <text x="872" y="318" text-anchor="start" class="sv-s">passkey or app</text>
-              </g>
-            </svg>
-
-            <!-- Mobile 390 Hero Monument SVG (Softened rounded slabs + curved animated pin connectors) -->
-            <svg class="monument-mobile" viewBox="0 0 350 326" role="img" aria-label="CLI clients, CI runners and agents request secrets from your server. Commands receive values through ku run. Human reveals require confirmation.">
-              <defs>
-                <marker id="m-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                  <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <marker id="m-arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-                  <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-accent)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
-                </marker>
-                <linearGradient id="hm-slab-top" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="var(--k-svg-card-top)"/>
-                  <stop offset="100%" stop-color="var(--k-svg-card-bot)"/>
-                </linearGradient>
-                <linearGradient id="hm-base-top" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="var(--k-svg-base-top)"/>
-                  <stop offset="100%" stop-color="var(--k-svg-base-bot)"/>
-                </linearGradient>
-                <filter id="hm-shadow" x="-15%" y="-15%" width="130%" height="140%">
-                  <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="var(--k-svg-shadow)"/>
-                </filter>
-              </defs>
-
-              <!-- Lower runtime / server slab (rounded corners) -->
-              <g filter="url(#hm-shadow)">
-                <path d="M72,215 L72,229 Q72,234 78,237 L166,277 Q175,281 184,277 L272,237 Q278,234 278,229 L278,215 Z" fill="var(--k-iso-base-side)" stroke="var(--k-line-strong)" stroke-width="1.15" stroke-linejoin="round"/>
-                <path d="M166,172 Q175,168 184,172 L270,211 Q280,215 270,219 L184,258 Q175,262 166,258 L80,219 Q70,215 80,211 Z" fill="url(#hm-base-top)" stroke="var(--k-line-strong)" stroke-width="1.25" stroke-linejoin="round"/>
-              </g>
-              <line x1="175" y1="281" x2="175" y2="292" stroke="var(--k-line-strong)" stroke-width="1.1" stroke-linecap="round"/>
-              <text x="175" y="309" text-anchor="middle" class="sv-slab" style="font-size:16.5px;">YOUR SERVER &amp; RUNTIME</text>
-
-              <!-- Raised kuukura vault core slab (rounded corners) -->
-              <g filter="url(#hm-shadow)">
-                <path d="M72,126 L72,148 Q72,153 78,156 L166,196 Q175,200 175,200 L175,173 Z" fill="var(--k-surface-iso-left)" stroke="var(--k-ink)" stroke-width="1.25" stroke-linejoin="round"/>
-                <path d="M278,126 L278,148 Q278,153 272,156 L184,196 Q175,200 175,200 L175,173 Z" fill="var(--k-surface-iso-right)" stroke="var(--k-ink)" stroke-width="1.25" stroke-linejoin="round"/>
-                <path d="M175,173 L276,127 L276,134 L175,180 Z" fill="var(--k-accent)"/>
-                <path d="M166,83 Q175,79 184,83 L270,122 Q280,126 270,130 L184,169 Q175,173 166,169 L80,130 Q70,126 80,122 Z" fill="url(#hm-slab-top)" stroke="var(--k-ink)" stroke-width="1.45" stroke-linejoin="round"/>
-              </g>
-              <g transform="translate(157,104) scale(1.15)">
-                <path d="M9.88 14.78Q10.25 14.37 10.65 13.93Q11.05 13.49 11.43 13.06Q11.8 12.62 12.13 12.23Q12.46 11.84 12.7 11.55H15.71Q14.81 12.59 13.95 13.53Q13.09 14.48 12.07 15.48Q12.58 15.94 13.13 16.58Q13.67 17.21 14.18 17.89Q14.69 18.57 15.12 19.25Q15.54 19.93 15.83 20.49H12.92Q12.65 20.05 12.3 19.52Q11.95 18.98 11.56 18.45Q11.17 17.91 10.74 17.42Q10.3 16.92 9.88 16.58V20.49H7.35V7.71L9.88 7.3Z" fill="var(--k-ink)"/>
-  <path d="M24.65 20.19Q24.01 20.38 22.99 20.54Q21.97 20.7 20.84 20.7Q19.71 20.7 18.95 20.39Q18.19 20.09 17.75 19.53Q17.31 18.98 17.12 18.22Q16.93 17.45 16.93 16.53V11.55H19.47V16.23Q19.47 17.45 19.79 18Q20.11 18.54 21 18.54Q21.27 18.54 21.58 18.51Q21.88 18.49 22.12 18.45V11.55H24.65Z" fill="var(--k-ink)"/>
-  <path d="M7.35 22.3H24.65V24.7H7.35Z" fill="var(--k-accent)"/>
-              </g>
-
-              <!-- Pin 01 · Left-Upper Vertex (72,126) · Curved IN -->
-              <g data-node="1" class="pin">
-                <path d="M36,74 Q46,104 66,120" stroke-linecap="round" marker-end="url(#m-arr-ink)"/>
-                <path d="M36,74 Q46,104 66,120" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" data-beam=""/>
-                <circle cx="28" cy="58" r="15"/>
-                <text x="28" y="63" text-anchor="middle">01</text>
-                <text x="48" y="62" text-anchor="start" class="sv-pin-lbl" style="font-size:16.5px;">CLI / CI</text>
-              </g>
-
-              <!-- Pin 02 · Right-Upper Vertex (278,126) · Curved OUT Vermilion -->
-              <g data-node="2" class="pin">
-                <path d="M278,126 Q302,108 313,76" stroke-linecap="round" marker-end="url(#m-arr-accent)" opacity="0.5"/>
-                <path d="M278,126 Q302,108 313,76" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.6" fill="none" data-beam=""/>
-                <circle cx="322" cy="58" r="15"/>
-                <text x="322" y="63" text-anchor="middle">02</text>
-                <text x="302" y="62" text-anchor="end" class="sv-pin-lbl" style="font-size:16.5px;">COMMANDS</text>
-              </g>
-
-              <!-- Pin 03 · Right-Lower Vertex (278,152) · Curved OUT/LOG -->
-              <g data-node="3" class="pin">
-                <path d="M278,152 Q302,174 312,204" stroke-linecap="round" marker-end="url(#m-arr-ink)"/>
-                <path d="M278,152 Q302,174 312,204" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" data-beam=""/>
-                <circle cx="322" cy="220" r="15"/>
-                <text x="322" y="225" text-anchor="middle">03</text>
-                <text x="308" y="251" text-anchor="middle" class="sv-pin-lbl" style="font-size:16.5px;">REVEAL</text>
-              </g>
-
-              <!-- Pin 04 · Left-Lower Vertex (72,152) · Curved IN -->
-              <g data-node="4" class="pin">
-                <path d="M36,204 Q46,174 66,158" stroke-linecap="round" marker-end="url(#m-arr-ink)"/>
-                <path d="M36,204 Q46,174 66,158" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" data-beam=""/>
-                <circle cx="28" cy="220" r="15"/>
-                <text x="28" y="225" text-anchor="middle">04</text>
-                <text x="46" y="251" text-anchor="middle" class="sv-pin-lbl" style="font-size:16.5px;">AGENTS</text>
-              </g>
-            </svg>
-
-            <DiagramGuide label="Ways to access secrets" steps={[
-              ['CLI and CI', 'Tag grants determine which secrets a person or machine can read.'],
-              ['Apps and commands', 'ku run puts the selected values in the child process’s environment.'],
-              ['Human reveals', 'Confirm with a passkey or authenticator app. The audit log records who revealed the secret.'],
-              ['Coding agents', 'Use a dedicated machine token with read access only to development secrets.'],
-            ]} />
-          </div>
-        </div>
-      </section>
+<section class="chapter" id="system" tabindex="-1">
+  <div class="wrap spread">
+    <div class="copy">
+      <span class="sec-index">Self-hosted secrets vault</span>
+      <h1>Give apps only the secrets they need.</h1>
+      <p>Keep API keys and passwords on your server. Use <code>ku run</code> to start a program with the secrets you’re allowed to read. Every read leaves a record.</p>
+      <div class="actions">
+        <a href="/playground/" class="primary">Open playground</a>
+        <a href="/docs/" class="secondary">Read the docs</a>
+      </div>
+      <p class="hint">Try the CLI without installing anything.</p>
     </div>
+    <DiagramGuide title="Access to dev only" options={['Development', 'Production']}
+      results={['Access granted. The CLI starts ./api with the development key in its environment.',
+                'Access denied. Your grant covers only development, so the CLI never starts ./api.']}>
+      <svg viewBox="0 0 400 245" role="img" aria-label="A developer with a development grant requests an API key. Only the matching environment lets the app start.">
+        <rect x="8" y="10" width="384" height="34" rx="7" class="paper"/>
+        <text x="200" y="32" data-case="0">$ ku run API_KEY env:dev -- ./api</text>
+        <text x="200" y="32" data-case="1">$ ku run API_KEY env:prod -- ./api</text>
+
+        <path class="trace" d="M47 135H123" />
+        <path class="trace" data-case="0" d="M277 135H348"/>
+        <path class="muted" data-case="1" d="M277 135H348"/>
+        <g class="shadow">
+          <path class="side" d="M123 148l77-35 77 35v18l-77 35-77-35Z"/>
+          <path class="edge" d="M123 148l77 35 77-35-77-35Z"/>
+          <path d="M200 183v18m-65-39 21 10m-21-5 21 10"/>
+          <g data-layer style="--dy:12px">
+            <path class="accent" d="M126 122l74 33 74-33v12l-74 34-74-34Z"/>
+            <path class="side" d="M123 107l77-36 77 36v14l-77 35-77-35Z"/>
+            <path class="paper" d="M123 107l77-36 77 36-77 35Z"/>
+            <path d="M200 142v14"/>
+            <text x="200" y="113" style="font:700 19px var(--k-font)">ku-server</text>
+          </g>
+        </g>
+        <g class="shadow">
+          <rect x="9" y="111" width="72" height="48" rx="7" class="paper"/>
+          <path d="M9 123h72M17 117h1m5 0h1m5 0h1m-8 12 8 9-8 9m14 0h11" stroke-width="2"/>
+          <g data-layer style="--dy:8px">
+            <rect x="319" y="111" width="72" height="48" rx="7" class="paper"/>
+            <g data-case="0">
+              <path d="M329 124h52m-52 10h30m-30 10h15"/>
+              <circle cx="377" cy="146" r="11" class="accent"/>
+              <path class="white" d="m372 146 4 4 6-8"/>
+            </g>
+            <g data-case="1"><path d="M347 127l16 16m-16 0 16-16" class="trace"/></g>
+          </g>
+        </g>
+        <text x="45" y="186">ku CLI</text>
+        <text x="355" y="186">./api</text>
+        <g data-case="0"><path d="M302 129l7 6-7 6" class="trace"/><text class="label" x="200" y="230">Allowed</text></g>
+        <g data-case="1"><g data-travel style="--from-y:-20px"><rect x="289" y="118" width="9" height="34" rx="3" class="accent"/></g><text class="label" x="200" y="230">Blocked</text></g>
+        <circle data-request cx="87" cy="135" r="5" class="accent"/>
+        <g data-case="0"><circle data-response cx="285" cy="135" r="5" class="accent"/></g>
+      </svg>
+    </DiagramGuide>
+  </div>
+</section>
+<style>
+  .copy .hint { font-size: .925rem; margin-bottom: 0; }
+</style>
