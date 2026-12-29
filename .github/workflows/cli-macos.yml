@@ -1,26 +1,32 @@
 name: cli-macos
 on:
-  push:
-    branches: [main]
-    paths: ['apps/ku/**', 'go.mod', 'go.sum', '.github/workflows/cli-macos.yml']
-  pull_request:
-    paths: ['apps/ku/**', 'go.mod', 'go.sum', '.github/workflows/cli-macos.yml']
   workflow_dispatch:
+    inputs:
+      arm64:
+        description: Run on Apple Silicon
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      arm64:
+        description: Run on Apple Silicon
+        type: boolean
+        required: true
 
 permissions:
   contents: read
 
-concurrency:
-  group: cli-macos-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   cli-macos:
-    # Keep routine checks on Intel while the native arm64 release check runs through ci.yml.
-    runs-on: macos-15-intel
+    runs-on: ${{ inputs.arm64 && 'macos-15' || 'macos-15-intel' }}
     env:
       VAULT_STORAGE: sqlite
     steps:
+      - name: Verify Apple Silicon runner
+        if: inputs.arm64
+        run: |
+          uname -m
+          test "$(uname -m)" = arm64
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:

@@ -14,8 +14,13 @@ jobs:
     # never publish from a red tree: same gates as ci.yml
     uses: ./.github/workflows/ci.yml
 
+  checks-macos:
+    uses: ./.github/workflows/cli-macos.yml
+    with:
+      arm64: true
+
   image:
-    needs: checks
+    needs: [checks, checks-macos]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -71,7 +76,7 @@ jobs:
           if-no-files-found: error
 
   cli:
-    needs: checks
+    needs: [checks, checks-macos]
     strategy:
       matrix:
         include:

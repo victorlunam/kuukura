@@ -93,14 +93,17 @@ VAULT_STORAGE=sqlite go test -race ./...
 docker run -d -e POSTGRES_PASSWORD=kuukura -e POSTGRES_USER=kuukura -p 55432:5432 postgres:17
 VAULT_STORAGE=postgres \
 VAULT_TEST_POSTGRES_URL='postgres://kuukura:kuukura@localhost:55432/kuukura?sslmode=disable' \
-  go test -race ./...
+go test -race -count=1 ./...
 ```
 
-On a fresh PostgreSQL cluster, run `go test -race ./internal/storage -run '^TestMigrationsReversibleWithData$'`
+On a fresh PostgreSQL cluster, run `go test -race -count=1 ./internal/storage -run '^TestMigrationsReversibleWithData$'`
 with the same environment first. This exercises migrations and creates the shared database role before packages
-migrate their test databases in parallel. CI runs this step automatically.
+migrate their test databases in parallel. CI runs this step automatically. `-count=1` ensures the test runs against
+the current database instead of reusing a cached result.
 
-Routine macOS CLI and installer checks use a hosted Intel runner. Release CI also tests the CLI on native arm64.
+The macOS CLI workflow can be run manually on Intel by default or on Apple Silicon with `arm64=true`.
+Release CI requires the Apple Silicon suite before pushing the image or building the release binaries.
+The installer smoke test uses a hosted Intel runner.
 
 CI also runs `staticcheck`, `gosec` and `govulncheck` (versions are pinned in `.github/workflows/ci.yml`):
 
