@@ -1,0 +1,65 @@
+name: Verify macOS release gate
+on:
+  push:
+    branches: [ci/verify-macos-release-gate]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Simulated CI passed"
+
+  checks-macos:
+    uses: ./.github/workflows/cli-macos.yml
+    with:
+      arm64: true
+
+  image:
+    needs: [checks, checks-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The macOS gate allowed the simulated image job"
+
+  cli:
+    needs: [checks, checks-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The macOS gate allowed the simulated CLI job"
+
+  unavailable-macos:
+    if: github.event_name == 'workflow_dispatch'
+    uses: ./.github/workflows/cli-macos.yml
+    with:
+      arm64: true
+
+  blocked-image:
+    needs: [checks, unavailable-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
+
+  blocked-cli:
+    needs: [checks, unavailable-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
+
+  verify:
+    if: ${{ !cancelled() }}
+    needs: [image, cli, blocked-image, blocked-cli]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the simulated release decisions
+        env:
+          IMAGE: ${{ needs.image.result }}
+          CLI: ${{ needs.cli.result }}
+          BLOCKED_IMAGE: ${{ needs.blocked-image.result }}
+          BLOCKED_CLI: ${{ needs.blocked-cli.result }}
+        run: |
+          test "$IMAGE" = success
+          test "$CLI" = success
+          test "$BLOCKED_IMAGE" = skipped
+          test "$BLOCKED_CLI" = skipped
