@@ -17,7 +17,7 @@ around that with `--keep-env` (a nested `ku` needs `--keep-env KU_TOKEN,KU_URL`)
 ## Safe workflow
 
 1. Check `ku --version` and `ku --help` if CLI availability or syntax is uncertain. If missing, ask the user
-   to install it using https://github.com/victorlunam/kuukura/blob/main/docs/install.md. Do not install tools silently.
+   to install it using https://kuukura.com/docs/install/. Do not install tools silently.
 2. Work in the intended project folder. Prefer its linked app and an explicit development selector.
    If the folder is not linked, ask the user to run `ku link <app>`; linking can create an app and grant access.
    If a profile or session is missing, ask the user to configure it or run `ku login` themselves.
