@@ -1,3 +1,6 @@
+---
+import DiagramGuide from '../ui/DiagramGuide.astro';
+---
 <!-- S1 · Hero + Kura Threshold monument · Band A -->
     <div class="s1" id="system">
       <section class="hero">
@@ -8,8 +11,8 @@
             <p class="hero-sub">Self-hosted secrets vault for teams that want tighter control.</p>
             <p class="hero-lead">kuukura stores API keys, database passwords and access tokens encrypted on your own server. Values are decrypted only on your host. The same grants and audit log cover people, CI and coding agents.</p>
             <div class="hero-bar">
-              <a href="#deploy" class="btn-primary">Read the quickstart</a>
-              <button class="quiet-cmd" type="button" data-copy="ku run env:prod -- ./api"><span>$</span> ku run env:prod -- ./api</button>
+              <a href="#try" class="btn-primary">Try the CLI</a>
+              <a href="/docs/" class="btn-secondary">Read the docs</a>
             </div>
           </div>
         </div>
@@ -17,9 +20,9 @@
 
       <section class="monument" aria-label="How kuukura sits between who asks and what runs">
         <div class="wrap">
-          <div class="monument-frame">
+          <div class="monument-frame" data-guide>
             <!-- Desktop Hero Monument SVG (L4 v4: softened rounded isometric slabs, dot-grid backdrop, smooth Bézier animated flow lines) -->
-            <svg class="monument-desktop" viewBox="0 0 1080 410" role="img" aria-label="Kura Threshold flow diagram: CLI/CI runners and coding agents request scoped access into the kuukura vault slab; the vault injects real API keys and database passwords out into child processes; human reveals require passkey or authenticator confirmation and write to the SHA-256 audit chain. The lower plane represents your server and runtime.">
+            <svg class="monument-desktop" viewBox="0 0 1080 410" role="img" aria-label="CLI clients, CI runners and agents request secrets from your server. Commands receive values through ku run. Human reveals require confirmation.">
               <defs>
                 <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                   <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -90,41 +93,49 @@
               </g>
 
               <!-- Left-Upper Vertex (394,158): Smooth Bézier IN from CLI & CI -->
-              <path d="M220,76 C294,76 322,126 384,152" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
-              <path d="M220,76 C294,76 322,126 384,152" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" class="anim-flow-in"/>
-              <circle cx="394" cy="158" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
-              <text x="206" y="60" text-anchor="end" class="sv-act">SCOPED REQUEST →</text>
-              <text x="206" y="78" text-anchor="end" class="sv-t">CLI &amp; CI RUNNERS</text>
-              <text x="206" y="96" text-anchor="end" class="sv-s">limited by tag grants</text>
+              <g data-node="1">
+                <path d="M220,76 C294,76 322,126 384,152" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
+                <path d="M220,76 C294,76 322,126 384,152" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" data-beam=""/>
+                <circle cx="394" cy="158" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
+                <text x="206" y="60" text-anchor="end" class="sv-act">SCOPED REQUEST →</text>
+                <text x="206" y="78" text-anchor="end" class="sv-t">01 · CLI &amp; CI</text>
+                <text x="206" y="96" text-anchor="end" class="sv-s">limited by tag grants</text>
+              </g>
 
               <!-- Left-Lower Vertex (394,188): Smooth Bézier IN from Coding Agents -->
-              <path d="M220,298 C294,298 322,232 384,194" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
-              <path d="M220,298 C294,298 322,232 384,194" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" class="anim-flow-in anim-delay-1"/>
-              <circle cx="394" cy="188" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
-              <text x="206" y="264" text-anchor="end" class="sv-act">GIVE DEV SECRETS</text>
-              <text x="206" y="282" text-anchor="end" class="sv-act">ONLY →</text>
-              <text x="206" y="300" text-anchor="end" class="sv-t">CODING AGENTS</text>
-              <text x="206" y="318" text-anchor="end" class="sv-s">narrow grant, dev secrets only</text>
+              <g data-node="4">
+                <path d="M220,298 C294,298 322,232 384,194" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
+                <path d="M220,298 C294,298 322,232 384,194" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" data-beam=""/>
+                <circle cx="394" cy="188" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
+                <text x="206" y="264" text-anchor="end" class="sv-act">GIVE DEV SECRETS</text>
+                <text x="206" y="282" text-anchor="end" class="sv-act">ONLY →</text>
+                <text x="206" y="300" text-anchor="end" class="sv-t">04 · CODING AGENTS</text>
+                <text x="206" y="318" text-anchor="end" class="sv-s">limited by tag grants</text>
+              </g>
 
               <!-- Right-Upper Vertex (686,158): Smooth Bézier OUT vermilion beam to Child Processes -->
-              <path d="M686,158 C754,128 784,76 858,76" stroke="var(--k-accent)" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arr-accent)" opacity="0.45"/>
-              <path d="M686,158 C754,128 784,76 858,76" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.8" fill="none" filter="url(#h-beam-glow)" class="anim-flow-out"/>
-              <circle cx="686" cy="158" r="4.5" fill="var(--k-accent)" stroke="var(--k-surface)" stroke-width="1.5"/>
-              <text x="872" y="60" text-anchor="start" class="sv-act sv-act-a">→ INJECTS REAL VALUES</text>
-              <text x="872" y="78" text-anchor="start" class="sv-t sv-a">APPS &amp; COMMANDS</text>
-              <text x="872" y="96" text-anchor="start" class="sv-s">API keys &amp; DB passwords in env</text>
+              <g data-node="2">
+                <path d="M686,158 C754,128 784,76 858,76" stroke="var(--k-accent)" stroke-width="2" stroke-linecap="round" fill="none" marker-end="url(#arr-accent)" opacity="0.45"/>
+                <path d="M686,158 C754,128 784,76 858,76" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.8" fill="none" filter="url(#h-beam-glow)" data-beam=""/>
+                <circle cx="686" cy="158" r="4.5" fill="var(--k-accent)" stroke="var(--k-surface)" stroke-width="1.5"/>
+                <text x="872" y="60" text-anchor="start" class="sv-act">→ INJECTS VALUES</text>
+                <text x="872" y="78" text-anchor="start" class="sv-t">02 · COMMANDS</text>
+                <text x="872" y="96" text-anchor="start" class="sv-s">via the environment</text>
+              </g>
 
               <!-- Right-Lower Vertex (686,188): Smooth Bézier OUT/CONFIRM to Reveal & Audit -->
-              <path d="M686,188 C754,224 784,298 858,298" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
-              <path d="M686,188 C754,224 784,298 858,298" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" class="anim-flow-out anim-delay-2"/>
-              <circle cx="686" cy="188" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
-              <text x="872" y="282" text-anchor="start" class="sv-act">CONFIRM &amp; LOG →</text>
-              <text x="872" y="300" text-anchor="start" class="sv-t">REVEAL &amp; AUDIT CHAIN</text>
-              <text x="872" y="318" text-anchor="start" class="sv-s">passkey or authenticator app</text>
+              <g data-node="3">
+                <path d="M686,188 C754,224 784,298 858,298" stroke="var(--k-line-strong)" stroke-width="1.5" stroke-linecap="round" fill="none" marker-end="url(#arr-ink)"/>
+                <path d="M686,188 C754,224 784,298 858,298" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2.2" fill="none" data-beam=""/>
+                <circle cx="686" cy="188" r="4" fill="var(--k-surface)" stroke="var(--k-ink)" stroke-width="1.8"/>
+                <text x="872" y="282" text-anchor="start" class="sv-act">CONFIRM &amp; LOG →</text>
+                <text x="872" y="300" text-anchor="start" class="sv-t">03 · REVEAL &amp; AUDIT</text>
+                <text x="872" y="318" text-anchor="start" class="sv-s">passkey or app</text>
+              </g>
             </svg>
 
             <!-- Mobile 390 Hero Monument SVG (Softened rounded slabs + curved animated pin connectors) -->
-            <svg class="monument-mobile" viewBox="0 0 350 326" role="img" aria-label="Kura Threshold mobile diagram with four directional pins attached to the exact same four slab vertices as desktop: 01 CLI and CI runners (left-upper), 02 child processes (right-upper), 03 reveal and audit chain (right-lower), 04 coding agents (left-lower). Lower plane is labeled Your server and runtime.">
+            <svg class="monument-mobile" viewBox="0 0 350 326" role="img" aria-label="CLI clients, CI runners and agents request secrets from your server. Commands receive values through ku run. Human reveals require confirmation.">
               <defs>
                 <marker id="m-arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                   <path d="M 1 2 L 8.5 5 L 1 8" fill="none" stroke="var(--k-ink)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -167,48 +178,48 @@
               </g>
 
               <!-- Pin 01 · Left-Upper Vertex (72,126) · Curved IN -->
-              <g class="pin">
+              <g data-node="1" class="pin">
                 <path d="M36,74 Q46,104 66,120" stroke-linecap="round" marker-end="url(#m-arr-ink)"/>
-                <path d="M36,74 Q46,104 66,120" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" class="anim-flow-in"/>
+                <path d="M36,74 Q46,104 66,120" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" data-beam=""/>
                 <circle cx="28" cy="58" r="15"/>
                 <text x="28" y="63" text-anchor="middle">01</text>
                 <text x="48" y="62" text-anchor="start" class="sv-pin-lbl" style="font-size:16.5px;">CLI / CI</text>
               </g>
 
               <!-- Pin 02 · Right-Upper Vertex (278,126) · Curved OUT Vermilion -->
-              <g class="pin pin-active">
+              <g data-node="2" class="pin">
                 <path d="M278,126 Q302,108 313,76" stroke-linecap="round" marker-end="url(#m-arr-accent)" opacity="0.5"/>
-                <path d="M278,126 Q302,108 313,76" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.6" fill="none" class="anim-flow-out"/>
+                <path d="M278,126 Q302,108 313,76" pathLength="100" stroke="var(--k-svg-beam-accent)" stroke-width="2.6" fill="none" data-beam=""/>
                 <circle cx="322" cy="58" r="15"/>
                 <text x="322" y="63" text-anchor="middle">02</text>
-                <text x="302" y="62" text-anchor="end" class="sv-pin-lbl sv-pin-lbl-a" style="font-size:16.5px;">COMMANDS</text>
+                <text x="302" y="62" text-anchor="end" class="sv-pin-lbl" style="font-size:16.5px;">COMMANDS</text>
               </g>
 
               <!-- Pin 03 · Right-Lower Vertex (278,152) · Curved OUT/LOG -->
-              <g class="pin">
+              <g data-node="3" class="pin">
                 <path d="M278,152 Q302,174 312,204" stroke-linecap="round" marker-end="url(#m-arr-ink)"/>
-                <path d="M278,152 Q302,174 312,204" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" class="anim-flow-out anim-delay-2"/>
+                <path d="M278,152 Q302,174 312,204" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" data-beam=""/>
                 <circle cx="322" cy="220" r="15"/>
                 <text x="322" y="225" text-anchor="middle">03</text>
                 <text x="308" y="251" text-anchor="middle" class="sv-pin-lbl" style="font-size:16.5px;">REVEAL</text>
               </g>
 
               <!-- Pin 04 · Left-Lower Vertex (72,152) · Curved IN -->
-              <g class="pin">
+              <g data-node="4" class="pin">
                 <path d="M36,204 Q46,174 66,158" stroke-linecap="round" marker-end="url(#m-arr-ink)"/>
-                <path d="M36,204 Q46,174 66,158" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" class="anim-flow-in anim-delay-1"/>
+                <path d="M36,204 Q46,174 66,158" pathLength="100" stroke="var(--k-svg-beam-ink)" stroke-width="2" fill="none" data-beam=""/>
                 <circle cx="28" cy="220" r="15"/>
                 <text x="28" y="225" text-anchor="middle">04</text>
                 <text x="46" y="251" text-anchor="middle" class="sv-pin-lbl" style="font-size:16.5px;">AGENTS</text>
               </g>
             </svg>
 
-            <ol class="pin-legend" aria-label="What each numbered vertex means">
-              <li><span class="pin-n mono">01</span><span><span class="pin-act">Requests access →</span><strong>CLI &amp; CI runners</strong><em>limited by tag grants</em></span></li>
-              <li><span class="pin-n mono pin-n-active">02</span><span><span class="pin-act pin-act-a">→ Injects values</span><strong>Apps &amp; commands</strong><em>API keys &amp; DB passwords in env</em></span></li>
-              <li><span class="pin-n mono">03</span><span><span class="pin-act">Confirms &amp; logs →</span><strong>Reveal &amp; audit chain</strong><em>passkey or authenticator app</em></span></li>
-              <li><span class="pin-n mono">04</span><span><span class="pin-act pin-act-long">Give dev secrets only →</span><strong>Coding agents</strong><em>narrow grant, dev secrets only</em></span></li>
-            </ol>
+            <DiagramGuide label="Ways to access secrets" steps={[
+              ['CLI and CI', 'Tag grants determine which secrets a person or machine can read.'],
+              ['Apps and commands', 'ku run puts the selected values in the child process’s environment.'],
+              ['Human reveals', 'Confirm with a passkey or authenticator app. The audit log records who revealed the secret.'],
+              ['Coding agents', 'Use a dedicated machine token with read access only to development secrets.'],
+            ]} />
           </div>
         </div>
       </section>

@@ -9,8 +9,8 @@ Record start and end time of each part in the table at the bottom.
 
 When the key lives in a writable key file (the generated `/keys/master_key`, or one made with `key init`):
 
-1. Run it on the host. It adds a version to the key file and rewraps every data key and stored authenticator secret
-   to it, together with the `key_rotate` audit row, in one transaction:
+1. Run the command on the host. It adds a version to the key file first. A separate database transaction
+   rewraps the data keys and stored authenticator secrets and records the `key_rotate` audit row.
    ```sh
    docker compose exec kuukura /ku-server key rotate
    ```
@@ -22,7 +22,8 @@ When the key lives in a writable key file (the generated `/keys/master_key`, or 
 3. Back up the new version: `docker compose exec -it kuukura /ku-server key show` prints the whole ring once for
    this version; store it in your password manager. (The server logs a warning at every start until the active
    version has been shown.)
-4. Check: `ku run ... -- true` still works; `ku workspace audit` shows `key_rotate`; `key rotate --rewrap-only`
+4. Check that `ku run DEMO_KEY app:shop env:dev -- true` works with a known readable test secret (substitute
+   its name and tags). As an admin, check `ku workspace audit` for `key_rotate`. Running `ku-server key rotate --rewrap-only`
    again rewraps 0.
 5. You may remove the `1:` line from the key file only when you will never restore an older database backup, and
    after the old backup entry is clearly marked retired.

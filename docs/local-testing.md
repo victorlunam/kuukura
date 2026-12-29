@@ -3,26 +3,39 @@
 WebAuthn works on `localhost` without HTTPS, so you can exercise the full login and Touch ID flow on your machine.
 `VAULT_DEV_HTTP=true` allows plain HTTP, and it is accepted **only** when `VAULT_DOMAIN=localhost`.
 
+Use a POSIX shell with `ku` and `ku-server` on your path. From a checkout with Go installed, you can
+install both with `go install ./apps/ku ./apps/ku-server`. Use a fresh folder for the demo.
+
 1. Google Cloud: create an OAuth client of type "Web application". Authorized redirect URI:
    `http://localhost:8080/auth/callback`. (The OAuth consent screen can stay in "Testing" with your own account as a test user.)
-2. Master key and server:
+2. Set `VAULT_OIDC_CLIENT_ID` and `VAULT_OIDC_CLIENT_SECRET` in your environment. Replace the example
+   email with your Google address. Keep the link private and wait for the server to start before opening it.
+
    ```sh
-   mkdir -p /tmp/kk
-   export VAULT_DOMAIN=localhost VAULT_DEV_HTTP=true VAULT_ADDR=:8080
-   export VAULT_STORAGE=sqlite VAULT_SQLITE_PATH=/tmp/kk/kuukura.db VAULT_MASTER_KEY_FILE=/tmp/kk/master_key
-   export VAULT_OIDC_CLIENT_ID=... VAULT_OIDC_CLIENT_SECRET=...
-   ku-server key init                                # writes /tmp/kk/master_key (a throwaway key: no need to back it up)
-   ku-server user invite you@gmail.com --admin       # open the printed link, sign in with that Google account
-   ku-server serve                                   # warns that the key was never shown: ignore it locally
+   demo=$(mktemp -d)
+   export VAULT_DOMAIN=localhost VAULT_DEV_HTTP=true VAULT_ADDR=127.0.0.1:8080
+   export VAULT_STORAGE=sqlite VAULT_SQLITE_PATH="$demo/kuukura.db" VAULT_MASTER_KEY_FILE="$demo/master_key"
+   ku-server key init
+   ku-server user invite you@gmail.com --admin
+   ku-server serve
    ```
-3. Register a passkey in the browser (Touch ID on macOS), then in a terminal:
+3. Open the invitation within 15 minutes. Register a passkey in the browser (Touch ID on macOS).
+   In a second terminal, use a new local profile and create the demo app to get write access.
+
    ```sh
    ku profile add local --url http://localhost:8080
+   ku profile use local
    ku login
-   ku secret set DEMO_KEY app:demo                   # hidden prompt
-   ku secret get DEMO_KEY --reveal                   # opens the browser: confirm with your passkey (Touch ID)
+   ku link demo
+   ku secret set DEMO_KEY env:dev --generate --yes
+   ku secret list env:dev
+   ku secret update DEMO_KEY env:dev --authorize on
+   ku run DEMO_KEY env:dev -- sh -c 'test -n "$DEMO_KEY"'
    ```
-   Use Chrome or Safari recent enough for `PublicKeyCredential.parseCreationOptionsFromJSON`.
+
+   The last command asks for browser confirmation. After approval the child exits with status 0 if it
+   received a nonempty value. Use Chrome or Safari recent enough for `PublicKeyCredential.parseCreationOptionsFromJSON`.
+   This setup keeps the database and key together in a temporary directory. Use only disposable test data.
 
 The CLI accepts `http://` server URLs only for `localhost`, `127.0.0.1` and `::1`.
 

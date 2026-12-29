@@ -1,0 +1,216 @@
+---
+const lessons = [
+  {
+    title: 'Connect to the vault',
+    prompt: 'Your team has set up a workspace. You have no profiles yet. Save the server address as work.',
+    choices: [
+      { command: 'ku profile use work', note: 'use switches to an existing profile. First, give ku the server address.' },
+      { command: 'ku profile add work --url https://vault.example.com', correct: true, note: 'The first profile becomes active automatically. You can now sign in to work.' },
+      { command: 'ku profile list', note: 'list shows saved profiles. Your list is still empty.' },
+    ],
+  },
+  {
+    title: 'Sign in',
+    prompt: 'The work profile is active. Which command opens the browser so you can sign in with your team account?',
+    choices: [
+      { command: 'ku login', correct: true, note: 'ku login opens the active server’s sign-in page. Assume you’ve completed sign-in for this exercise.' },
+      { command: 'ku profile use work', note: 'This selects the server, but you still need to authenticate.' },
+      { command: 'ku logout', note: 'This ends a session. You need to start one.' },
+    ],
+  },
+  {
+    title: 'Find the right secret',
+    prompt: 'Check which secrets you can see for the shop app in development. Keep their values hidden.',
+    choices: [
+      { command: 'ku secret list app:shop env:prod', note: 'env:prod selects production. Look for the development tag.' },
+      { command: 'ku secret get DATABASE_URL app:shop env:dev --reveal', note: 'A reveal asks to show the value. You only need names, versions and tags.' },
+      { command: 'ku secret list app:shop env:dev', correct: true, note: 'Both tags must match. The list shows DATABASE_URL and API_KEY for development without displaying values.' },
+    ],
+  },
+  {
+    title: 'Start the API',
+    prompt: 'Your trusted ./api process needs only the shop’s development DATABASE_URL. Which command limits what ku injects?',
+    choices: [
+      { command: 'ku run app:shop env:dev -- ./api', note: 'Both secrets match these tags. Include the name to leave API_KEY out.' },
+      { command: 'ku run DATABASE_URL app:shop env:dev -- ./api', correct: true, note: 'The name narrows the selection to one secret. After -- comes the program that receives it in its environment. Only run code you trust.' },
+      { command: 'ku run DATABASE_URL app:shop env:prod -- ./api', note: 'This requests production access. Keep this process on development credentials.' },
+    ],
+  },
+];
+---
+
+<section id="try" class="band band-a" aria-labelledby="practice-heading">
+  <div class="wrap practice">
+    <div>
+      <span class="sec-index">CLI practice</span>
+      <h2 id="practice-heading">Run an app without showing a secret.</h2>
+      <p>Pick the right <code>ku</code> command at each step. This browser simulation runs no commands and uses no real secrets. No installation needed.</p>
+    </div>
+    <div class="console">
+      <div class="game" hidden>
+        <div class="bar">
+          <span class="progress mono">
+            <span class="track" aria-hidden="true">{lessons.map(() => <i />)}</span>
+            <span data-count></span>
+          </span>
+          <button type="button" class="restart">Restart</button>
+        </div>
+        {lessons.map(({ title, prompt, choices }, index) => (
+          <div class="lesson" hidden>
+            <h3 tabindex="-1" aria-describedby={`prompt-${index}`}>{title}</h3>
+            <p id={`prompt-${index}`}>{prompt}</p>
+            <div class="choices" role="group" aria-label="Choose a command">
+              {choices.map(({ command, note, correct }) => (
+                <button type="button" data-note={note} data-correct={correct ? 'yes' : 'no'}>
+                  <span aria-hidden="true">$</span><code>{command}</code>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p role="status" aria-atomic="true"><strong></strong><span></span></p>
+        <button type="button" class="next btn-primary" hidden>Next step</button>
+      </div>
+      <details>
+        <summary>Read the four commands</summary>
+        <ol>
+          {lessons.map(({ choices }) => {
+            const answer = choices.find(choice => choice.correct)!;
+            return <li><code>{answer.command}</code><p>{answer.note}</p></li>;
+          })}
+        </ol>
+      </details>
+      <div class="links">
+        <a href="#custody">How secrets stay encrypted</a>
+        <a href="/docs/install/">Install the CLI</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const game = document.querySelector<HTMLElement>('#try .game')!;
+  const lessons = game.querySelectorAll<HTMLElement>('.lesson');
+  const segments = game.querySelectorAll('i');
+  const count = game.querySelector('[data-count]')!;
+  const verdict = game.querySelector('[role="status"] strong')!;
+  const explanation = game.querySelector('[role="status"] span')!;
+  const next = game.querySelector<HTMLButtonElement>('.next')!;
+  const links = document.querySelector<HTMLElement>('#try .links')!;
+  let step = 0;
+
+  function showStep(index: number, focus = true) {
+    step = index;
+    count.textContent = `Step ${step + 1} of ${lessons.length}`;
+    segments.forEach((segment, i) => segment.classList.toggle('filled', i <= step));
+    lessons.forEach((lesson, i) => lesson.hidden = i !== step);
+    game.querySelectorAll<HTMLButtonElement>('[data-note]').forEach(button => {
+      button.disabled = false;
+      button.removeAttribute('aria-disabled');
+      button.classList.remove('selected');
+    });
+    verdict.textContent = explanation.textContent = '';
+    links.hidden = next.hidden = true;
+    if (focus) lessons[step]!.querySelector('h3')!.focus();
+  }
+
+  lessons.forEach(lesson => {
+    const choices = lesson.querySelectorAll<HTMLButtonElement>('[data-note]');
+    choices.forEach(button => {
+      button.addEventListener('click', () => {
+        if (button.hasAttribute('aria-disabled')) return;
+        const correct = button.dataset.correct === 'yes';
+        const finished = correct && step === lessons.length - 1;
+        choices.forEach(choice => {
+          choice.classList.toggle('selected', choice === button);
+          choice.disabled = correct && choice !== button;
+        });
+        if (correct) button.setAttribute('aria-disabled', 'true');
+        verdict.textContent = finished ? 'Practice complete!' : correct ? 'Correct!' : 'Try again.';
+        explanation.textContent = ` ${button.dataset.note}`;
+        next.hidden = !correct || finished;
+        links.hidden = !finished;
+        const target = finished ? links : correct ? next : explanation;
+        if (target.getBoundingClientRect().bottom > window.innerHeight) {
+          target.scrollIntoView({ block: 'nearest' });
+        }
+        if (finished) count.textContent = `${lessons.length} of ${lessons.length} complete`;
+      });
+    });
+  });
+  next.addEventListener('click', () => showStep(step + 1));
+  game.querySelector('.restart')!.addEventListener('click', () => showStep(0));
+  showStep(0, false);
+  document.querySelector<HTMLDetailsElement>('#try details')!.hidden = true;
+  game.hidden = false;
+</script>
+
+<style>
+  .console [hidden] { display: none; }
+  .practice {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: var(--k-space-7);
+    padding-block: var(--k-space-8);
+  }
+  .sec-index { text-transform: uppercase; }
+  h2 {
+    margin: var(--k-space-3) 0 var(--k-space-4);
+    font-size: var(--k-text-h2);
+    letter-spacing: var(--k-tracking-tight);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  p { margin: 0; color: var(--k-ink-muted); }
+  code { font-family: var(--k-font-mono); overflow-wrap: anywhere; }
+  .console {
+    min-width: 0;
+    border: 1px solid var(--k-line);
+    border-radius: var(--k-radius-lg);
+    background: var(--k-surface);
+    padding: clamp(1rem, 2.5vw, 1.75rem);
+    font-size: var(--k-text-md);
+  }
+  .bar, .progress, .track, .links { display: flex; align-items: center; }
+  .bar {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--k-line);
+    margin: -0.5rem 0 var(--k-space-4);
+  }
+  .progress { gap: var(--k-space-3); font-size: var(--k-text-xs); }
+  .track { gap: var(--k-space-1); }
+  i { width: 1rem; height: 4px; background: var(--k-line); }
+  .filled { background: var(--k-accent); }
+  button, summary { cursor: pointer; }
+  button { border: 0; font-family: inherit; min-height: 44px; }
+  .restart { background: transparent; color: var(--k-ink-muted); font-size: var(--k-text-sm); }
+  .restart:hover, a { text-decoration: underline; text-underline-offset: 3px; }
+  h3 { font-size: var(--k-text-lg); margin: 0 0 var(--k-space-1); scroll-margin-top: 6rem; }
+  .choices { display: grid; gap: var(--k-space-2); margin-top: var(--k-space-4); }
+  .choices button {
+    display: flex;
+    align-items: baseline;
+    gap: var(--k-space-3);
+    padding: 0.7rem var(--k-space-3);
+    text-align: left;
+    border: 1px solid var(--k-line);
+    border-radius: var(--k-radius-sm);
+    background: var(--k-band-a);
+    color: var(--k-ink);
+    font: 500 var(--k-text-sm)/1.5 var(--k-font-mono);
+  }
+  .choices span, a { color: var(--k-accent-text); }
+  .choices button:enabled:hover, .choices .selected { border-color: var(--k-accent); background: var(--k-accent-soft); }
+  .choices button:disabled { color: var(--k-ink-muted); cursor: default; }
+  .choices [aria-disabled] { cursor: default; }
+  strong:not(:empty) { display: inline-block; margin-top: var(--k-space-4); }
+  .next, .links { margin-top: var(--k-space-4); }
+  .next, .links, [role="status"] span { scroll-margin-bottom: var(--k-space-4); }
+  [role="status"] { color: var(--k-ink); }
+  .links { flex-wrap: wrap; gap: var(--k-space-2) var(--k-space-5); font-weight: 500; }
+  @media (max-width: 800px) {
+    .practice { grid-template-columns: minmax(0, 1fr); gap: var(--k-space-5); }
+  }
+</style>

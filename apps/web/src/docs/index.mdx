@@ -17,17 +17,17 @@ import stepupLight from '~/assets/screens/stepup-light.webp';
 import doneDark from '~/assets/screens/done-dark.webp';
 import doneLight from '~/assets/screens/done-light.webp';
 
-kuukura is a self-hosted secrets vault for teams that want tighter control. You run one small server with one database; your team uses
-the `ku` CLI to save secrets and to run programs with them. Values are decrypted only on your server, every
-decision is written to a hash-chained audit log, and revealing a value needs the person's own passkey or
-authenticator app.
+kuukura is a self-hosted secrets vault for teams. You run `ku-server` with one database.
+Your team uses `ku` to save secrets and run programs with them. The server checks access,
+decrypts the selected values and records reads in a hash-chained audit log.
 
-**Start here.** New: [try it locally](/docs/local-testing/). Operator: [deploy it for your team](/docs/deploy/).
-Developer: [the command reference](/docs/cli/).
+**[Try the simulated CLI lesson](/#try)** with fake data in your browser. No installation or account required.
 
 ## Where to start
 
 <CardGrid>
+  <LinkCard title="Explore the architecture" description="Follow a request from the CLI to the database and back to your program. See which systems handle plaintext." href="/docs/architecture/" />
+  <LinkCard title="Follow the HTTP API" description="Sign in, select secrets by tag and confirm sensitive requests." href="/docs/api/" />
   <LinkCard title="Try it on your machine" description="Real Google sign-in and Touch ID on localhost, no domain needed." href="/docs/local-testing/" />
   <LinkCard title="Deploy it for your team" description="Docker Compose with Caddy, Dokploy, Coolify, Render or Swarm." href="/docs/deploy/" />
   <LinkCard title="Install the CLI" description="Homebrew, an install script for macOS and Linux, or PowerShell on Windows." href="/docs/install/" />
@@ -39,19 +39,19 @@ Developer: [the command reference](/docs/cli/).
 ## The ideas in one minute
 
 - **Secrets** have a name and tags, such as `DATABASE_URL app:shop env:dev`. Every save is a new version. A value
-  never travels as a command-line argument: `ku secret set` reads it from a hidden prompt.
+  stays out of command-line arguments. `ku secret set` accepts a hidden prompt, stdin, a file or server-side generation.
 - **Grants** give a person, a group or a machine `read` or `write` on secrets with certain tags. Nothing is
   readable by default. Admins manage people, groups and grants, but have no secret access by role.
 - **People join by invitation only.** They sign in with Google and then a passkey or an authenticator app, and get
   ten recovery codes. **Machines** (CI) use a token limited by their own grants and their owner's, and can never
   reveal a value.
-- **`ku run -- <command>`** starts a program with the secrets it is allowed to read in its environment (file secrets
+- **`ku run app:shop env:dev -- <command>`** starts a program with the matching secrets it is allowed to read in its environment (file secrets
   arrive as a temporary path). It is how people, CI and coding agents run commands with secrets under their grants. An agent can still print what `ku run` injects, so give agents dev secrets only.
 - **Confirmations.** Revealing a value, saving it to a file, turning confirmation off, and running with secrets marked
   `requires_authorize` open a page on your server that says what you are confirming and asks for your passkey or a
   code from your authenticator app.
 - **The master key** wraps a fresh data key for every secret version. It never sits in the database: it comes from a
-  file, an environment variable or AWS KMS, and `ku-server key show` prints it once per version for your backup.
+  file, an environment variable or AWS KMS. For manual keys, `ku-server key show` displays the key ring once per active version for backup.
 - **The audit log** is insert-only and hash-chained. `ku-server audit verify` checks the chain.
 
 ## What your team sees

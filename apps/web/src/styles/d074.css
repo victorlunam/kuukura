@@ -1,64 +1,33 @@
-/* kuukura D-074: anchor framing fallback, active nav state, motion replay, mobile legibility.
+/* kuukura D-074: anchor framing fallback, active nav state, mobile legibility.
    Loaded after the page stylesheets. Tokens only; no new colours. */
 
 :root { --k-header-h: 69px; } /* header.nav .nav-inner 68px + 1px bottom border */
 
 /* Native fallback (no JS, deep links before JS runs): section top flush under the sticky header. */
-#system, #custody, #grants, #audit, #self-host, #deploy {
+#system, #try, #custody, #grants, #audit, #self-host, #deploy {
   scroll-margin-top: var(--k-header-h);
 }
 
 /* Active section in the top nav and the mobile menu. */
 .nav-links a[aria-current="location"],
-.nav-menu nav a[aria-current="location"] {
+#site-menu nav a[aria-current="location"] {
   color: var(--k-ink);
   font-weight: 500;
 }
 .nav-links a[aria-current="location"] {
   box-shadow: inset 0 -2px 0 var(--k-accent);
 }
-.nav-menu nav a[aria-current="location"] {
-  box-shadow: inset 2px 0 0 var(--k-accent);
-}
-
-/* Motion replay: hold every diagram at its resting frame until its SVG enters the viewport. */
-html.motion-replay svg:not(.motion-play) .anim-flow-out,
-html.motion-replay svg:not(.motion-play) .anim-flow-in,
-html.motion-replay svg:not(.motion-play) .anim-chain-1,
-html.motion-replay svg:not(.motion-play) .anim-chain-2,
-html.motion-replay svg:not(.motion-play) .anim-chain-3,
-html.motion-replay svg:not(.motion-play) .anim-halo {
-  animation: none;
-}
-html.motion-replay svg.motion-play .anim-flow-out { animation: beamTravel 2.8s cubic-bezier(.4, 0, .2, 1) 3 forwards; }
-html.motion-replay svg.motion-play .anim-flow-in { animation: beamTravel 3.4s cubic-bezier(.4, 0, .2, 1) 3 forwards; }
-html.motion-replay svg.motion-play .anim-flow-out.anim-delay-1,
-html.motion-replay svg.motion-play .anim-flow-in.anim-delay-1 { animation-delay: .75s; }
-html.motion-replay svg.motion-play .anim-flow-out.anim-delay-2 { animation-delay: 1.35s; }
-html.motion-replay svg.motion-play .anim-chain-1 { animation: chainPulse 2.6s ease-in-out 0s 3 forwards; }
-html.motion-replay svg.motion-play .anim-chain-2 { animation: chainPulse 2.6s ease-in-out .55s 3 forwards; }
-html.motion-replay svg.motion-play .anim-chain-3 { animation: chainPulse 2.6s ease-in-out 1.1s 3 forwards; }
-html.motion-replay svg.motion-play .anim-halo { animation: headHalo 2.6s ease-in-out 3 forwards; }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  html.motion-replay svg .anim-flow-out,
-  html.motion-replay svg .anim-flow-in,
-  html.motion-replay svg .anim-halo { display: none !important; }
-}
-
 /* Mobile legibility (<= 640px). Sizes only; layout, copy and graphics unchanged. */
 @media (max-width: 640px) {
   .ledger { font-size: 15px; }
   .ledger .who small { font-size: 13.5px; }
   .ledger tr.row-admins .row-mobile-note { font-size: 14px; }
-  .cmd-line, .quiet-cmd, button.quiet-cmd { font-size: 14px; }
+  .cmd-line { font-size: 14px; }
   .cmd-line { padding-left: 10px; }
   .terminal pre { font-size: 14px; }
   .audit-cards li { font-size: 14px; }
   .audit-cards .row2 { font-size: 14px; }
   .audit-panel-cap span:last-child { font-size: 12.5px; }
-  .pin-legend em { font-size: 14px; }
 }
 
 /* Short sections on desktop/tablet: let a section that is shorter than the viewport fill the

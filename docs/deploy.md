@@ -61,7 +61,7 @@ docker run -d --name kuukura --restart unless-stopped -p 127.0.0.1:8080:8080 \
 
 Upgrading: with `latest`, pull and redeploy (`docker compose pull && docker compose up -d`); with a pinned
 `KUUKURA_VERSION`, change it first and read [CHANGELOG.md](../CHANGELOG.md). Migrations run at start;
-back up the `/data` volume (or the database) first. `ku-server version` prints the running version.
+back up the `/data` volume (or the database) first. `ku-server version` prints the version of the binary you invoke.
 
 Local testing without a domain: [local-testing.md](local-testing.md).
 
@@ -151,12 +151,14 @@ already holds data refuses to start instead of getting a new key.
 
 ### Rotating
 
-`ku-server key rotate` adds a version to a writable key file and rewraps everything to it in one transaction;
-see the [runbook](runbook-key-rotation-drill.md) (including the two-step path for a key in an environment variable).
+`ku-server key rotate` first adds a version to a writable manual key file. It then rewraps data keys
+and authenticator secrets in one database transaction. If that transaction fails after the file changed,
+fix the cause and use `ku-server key rotate --rewrap-only`. Follow the [runbook](runbook-key-rotation-drill.md)
+for restart, backup and verification steps, or for environment keys and AWS KMS.
 
 ## 3. Database
 
-**SQLite (default)**: nothing to do. Data lives in the `/data` volume (WAL mode, single writer). Back up the volume
+**SQLite (Docker default)** stores data in the `/data` volume (WAL mode, single writer). Back up the volume
 however you back up Docker volumes (backups are out of scope for kuukura itself).
 
 **Postgres**: `VAULT_STORAGE=postgres`. Use PostgreSQL 15 or newer. The database driver no longer supports
@@ -176,7 +178,7 @@ that role is created by the first start.
    holding the right grants (INSERT and SELECT only on `audit_log`). `serve` then stops with an error, by
    design: the owner may modify `audit_log`, and the server refuses to run as such a role. To migrate without
    that error, run `ku-server audit verify` with the owner's URL instead: it migrates and changes nothing else.
-   Both need the master key configured (section 2), like every `ku-server` command.
+   Both need the master key provider configured (section 2). Only `serve` needs Google credentials.
 3. Create the **login** role the server will use: a member of `kuukura_app` that neither owns the tables nor is a
    member of the role that does:
    ```sql
@@ -195,6 +197,7 @@ that role is created by the first start.
 | `VAULT_NAME` | Optional instance name for the page header, e.g. `neodev` (max 32 plain characters). Defaults to the domain. Pages opened from the CLI show the user's profile name instead. |
 | `VAULT_DOMAIN` | Bare domain, e.g. `vault.example.com`. Also the passkey RP ID. **Changing it invalidates every passkey** (users re-enroll after `ku-server user reset-factors`). A leading `https://` and a trailing slash are tolerated and removed; a path is an error. |
 | `VAULT_ADDR` | Listen address, default `:8080`. |
+| `VAULT_DEV_HTTP` | Set to `true` only for [local testing](local-testing.md) with `VAULT_DOMAIN=localhost`. |
 | `VAULT_TRUSTED_PROXIES` | Optional, comma-separated CIDRs (IPv4 or IPv6) of proxies that reach kuukura from public addresses, e.g. `203.0.113.0/24`; or `cloudflare` for Cloudflare's published ranges (it mixes: `cloudflare,203.0.113.0/24`). Loopback and private ranges are always trusted. `X-Forwarded-For` and `X-Forwarded-Proto` are believed only through trusted proxies, and the client IP is the right-most `X-Forwarded-For` entry that is not one, so the audit log and the per-IP rate limits see the real client. An invalid entry stops the server at start. Empty by default. |
 | `VAULT_STORAGE` | `sqlite` or `postgres`. |
 | `VAULT_SQLITE_PATH` | SQLite file (image default `/data/kuukura.db`). |
@@ -243,14 +246,21 @@ print the command's own `Usage:` line and exit 2 (`ku` uses the same two codes).
 
 ## 6. Using it
 
+After enrollment, open your project folder. Replace the URL and use a new app name or one you can write.
+This example assumes the project has an npm `dev` script.
+
 ```sh
-ku profile add work --url https://vault.example.com   # the profile holds the server URL
-ku login                                              # signs in to the active profile
-ku logout                                             # ends the session on the server and on this machine
-ku secret set DATABASE_URL app:shop          # value from a hidden prompt
-ku workspace grant dev@example.com write app:shop
-ku link shop && ku run env:dev -- npm run dev
+ku profile add work --url https://vault.example.com
+ku profile use work
+ku login
+ku link shop
+ku secret set DATABASE_URL env:dev       # enter the value at the hidden prompt
+ku secret list env:dev
+ku run env:dev -- npm run dev
 ```
+
+An admin can then grant an enrolled teammate access with `ku workspace grant dev@example.com write app:shop`.
+When finished, run `ku logout` to end the session.
 
 In a linked folder every `ku secret` and `ku run` command uses `app:<app>` unless you pass another `app:` tag, and
 prints `app: <app> (linked folder)` on stderr when it does. `ku secret set NAME` there saves a secret tagged
@@ -270,7 +280,7 @@ ku run env:dev role:worker -- npm run worker      # the worker's
 `ku run`, `ku secret list|get|update|revoke|archive` and `ku workspace audit` take `~key:value`. In `ku secret update`
 it picks the secrets, and `+key:value` and `-key:value` change them:
 `ku secret update app:shop env:dev ~role:worker +env:prod`. `~role` without a value is an error, an exclusion never
-selects on its own (`revoke`, `update`, `archive`, `get` and `run` still need a name or a tag), and `ku secret set` and
+selects on its own. Outside a linked folder, include a positive tag for `ku run` even with a name. `ku secret set` and
 grants take no `~`. When a name matches several secrets, `ku run` and `ku secret get` list them and say, on each row,
 the tags that pick it (`add ~role:worker to pick this one`, or `add ~role:api ~role:worker` when one is not enough),
 what else they would leave out of the run, and an example that repeats what you typed. In a monorepo, a

@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  steps: [title: string, description: string][];
+}
+
+const { label, steps } = Astro.props;
+---
+
+<div class="diagram-guide" role="group" aria-label={label}>
+  <div class="guide-controls">
+    {steps.map(([title, description], i) => (
+      <button type="button" data-select={i + 1} aria-label={`${String(i + 1).padStart(2, '0')}. ${title}. ${description}`}>
+        {String(i + 1).padStart(2, '0')}
+      </button>
+    ))}
+    <button type="button" data-playback>Pause</button>
+  </div>
+  <div class="guide-captions">
+    {steps.map(([title, description], i) => (
+      <div data-caption={i + 1}><strong>{title}</strong> {description}</div>
+    ))}
+  </div>
+</div>
