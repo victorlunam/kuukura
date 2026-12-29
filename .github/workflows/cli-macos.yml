@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   cli-macos:
-    runs-on: ${{ inputs.arm64 && 'macos-15' || 'macos-15-intel' }}
+    runs-on: ${{ inputs.arm64 && 'macos-26' || 'macos-15-intel' }}
     env:
       VAULT_STORAGE: sqlite
     steps:
