@@ -15,6 +15,7 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ### Changed
 
+- Public site URLs now use `https://kuukura.com` (README, the website canonical, Open Graph, sitemap and robots, and the server pages' install and docs links).
 - The product brand is T1 · Ubuntu Humanist (Kura Threshold): a lowercase `ku` mark with a vermilion underline,
   the `kuukura` wordmark, vermilion as the only accent, Ubuntu and IBM Plex Mono, and five canonical 24×24 icons.
 - **Breaking for nested `ku`:** `ku run` no longer passes the inherited `KU_TOKEN` and `KU_URL`, nor the loader and
@@ -171,7 +172,7 @@ A release is a tag: its section is copied into the GitHub release notes.
 ### Added
 
 - Website and docs site (apps/web, Astro + Starlight), deployed to Cloudflare Workers:
-  https://kuukura-main-landing.neodev-f72.workers.dev
+  https://kuukura.com
 - `mise run db:new <name>` creates a migration pair (sqlite and postgres).
 
 ### Changed

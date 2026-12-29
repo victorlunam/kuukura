@@ -6,7 +6,7 @@
 
 <p align="center">Values are decrypted only on your server. Coding agents run commands with secrets under your grants; an agent can still print what <code>ku run</code> injects, so give agents dev secrets only.</p>
 
-<p align="center">Website and docs: <a href="https://kuukura-main-landing.neodev-f72.workers.dev">kuukura-main-landing.neodev-f72.workers.dev</a></p>
+<p align="center">Website and docs: <a href="https://kuukura.com">kuukura.com</a></p>
 
 <p align="center">
   <a href="#install-the-cli">Install</a> ·
