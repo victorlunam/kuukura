@@ -6,8 +6,8 @@
   "logo": "kuukura.svg",
   "links": {
     "github": "https://github.com/victorlunam/kuukura",
-    "website": "https://github.com/victorlunam/kuukura",
-    "docs": "https://github.com/victorlunam/kuukura/blob/main/docs/deploy.md"
+    "website": "https://kuukura.com",
+    "docs": "https://kuukura.com/docs/deploy/"
   },
   "tags": ["security", "secrets", "self-hosted"]
 }

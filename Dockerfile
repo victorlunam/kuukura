@@ -24,7 +24,9 @@ COPY --from=build --chown=65532:65532 /data /data
 COPY --from=build --chown=65532:65532 /keys /keys
 ARG VERSION=dev
 LABEL org.opencontainers.image.title="kuukura" org.opencontainers.image.version="${VERSION}" \
-      org.opencontainers.image.source="https://github.com/victorlunam/kuukura"
+      org.opencontainers.image.source="https://github.com/victorlunam/kuukura" \
+      org.opencontainers.image.url="https://kuukura.com" \
+      org.opencontainers.image.documentation="https://kuukura.com/docs/"
 ENV VAULT_ADDR=:8080 VAULT_STORAGE=sqlite VAULT_SQLITE_PATH=/data/kuukura.db
 VOLUME /data
 USER 65532:65532

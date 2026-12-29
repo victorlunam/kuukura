@@ -15,7 +15,7 @@ A release is a tag: its section is copied into the GitHub release notes.
 
 ### Changed
 
-- Public site URLs now use `https://kuukura.com` (README, the website canonical, Open Graph, sitemap and robots, and the server pages' install and docs links).
+- Public site URLs now use `https://kuukura.com` (README, the website canonical, Open Graph, sitemap and robots, the server pages' install and docs links, deploy templates, the Homebrew homepage and Docker labels).
 - The product brand is T1 · Ubuntu Humanist (Kura Threshold): a lowercase `ku` mark with a vermilion underline,
   the `kuukura` wordmark, vermilion as the only accent, Ubuntu and IBM Plex Mono, and five canonical 24×24 icons.
 - **Breaking for nested `ku`:** `ku run` no longer passes the inherited `KU_TOKEN` and `KU_URL`, nor the loader and
