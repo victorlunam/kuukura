@@ -1,4 +1,4 @@
-/* kuukura D-074: anchor framing, active nav state, motion replay on enter.
+/* kuukura D-074/D-075: anchor framing, active nav state, motion replay on enter.
    External file so the production CSP (script-src 'self') accepts it. */
 (function () {
   'use strict';
@@ -57,11 +57,30 @@
          letting only empty top padding slide under the header. Label stays visible. */
       y = secTop + secH - vh;
     } else {
-      /* Section taller than the viewport: section top flush under the header, label + H2 first.
-         Never shrink content to fit; the reader scrolls on naturally. */
+      /* Section taller than the viewport: section top flush under the header, label + H2 first,
+         unless the key visual (Grants table, first Audit row, diagram) would be cut at the bottom.
+         Then slide only empty top padding under the header, keeping the label >= 16px below it,
+         and only as far as needed to show the key visual. Never shrink content. */
       y = secTop - H;
+      var kv = keyVisualBottom(sec);
+      if (sec.id === 'audit') {
+        var first = sec.querySelector('.audit-cards li');
+        if (visible(first)) kv = docBottom(first);
+      }
+      if (kv !== null && kv - y > vh - EDGE) {
+        var maxY2 = docTop(label) - H - 16;
+        var need = kv - vh + EDGE;
+        y = Math.max(y, Math.min(need, maxY2));
+      }
     }
     return Math.max(0, Math.min(maxY, Math.round(y)));
+  }
+
+  /* Keyboard/nav activation: move focus into the target section heading without scrolling. */
+  function focusTarget(sec) {
+    var t = sec.id === 'system' ? (sec.querySelector('h1') || sec) : (sec.querySelector('h2') || sec);
+    if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
+    try { t.focus({ preventScroll: true }); } catch (e) { t.focus(); }
   }
 
   function goTo(id, push) {
@@ -69,7 +88,11 @@
     if (!sec) return;
     var y = frameTarget(sec);
     window.scrollTo({ top: y, behavior: reduce.matches ? 'auto' : 'smooth' });
-    if (push && history.pushState) history.pushState(null, '', '#' + id);
+    if (push && history.pushState) {
+      if (location.hash === '#' + id) history.replaceState(null, '', '#' + id);
+      else history.pushState(null, '', '#' + id);
+    }
+    if (push) focusTarget(sec);
     setActive(id === 'system' ? 'system' : id);
   }
 
