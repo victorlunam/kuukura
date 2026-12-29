@@ -7,3 +7,17 @@ packages:
 allowBuilds:
   esbuild: true
   workerd: true
+
+minimumReleaseAgeExclude:
+  - '@astrojs/runtime@0.1.6'
+  - '@astrojs/vite-plugin-astro@0.1.9'
+  - astro@7.5.4
+
+# Transitive packages with published patches that parent ranges have not yet adopted.
+overrides:
+  parse5@7: 8.1.1
+  domutils: 4.1.2
+  css-what: 8.1.0
+  postcss-selector-parser: 6.1.6
+  semver@7: 7.8.6
+  fast-uri@3: 3.1.9
